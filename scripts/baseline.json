@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 11793,
-          "total": 13071
+          "covered": 12264,
+          "total": 13555
         },
         "statements": {
-          "covered": 13517,
-          "total": 15083
+          "covered": 14108,
+          "total": 15692
         },
         "functions": {
-          "covered": 4353,
-          "total": 4963
+          "covered": 4559,
+          "total": 5182
         },
         "branches": {
-          "covered": 8682,
-          "total": 10537
+          "covered": 9040,
+          "total": 10943
         }
       },
-      "coverageFileCount": 1330,
+      "coverageFileCount": 1365,
       "duplication": {
-        "totalLines": 59032,
+        "totalLines": 60641,
         "duplicatedLines": 382,
         "fragments": 42
       },
@@ -77,7 +77,7 @@
         "app/(finance)/projected-balance/loading.tsx": 1,
         "app/(finance)/projected-balance/page.tsx": 137,
         "app/(finance)/recurring/loading.tsx": 1,
-        "app/(finance)/recurring/page.tsx": 45,
+        "app/(finance)/recurring/page.tsx": 48,
         "app/(finance)/reports/loading.tsx": 1,
         "app/(finance)/reports/page.tsx": 30,
         "app/(finance)/reserve/loading.tsx": 1,
@@ -92,7 +92,8 @@
         "app/actions/finance/credit-recurring.ts": 92,
         "app/actions/finance/investment-operations.ts": 66,
         "app/actions/finance/investment-portfolio.ts": 204,
-        "app/actions/finance.ts": 4,
+        "app/actions/finance/recurring-links.ts": 25,
+        "app/actions/finance.ts": 5,
         "app/api/accounts/route.ts": 35,
         "app/api/ai/chat/route.ts": 32,
         "app/api/ai/settings/check/route.ts": 11,
@@ -338,19 +339,30 @@
         "components/finance/investment-asset-detail-view.tsx": 96,
         "components/finance/investment-asset-hero.tsx": 33,
         "components/finance/investment-asset-result.tsx": 64,
+        "components/finance/investment-benchmark-chart-plot.tsx": 31,
+        "components/finance/investment-benchmark-chart.tsx": 34,
+        "components/finance/investment-chart-tooltip-content.tsx": 21,
         "components/finance/investment-class-distribution.tsx": 43,
         "components/finance/investment-contribution-chart-investment-contribution-chart-chart-container1.tsx": 90,
-        "components/finance/investment-contribution-chart.tsx": 46,
+        "components/finance/investment-contribution-chart.tsx": 48,
+        "components/finance/investment-evolution-chart-plot.tsx": 33,
+        "components/finance/investment-evolution-chart.tsx": 36,
         "components/finance/investment-field.tsx": 38,
         "components/finance/investment-growth-chart-investment-growth-chart-chart-container1.tsx": 92,
         "components/finance/investment-growth-chart.tsx": 78,
         "components/finance/investment-growth-summary-metric.tsx": 20,
+        "components/finance/investment-history-empty.tsx": 13,
         "components/finance/investment-history-metric.tsx": 22,
+        "components/finance/investment-history-period-control.tsx": 25,
+        "components/finance/investment-history-section.tsx": 34,
+        "components/finance/investment-history-stat.tsx": 28,
+        "components/finance/investment-monthly-return-chart-plot.tsx": 32,
+        "components/finance/investment-monthly-return-chart.tsx": 32,
         "components/finance/investment-movement-list-row.tsx": 32,
         "components/finance/investment-movement-list.tsx": 31,
         "components/finance/investment-operation-row.tsx": 37,
         "components/finance/investment-overview-link.tsx": 23,
-        "components/finance/investment-overview-view.tsx": 99,
+        "components/finance/investment-overview-view.tsx": 101,
         "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-dialog-footer3.tsx": 34,
         "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx": 35,
         "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-portfolio-field1.tsx": 36,
@@ -397,7 +409,7 @@
         "components/finance/loading/finance-skeleton.tsx": 6,
         "components/finance/loading/goals-skeleton.tsx": 25,
         "components/finance/loading/housing-skeleton.tsx": 14,
-        "components/finance/loading/investments-skeleton.tsx": 15,
+        "components/finance/loading/investments-skeleton.tsx": 19,
         "components/finance/loading/portfolio-skeleton.tsx": 14,
         "components/finance/loading/predictability-skeleton.tsx": 16,
         "components/finance/loading/primitives.tsx": 69,
@@ -500,12 +512,12 @@
         "components/finance/projected-balance-view-projected-balance-view-div1.tsx": 96,
         "components/finance/projected-balance-view.tsx": 49,
         "components/finance/recurring-actions.tsx": 158,
-        "components/finance/recurring-agenda.tsx": 56,
+        "components/finance/recurring-agenda.tsx": 57,
         "components/finance/recurring-auto-generator.tsx": 75,
         "components/finance/recurring-calendar-event.tsx": 80,
         "components/finance/recurring-calendar-nav.tsx": 53,
-        "components/finance/recurring-calendar.tsx": 61,
-        "components/finance/recurring-card.tsx": 71,
+        "components/finance/recurring-calendar.tsx": 62,
+        "components/finance/recurring-card.tsx": 69,
         "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx": 104,
         "components/finance/recurring-dialog-recurring-dialog-div1.tsx": 57,
         "components/finance/recurring-dialog-recurring-dialog-div2.tsx": 65,
@@ -514,12 +526,16 @@
         "components/finance/recurring-dialog-recurring-dialog-div5.tsx": 48,
         "components/finance/recurring-dialog-recurring-dialog-div6.tsx": 83,
         "components/finance/recurring-dialog.tsx": 82,
+        "components/finance/recurring-generated-entries.tsx": 23,
         "components/finance/recurring-group.tsx": 31,
         "components/finance/recurring-header-month-picker.tsx": 22,
+        "components/finance/recurring-link-candidate-row.tsx": 36,
+        "components/finance/recurring-link-dialog.tsx": 102,
         "components/finance/recurring-month-picker.tsx": 109,
+        "components/finance/recurring-occurrence-status.tsx": 44,
         "components/finance/recurring-segmented-control.tsx": 35,
         "components/finance/recurring-summary.tsx": 52,
-        "components/finance/recurring-view.tsx": 111,
+        "components/finance/recurring-view.tsx": 112,
         "components/finance/reports/category-table.tsx": 26,
         "components/finance/reports/controls.tsx": 25,
         "components/finance/reports/daily-expenses-calendar.tsx": 81,
@@ -707,6 +723,7 @@
         "hooks/finance/use-finance-command-intent.ts": 48,
         "hooks/finance/use-goals-view.ts": 117,
         "hooks/finance/use-investment-portfolio-view.ts": 132,
+        "hooks/finance/use-recurring-link-candidates.ts": 28,
         "hooks/finance/use-transaction-dialog-state.ts": 66,
         "hooks/finance/use-transaction-dialog.ts": 120,
         "hooks/use-account-profile.ts": 49,
@@ -742,6 +759,7 @@
         "lib/auth/profile-schema.ts": 6,
         "lib/auth/server.ts": 112,
         "lib/auth/users.ts": 11,
+        "lib/bank-contribution-backfill.ts": 30,
         "lib/bank-reserve.ts": 67,
         "lib/budget-aggregation.ts": 32,
         "lib/calculator-illustrations.ts": 14,
@@ -777,7 +795,7 @@
         "lib/db/encrypted-content.ts": 18,
         "lib/db/encrypted-money.ts": 2,
         "lib/db/encryption-checks.ts": 30,
-        "lib/db/index.ts": 134,
+        "lib/db/index.ts": 136,
         "lib/db/keep-alive-fetch.ts": 22,
         "lib/db/migrate.ts": 61,
         "lib/db/replica-client.ts": 87,
@@ -789,21 +807,23 @@
         "lib/db/schema/budgets.ts": 17,
         "lib/db/schema/columns.ts": 14,
         "lib/db/schema/credit-card.ts": 123,
-        "lib/db/schema/enums.ts": 141,
+        "lib/db/schema/enums.ts": 144,
         "lib/db/schema/goals.ts": 49,
-        "lib/db/schema/investment-assets.ts": 78,
+        "lib/db/schema/investment-assets.ts": 82,
         "lib/db/schema/investment-operations.ts": 117,
         "lib/db/schema/investment-reductions.ts": 73,
         "lib/db/schema/pluggy.ts": 109,
+        "lib/db/schema/recurring-links.ts": 33,
         "lib/db/schema/relations-core.ts": 114,
-        "lib/db/schema/relations-finance.ts": 126,
+        "lib/db/schema/relations-finance.ts": 143,
         "lib/db/schema/transactions.ts": 113,
-        "lib/db/schema/types.ts": 39,
-        "lib/db/schema.ts": 17,
+        "lib/db/schema/types.ts": 41,
+        "lib/db/schema.ts": 18,
         "lib/db/user-schema.ts": 21,
         "lib/demo/constants.ts": 2,
-        "lib/demo/contracts.ts": 35,
+        "lib/demo/contracts.ts": 37,
         "lib/demo/fixture-data/accounts.ts": 53,
+        "lib/demo/fixture-data/benchmarks.ts": 17,
         "lib/demo/fixture-data/categories.ts": 17,
         "lib/demo/fixture-data/credit-card-charges.ts": 57,
         "lib/demo/fixture-data/credit-card-installments.ts": 42,
@@ -812,6 +832,7 @@
         "lib/demo/fixture-data/financial-goals.ts": 53,
         "lib/demo/fixture-data/investment-holdings.ts": 38,
         "lib/demo/fixture-data/investment-portfolio.ts": 11,
+        "lib/demo/fixture-data/investment-position-snapshots.ts": 33,
         "lib/demo/fixture-data/investment-purpose-allocations.ts": 29,
         "lib/demo/fixture-data/investment-purposes.ts": 20,
         "lib/demo/fixture-data/monthly-budgets.ts": 30,
@@ -819,7 +840,7 @@
         "lib/demo/fixture-data/support.ts": 251,
         "lib/demo/fixture-data/transactions.ts": 13,
         "lib/demo/fixture-data/transfers.ts": 23,
-        "lib/demo/fixture.ts": 35,
+        "lib/demo/fixture.ts": 37,
         "lib/demo/mode.ts": 6,
         "lib/env.ts": 103,
         "lib/expense-groups-presentation.ts": 9,
@@ -934,11 +955,12 @@
         "lib/interfaces/housing.ts": 38,
         "lib/interfaces/i18n.ts": 22,
         "lib/interfaces/income-calculators.ts": 34,
-        "lib/interfaces/investment-operations.ts": 98,
+        "lib/interfaces/investment-history.ts": 131,
+        "lib/interfaces/investment-operations.ts": 99,
         "lib/interfaces/investment-portfolio.ts": 171,
         "lib/interfaces/investment-reconciliation.ts": 52,
         "lib/interfaces/investment-reserve.ts": 5,
-        "lib/interfaces/investments.ts": 119,
+        "lib/interfaces/investments.ts": 132,
         "lib/interfaces/loading.ts": 28,
         "lib/interfaces/local-auth.ts": 58,
         "lib/interfaces/login-preview.ts": 9,
@@ -952,13 +974,14 @@
         "lib/interfaces/pluggy-card-import.ts": 72,
         "lib/interfaces/pluggy-category-rules.ts": 29,
         "lib/interfaces/pluggy-cutover.ts": 149,
-        "lib/interfaces/pluggy-investments.ts": 47,
+        "lib/interfaces/pluggy-investments.ts": 51,
         "lib/interfaces/pluggy.ts": 233,
         "lib/interfaces/predictability.ts": 137,
         "lib/interfaces/profile.ts": 10,
         "lib/interfaces/projected-balance-server.ts": 54,
         "lib/interfaces/projected-balance.ts": 113,
-        "lib/interfaces/recurring.ts": 126,
+        "lib/interfaces/recurring-occurrences.ts": 79,
+        "lib/interfaces/recurring.ts": 152,
         "lib/interfaces/render/allocation-dialog-allocation-dialog-dialog-footer3.ts": 9,
         "lib/interfaces/render/allocation-dialog-allocation-dialog-div2.ts": 5,
         "lib/interfaces/render/allocation-dialog-allocation-dialog-portfolio-field1.ts": 7,
@@ -1054,6 +1077,7 @@
         "lib/interfaces/transactions.ts": 180,
         "lib/investment-asset-illustrations.ts": 6,
         "lib/investment-class-distribution.ts": 11,
+        "lib/investment-history.ts": 191,
         "lib/investment-projection.ts": 257,
         "lib/mcp/category-creation.ts": 29,
         "lib/mcp/http.ts": 48,
@@ -1077,9 +1101,11 @@
         "lib/presumed-income.ts": 15,
         "lib/projected-balance-calendar.ts": 50,
         "lib/projected-balance.ts": 303,
-        "lib/recurring-calendar.ts": 47,
+        "lib/recurring-calendar.ts": 50,
         "lib/recurring-generation-session.ts": 27,
-        "lib/recurring-summary.ts": 35,
+        "lib/recurring-matching.ts": 67,
+        "lib/recurring-status.ts": 10,
+        "lib/recurring-summary.ts": 40,
         "lib/report-aggregation.ts": 73,
         "lib/report-csv.ts": 40,
         "lib/report-download.ts": 26,
@@ -1112,7 +1138,8 @@
         "lib/server/ai/route.ts": 16,
         "lib/server/ai/settings-requests.ts": 14,
         "lib/server/ai/settings.ts": 67,
-        "lib/server/brapi.ts": 55,
+        "lib/server/benchmarks.ts": 86,
+        "lib/server/brapi.ts": 83,
         "lib/server/budgets.ts": 79,
         "lib/server/categories.ts": 137,
         "lib/server/credit-card/expenses.ts": 85,
@@ -1127,7 +1154,7 @@
         "lib/server/credit-card-bills.ts": 315,
         "lib/server/credit-card.ts": 7,
         "lib/server/daily-expenses.ts": 44,
-        "lib/server/dashboard-bills.ts": 20,
+        "lib/server/dashboard-bills.ts": 17,
         "lib/server/dashboard-records.ts": 94,
         "lib/server/dashboard.ts": 78,
         "lib/server/database-error-response.ts": 8,
@@ -1144,12 +1171,13 @@
         "lib/server/goals/validation.ts": 119,
         "lib/server/goals.ts": 3,
         "lib/server/housing.ts": 25,
+        "lib/server/investment-operations/history.ts": 38,
         "lib/server/investment-operations/mutations.ts": 144,
         "lib/server/investment-operations/position.ts": 128,
-        "lib/server/investment-operations/queries.ts": 129,
+        "lib/server/investment-operations/queries.ts": 127,
         "lib/server/investment-operations/snapshots.ts": 48,
         "lib/server/investment-operations/validation.ts": 84,
-        "lib/server/investment-operations.ts": 3,
+        "lib/server/investment-operations.ts": 4,
         "lib/server/investment-portfolio/allocations.ts": 129,
         "lib/server/investment-portfolio/dashboard.ts": 183,
         "lib/server/investment-portfolio/holdings.ts": 147,
@@ -1165,7 +1193,7 @@
         "lib/server/investment-reconciliation/validation.ts": 129,
         "lib/server/investment-reconciliation.ts": 3,
         "lib/server/investments/bank-reserve.ts": 77,
-        "lib/server/investments/movements.ts": 127,
+        "lib/server/investments/movements.ts": 141,
         "lib/server/investments/planned-movements.ts": 120,
         "lib/server/investments/portfolio.ts": 140,
         "lib/server/investments/projection.ts": 183,
@@ -1214,7 +1242,7 @@
         "lib/server/pluggy/group-card-installments.ts": 173,
         "lib/server/pluggy/inputs.ts": 53,
         "lib/server/pluggy/investments/contributions-since.ts": 14,
-        "lib/server/pluggy/investments/create-linked-holding.ts": 14,
+        "lib/server/pluggy/investments/create-linked-holding.ts": 19,
         "lib/server/pluggy/investments/links.ts": 88,
         "lib/server/pluggy/investments/match-holdings.ts": 43,
         "lib/server/pluggy/investments/read-positions.ts": 13,
@@ -1223,23 +1251,23 @@
         "lib/server/pluggy/mappers/bank-transaction.ts": 41,
         "lib/server/pluggy/mappers/card-bill.ts": 80,
         "lib/server/pluggy/mappers/card-transaction.ts": 58,
-        "lib/server/pluggy/mappers/investment.ts": 60,
+        "lib/server/pluggy/mappers/investment.ts": 63,
         "lib/server/pluggy/match-bill-payment.ts": 42,
         "lib/server/pluggy/normalize-description.ts": 26,
         "lib/server/pluggy/own-identity.ts": 51,
         "lib/server/pluggy/remote.ts": 48,
         "lib/server/pluggy/route.ts": 10,
-        "lib/server/pluggy/schemas.ts": 90,
+        "lib/server/pluggy/schemas.ts": 94,
         "lib/server/pluggy/steps/account-check.ts": 13,
         "lib/server/pluggy/steps/card-limit.ts": 17,
         "lib/server/pluggy/steps/import-bank-transactions.ts": 52,
         "lib/server/pluggy/steps/import-card-bills.ts": 30,
         "lib/server/pluggy/steps/import-card-purchases.ts": 72,
         "lib/server/pluggy/steps/item-status.ts": 18,
-        "lib/server/pluggy/steps/sync-investment-positions.ts": 132,
+        "lib/server/pluggy/steps/sync-investment-positions.ts": 139,
         "lib/server/pluggy/sync-runs.ts": 55,
-        "lib/server/pluggy/sync.ts": 209,
-        "lib/server/predictability.ts": 121,
+        "lib/server/pluggy/sync.ts": 222,
+        "lib/server/predictability.ts": 123,
         "lib/server/projected-balance/accounts.ts": 135,
         "lib/server/projected-balance/commitments.ts": 141,
         "lib/server/projected-balance/filters.ts": 211,
@@ -1247,12 +1275,16 @@
         "lib/server/projected-balance/recurring.ts": 110,
         "lib/server/projected-balance/transactions.ts": 138,
         "lib/server/projected-balance.ts": 2,
-        "lib/server/recurring/generation.ts": 114,
+        "lib/server/recurring/auto-link.ts": 56,
+        "lib/server/recurring/candidates.ts": 63,
+        "lib/server/recurring/generation.ts": 127,
+        "lib/server/recurring/links.ts": 94,
+        "lib/server/recurring/occurrences.ts": 91,
         "lib/server/recurring/payment.ts": 37,
         "lib/server/recurring/templates.ts": 175,
         "lib/server/recurring/validation.ts": 126,
-        "lib/server/recurring-occurrences.ts": 20,
-        "lib/server/recurring.ts": 3,
+        "lib/server/recurring-occurrences.ts": 12,
+        "lib/server/recurring.ts": 6,
         "lib/server/report-request.ts": 7,
         "lib/server/reports.ts": 51,
         "lib/server/route-response.ts": 21,
@@ -1283,6 +1315,7 @@
         "lib/server/transactions/creation.ts": 176,
         "lib/server/transactions/mutations.ts": 135,
         "lib/server/transactions/queries.ts": 185,
+        "lib/server/transactions/settlement-ids.ts": 16,
         "lib/server/transactions/update-funded.ts": 109,
         "lib/server/transactions/update-single.ts": 122,
         "lib/server/transactions/validation.ts": 184,
@@ -1355,8 +1388,10 @@
         "lib/utils/components/credit-card-purchase-dialog.ts": 4,
         "lib/utils/components/distribution-chart.ts": 7,
         "lib/utils/components/filters.ts": 23,
-        "lib/utils/components/investment-contribution-chart.ts": 7,
+        "lib/utils/components/investment-chart.ts": 23,
+        "lib/utils/components/investment-contribution-chart.ts": 19,
         "lib/utils/components/investment-growth-chart.ts": 11,
+        "lib/utils/components/investment-history.ts": 34,
         "lib/utils/components/investment-movement-list.ts": 6,
         "lib/utils/components/investment-portfolio-settings.ts": 16,
         "lib/utils/components/investment-portfolio-view.ts": 57,
@@ -1615,9 +1650,9 @@
         {
           "file": "app/(finance)/recurring/page.tsx",
           "name": "RecurringPage",
-          "startLine": 11,
-          "endLine": 45,
-          "lines": 35
+          "startLine": 12,
+          "endLine": 48,
+          "lines": 37
         },
         {
           "file": "app/(finance)/reports/page.tsx",
@@ -2248,6 +2283,27 @@
           "startLine": 197,
           "endLine": 204,
           "lines": 8
+        },
+        {
+          "file": "app/actions/finance/recurring-links.ts",
+          "name": "listRecurringLinkCandidatesAction",
+          "startLine": 10,
+          "endLine": 17,
+          "lines": 8
+        },
+        {
+          "file": "app/actions/finance/recurring-links.ts",
+          "name": "saveRecurringLinksAction",
+          "startLine": 19,
+          "endLine": 25,
+          "lines": 7
+        },
+        {
+          "file": "app/actions/finance/recurring-links.ts",
+          "name": "anonymous",
+          "startLine": 21,
+          "endLine": 24,
+          "lines": 4
         },
         {
           "file": "app/api/accounts/route.ts",
@@ -7507,6 +7563,83 @@
           "lines": 6
         },
         {
+          "file": "components/finance/investment-benchmark-chart-plot.tsx",
+          "name": "InvestmentBenchmarkChartPlot",
+          "startLine": 13,
+          "endLine": 31,
+          "lines": 19
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 15,
+          "endLine": 15,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 21,
+          "endLine": 21,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 23,
+          "endLine": 23,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 27,
+          "lines": 3
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart.tsx",
+          "name": "InvestmentBenchmarkChart",
+          "startLine": 11,
+          "endLine": 34,
+          "lines": 24
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart.tsx",
+          "name": "anonymous",
+          "startLine": 15,
+          "endLine": 15,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-benchmark-chart.tsx",
+          "name": "anonymous",
+          "startLine": 15,
+          "endLine": 15,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-chart-tooltip-content.tsx",
+          "name": "InvestmentChartTooltipContent",
+          "startLine": 8,
+          "endLine": 21,
+          "lines": 14
+        },
+        {
+          "file": "components/finance/investment-chart-tooltip-content.tsx",
+          "name": "anonymous",
+          "startLine": 12,
+          "endLine": 12,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-chart-tooltip-content.tsx",
+          "name": "anonymous",
+          "startLine": 13,
+          "endLine": 18,
+          "lines": 6
+        },
+        {
           "file": "components/finance/investment-class-distribution.tsx",
           "name": "InvestmentClassDistribution",
           "startLine": 10,
@@ -7565,16 +7698,58 @@
         {
           "file": "components/finance/investment-contribution-chart.tsx",
           "name": "InvestmentContributionChart",
-          "startLine": 12,
-          "endLine": 46,
-          "lines": 35
+          "startLine": 13,
+          "endLine": 48,
+          "lines": 36
         },
         {
           "file": "components/finance/investment-contribution-chart.tsx",
           "name": "anonymous",
-          "startLine": 16,
-          "endLine": 21,
+          "startLine": 17,
+          "endLine": 22,
           "lines": 6
+        },
+        {
+          "file": "components/finance/investment-evolution-chart-plot.tsx",
+          "name": "InvestmentEvolutionChartPlot",
+          "startLine": 17,
+          "endLine": 33,
+          "lines": 17
+        },
+        {
+          "file": "components/finance/investment-evolution-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 19,
+          "endLine": 19,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-evolution-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-evolution-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-evolution-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 26,
+          "endLine": 26,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-evolution-chart.tsx",
+          "name": "InvestmentEvolutionChart",
+          "startLine": 12,
+          "endLine": 36,
+          "lines": 25
         },
         {
           "file": "components/finance/investment-field.tsx",
@@ -7647,11 +7822,95 @@
           "lines": 18
         },
         {
+          "file": "components/finance/investment-history-empty.tsx",
+          "name": "InvestmentHistoryEmpty",
+          "startLine": 5,
+          "endLine": 13,
+          "lines": 9
+        },
+        {
           "file": "components/finance/investment-history-metric.tsx",
           "name": "InvestmentHistoryMetric",
           "startLine": 3,
           "endLine": 22,
           "lines": 20
+        },
+        {
+          "file": "components/finance/investment-history-period-control.tsx",
+          "name": "InvestmentHistoryPeriodControl",
+          "startLine": 7,
+          "endLine": 25,
+          "lines": 19
+        },
+        {
+          "file": "components/finance/investment-history-period-control.tsx",
+          "name": "anonymous",
+          "startLine": 15,
+          "endLine": 15,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-history-period-control.tsx",
+          "name": "anonymous",
+          "startLine": 18,
+          "endLine": 22,
+          "lines": 5
+        },
+        {
+          "file": "components/finance/investment-history-section.tsx",
+          "name": "InvestmentHistorySection",
+          "startLine": 12,
+          "endLine": 34,
+          "lines": 23
+        },
+        {
+          "file": "components/finance/investment-history-stat.tsx",
+          "name": "InvestmentHistoryStat",
+          "startLine": 20,
+          "endLine": 28,
+          "lines": 9
+        },
+        {
+          "file": "components/finance/investment-monthly-return-chart-plot.tsx",
+          "name": "InvestmentMonthlyReturnChartPlot",
+          "startLine": 15,
+          "endLine": 32,
+          "lines": 18
+        },
+        {
+          "file": "components/finance/investment-monthly-return-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 17,
+          "endLine": 17,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-monthly-return-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 23,
+          "endLine": 23,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-monthly-return-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-monthly-return-chart-plot.tsx",
+          "name": "anonymous",
+          "startLine": 27,
+          "endLine": 27,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-monthly-return-chart.tsx",
+          "name": "InvestmentMonthlyReturnChart",
+          "startLine": 11,
+          "endLine": 32,
+          "lines": 22
         },
         {
           "file": "components/finance/investment-movement-list-row.tsx",
@@ -7691,22 +7950,22 @@
         {
           "file": "components/finance/investment-overview-view.tsx",
           "name": "InvestmentOverviewView",
-          "startLine": 24,
-          "endLine": 99,
-          "lines": 76
+          "startLine": 25,
+          "endLine": 101,
+          "lines": 77
         },
         {
           "file": "components/finance/investment-overview-view.tsx",
           "name": "anonymous",
-          "startLine": 76,
-          "endLine": 82,
+          "startLine": 77,
+          "endLine": 83,
           "lines": 7
         },
         {
           "file": "components/finance/investment-overview-view.tsx",
           "name": "anonymous",
-          "startLine": 88,
-          "endLine": 88,
+          "startLine": 89,
+          "endLine": 89,
           "lines": 1
         },
         {
@@ -8924,8 +9183,8 @@
           "file": "components/finance/loading/investments-skeleton.tsx",
           "name": "InvestmentsSkeleton",
           "startLine": 5,
-          "endLine": 15,
-          "lines": 11
+          "endLine": 19,
+          "lines": 15
         },
         {
           "file": "components/finance/loading/investments-skeleton.tsx",
@@ -8937,8 +9196,15 @@
         {
           "file": "components/finance/loading/investments-skeleton.tsx",
           "name": "anonymous",
-          "startLine": 12,
-          "endLine": 12,
+          "startLine": 13,
+          "endLine": 13,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/loading/investments-skeleton.tsx",
+          "name": "anonymous",
+          "startLine": 16,
+          "endLine": 16,
           "lines": 1
         },
         {
@@ -11366,22 +11632,22 @@
         {
           "file": "components/finance/recurring-agenda.tsx",
           "name": "RecurringAgenda",
-          "startLine": 17,
-          "endLine": 56,
+          "startLine": 18,
+          "endLine": 57,
           "lines": 40
         },
         {
           "file": "components/finance/recurring-agenda.tsx",
           "name": "anonymous",
-          "startLine": 20,
-          "endLine": 20,
+          "startLine": 21,
+          "endLine": 21,
           "lines": 1
         },
         {
           "file": "components/finance/recurring-agenda.tsx",
           "name": "anonymous",
-          "startLine": 30,
-          "endLine": 46,
+          "startLine": 31,
+          "endLine": 47,
           "lines": 17
         },
         {
@@ -11451,36 +11717,36 @@
           "file": "components/finance/recurring-calendar.tsx",
           "name": "RecurringCalendar",
           "startLine": 21,
-          "endLine": 61,
-          "lines": 41
+          "endLine": 62,
+          "lines": 42
         },
         {
           "file": "components/finance/recurring-calendar.tsx",
           "name": "anonymous",
-          "startLine": 25,
-          "endLine": 26,
+          "startLine": 26,
+          "endLine": 27,
           "lines": 2
         },
         {
           "file": "components/finance/recurring-calendar.tsx",
           "name": "anonymous",
-          "startLine": 47,
-          "endLine": 50,
+          "startLine": 48,
+          "endLine": 51,
           "lines": 4
         },
         {
           "file": "components/finance/recurring-calendar.tsx",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 50,
+          "startLine": 49,
+          "endLine": 51,
           "lines": 3
         },
         {
           "file": "components/finance/recurring-card.tsx",
           "name": "RecurringCard",
-          "startLine": 23,
-          "endLine": 71,
-          "lines": 49
+          "startLine": 25,
+          "endLine": 69,
+          "lines": 45
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx",
@@ -11623,6 +11889,20 @@
           "lines": 4
         },
         {
+          "file": "components/finance/recurring-generated-entries.tsx",
+          "name": "RecurringGeneratedEntries",
+          "startLine": 8,
+          "endLine": 23,
+          "lines": 16
+        },
+        {
+          "file": "components/finance/recurring-generated-entries.tsx",
+          "name": "anonymous",
+          "startLine": 12,
+          "endLine": 20,
+          "lines": 9
+        },
+        {
           "file": "components/finance/recurring-group.tsx",
           "name": "RecurringGroup",
           "startLine": 8,
@@ -11662,6 +11942,160 @@
           "name": "anonymous",
           "startLine": 19,
           "endLine": 19,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-candidate-row.tsx",
+          "name": "RecurringLinkCandidateRow",
+          "startLine": 9,
+          "endLine": 36,
+          "lines": 28
+        },
+        {
+          "file": "components/finance/recurring-link-candidate-row.tsx",
+          "name": "anonymous",
+          "startLine": 15,
+          "endLine": 15,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "matchesQuery",
+          "startLine": 22,
+          "endLine": 25,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 24,
+          "endLine": 24,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "RecurringLinkDialog",
+          "startLine": 27,
+          "endLine": 102,
+          "lines": 76
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 35,
+          "endLine": 35,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 35,
+          "endLine": 35,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 36,
+          "endLine": 36,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 36,
+          "endLine": 36,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 37,
+          "endLine": 37,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "toggle",
+          "startLine": 40,
+          "endLine": 45,
+          "lines": 6
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "save",
+          "startLine": 47,
+          "endLine": 64,
+          "lines": 18
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 48,
+          "endLine": 48,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 49,
+          "endLine": 63,
+          "lines": 15
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 53,
+          "endLine": 53,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 53,
+          "endLine": 53,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 54,
+          "endLine": 54,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 54,
+          "endLine": 54,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 81,
+          "endLine": 81,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 83,
+          "endLine": 85,
+          "lines": 3
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 84,
+          "endLine": 84,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/recurring-link-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 94,
+          "endLine": 94,
           "lines": 1
         },
         {
@@ -11707,6 +12141,20 @@
           "lines": 1
         },
         {
+          "file": "components/finance/recurring-occurrence-status.tsx",
+          "name": "RecurringOccurrenceStatus",
+          "startLine": 13,
+          "endLine": 44,
+          "lines": 32
+        },
+        {
+          "file": "components/finance/recurring-occurrence-status.tsx",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
+        },
+        {
           "file": "components/finance/recurring-segmented-control.tsx",
           "name": "RecurringSegmentedControl",
           "startLine": 5,
@@ -11731,28 +12179,28 @@
           "file": "components/finance/recurring-view.tsx",
           "name": "RecurringView",
           "startLine": 31,
-          "endLine": 111,
-          "lines": 81
+          "endLine": 112,
+          "lines": 82
         },
         {
           "file": "components/finance/recurring-view.tsx",
           "name": "anonymous",
-          "startLine": 72,
-          "endLine": 75,
+          "startLine": 73,
+          "endLine": 76,
           "lines": 4
         },
         {
           "file": "components/finance/recurring-view.tsx",
           "name": "anonymous",
-          "startLine": 73,
-          "endLine": 73,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
           "file": "components/finance/recurring-view.tsx",
           "name": "anonymous",
-          "startLine": 73,
-          "endLine": 73,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
@@ -17377,6 +17825,41 @@
           "lines": 3
         },
         {
+          "file": "hooks/finance/use-recurring-link-candidates.ts",
+          "name": "useRecurringLinkCandidates",
+          "startLine": 11,
+          "endLine": 28,
+          "lines": 18
+        },
+        {
+          "file": "hooks/finance/use-recurring-link-candidates.ts",
+          "name": "anonymous",
+          "startLine": 14,
+          "endLine": 25,
+          "lines": 12
+        },
+        {
+          "file": "hooks/finance/use-recurring-link-candidates.ts",
+          "name": "anonymous",
+          "startLine": 17,
+          "endLine": 20,
+          "lines": 4
+        },
+        {
+          "file": "hooks/finance/use-recurring-link-candidates.ts",
+          "name": "anonymous",
+          "startLine": 21,
+          "endLine": 21,
+          "lines": 1
+        },
+        {
+          "file": "hooks/finance/use-recurring-link-candidates.ts",
+          "name": "anonymous",
+          "startLine": 22,
+          "endLine": 24,
+          "lines": 3
+        },
+        {
           "file": "hooks/finance/use-transaction-dialog-state.ts",
           "name": "useTransactionDialogState",
           "startLine": 15,
@@ -18957,6 +19440,48 @@
           "startLine": 9,
           "endLine": 11,
           "lines": 3
+        },
+        {
+          "file": "lib/bank-contribution-backfill.ts",
+          "name": "isDated",
+          "startLine": 5,
+          "endLine": 7,
+          "lines": 3
+        },
+        {
+          "file": "lib/bank-contribution-backfill.ts",
+          "name": "buildBankContributionBackfill",
+          "startLine": 17,
+          "endLine": 30,
+          "lines": 14
+        },
+        {
+          "file": "lib/bank-contribution-backfill.ts",
+          "name": "anonymous",
+          "startLine": 18,
+          "endLine": 18,
+          "lines": 1
+        },
+        {
+          "file": "lib/bank-contribution-backfill.ts",
+          "name": "anonymous",
+          "startLine": 22,
+          "endLine": 22,
+          "lines": 1
+        },
+        {
+          "file": "lib/bank-contribution-backfill.ts",
+          "name": "anonymous",
+          "startLine": 24,
+          "endLine": 24,
+          "lines": 1
+        },
+        {
+          "file": "lib/bank-contribution-backfill.ts",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
         },
         {
           "file": "lib/bank-reserve.ts",
@@ -20669,50 +21194,50 @@
         {
           "file": "lib/db/index.ts",
           "name": "createDatabase",
-          "startLine": 35,
-          "endLine": 43,
+          "startLine": 36,
+          "endLine": 44,
           "lines": 9
         },
         {
           "file": "lib/db/index.ts",
           "name": "wrapDatabase",
-          "startLine": 45,
-          "endLine": 48,
+          "startLine": 46,
+          "endLine": 49,
           "lines": 4
         },
         {
           "file": "lib/db/index.ts",
           "name": "getDatabase",
-          "startLine": 57,
-          "endLine": 73,
+          "startLine": 58,
+          "endLine": 74,
           "lines": 17
         },
         {
           "file": "lib/db/index.ts",
           "name": "getFinanceDatabase",
-          "startLine": 75,
-          "endLine": 86,
+          "startLine": 76,
+          "endLine": 87,
           "lines": 12
         },
         {
           "file": "lib/db/index.ts",
           "name": "initializeDemoDatabase",
-          "startLine": 88,
-          "endLine": 134,
-          "lines": 47
+          "startLine": 89,
+          "endLine": 136,
+          "lines": 48
         },
         {
           "file": "lib/db/index.ts",
           "name": "anonymous",
-          "startLine": 96,
-          "endLine": 121,
-          "lines": 26
+          "startLine": 97,
+          "endLine": 123,
+          "lines": 27
         },
         {
           "file": "lib/db/index.ts",
           "name": "anonymous",
-          "startLine": 123,
-          "endLine": 125,
+          "startLine": 125,
+          "endLine": 127,
           "lines": 3
         },
         {
@@ -21474,30 +21999,16 @@
         {
           "file": "lib/db/schema/investment-assets.ts",
           "name": "anonymous",
-          "startLine": 51,
-          "endLine": 51,
-          "lines": 1
-        },
-        {
-          "file": "lib/db/schema/investment-assets.ts",
-          "name": "anonymous",
           "startLine": 55,
-          "endLine": 58,
+          "endLine": 55,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/schema/investment-assets.ts",
+          "name": "anonymous",
+          "startLine": 59,
+          "endLine": 62,
           "lines": 4
-        },
-        {
-          "file": "lib/db/schema/investment-assets.ts",
-          "name": "anonymous",
-          "startLine": 66,
-          "endLine": 66,
-          "lines": 1
-        },
-        {
-          "file": "lib/db/schema/investment-assets.ts",
-          "name": "anonymous",
-          "startLine": 68,
-          "endLine": 68,
-          "lines": 1
         },
         {
           "file": "lib/db/schema/investment-assets.ts",
@@ -21509,8 +22020,22 @@
         {
           "file": "lib/db/schema/investment-assets.ts",
           "name": "anonymous",
+          "startLine": 72,
+          "endLine": 72,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/schema/investment-assets.ts",
+          "name": "anonymous",
           "startLine": 74,
-          "endLine": 77,
+          "endLine": 74,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/schema/investment-assets.ts",
+          "name": "anonymous",
+          "startLine": 78,
+          "endLine": 81,
           "lines": 4
         },
         {
@@ -21801,6 +22326,34 @@
           "lines": 5
         },
         {
+          "file": "lib/db/schema/recurring-links.ts",
+          "name": "anonymous",
+          "startLine": 19,
+          "endLine": 19,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/schema/recurring-links.ts",
+          "name": "anonymous",
+          "startLine": 21,
+          "endLine": 21,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/schema/recurring-links.ts",
+          "name": "anonymous",
+          "startLine": 22,
+          "endLine": 22,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/schema/recurring-links.ts",
+          "name": "anonymous",
+          "startLine": 27,
+          "endLine": 32,
+          "lines": 6
+        },
+        {
           "file": "lib/db/schema/relations-core.ts",
           "name": "anonymous",
           "startLine": 10,
@@ -21880,64 +22433,71 @@
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 11,
-          "endLine": 17,
+          "startLine": 12,
+          "endLine": 18,
           "lines": 7
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 22,
-          "endLine": 39,
+          "startLine": 23,
+          "endLine": 40,
           "lines": 18
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 44,
-          "endLine": 53,
+          "startLine": 45,
+          "endLine": 54,
           "lines": 10
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 56,
-          "endLine": 67,
+          "startLine": 57,
+          "endLine": 68,
           "lines": 12
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 71,
-          "endLine": 81,
+          "startLine": 72,
+          "endLine": 83,
+          "lines": 12
+        },
+        {
+          "file": "lib/db/schema/relations-finance.ts",
+          "name": "anonymous",
+          "startLine": 86,
+          "endLine": 99,
+          "lines": 14
+        },
+        {
+          "file": "lib/db/schema/relations-finance.ts",
+          "name": "anonymous",
+          "startLine": 101,
+          "endLine": 111,
           "lines": 11
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 84,
-          "endLine": 94,
-          "lines": 11
-        },
-        {
-          "file": "lib/db/schema/relations-finance.ts",
-          "name": "anonymous",
-          "startLine": 96,
-          "endLine": 102,
+          "startLine": 113,
+          "endLine": 119,
           "lines": 7
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 106,
-          "endLine": 115,
+          "startLine": 123,
+          "endLine": 132,
           "lines": 10
         },
         {
           "file": "lib/db/schema/relations-finance.ts",
           "name": "anonymous",
-          "startLine": 120,
-          "endLine": 125,
+          "startLine": 137,
+          "endLine": 142,
           "lines": 6
         },
         {
@@ -22100,6 +22660,34 @@
           "startLine": 35,
           "endLine": 41,
           "lines": 7
+        },
+        {
+          "file": "lib/demo/fixture-data/investment-position-snapshots.ts",
+          "name": "holding",
+          "startLine": 4,
+          "endLine": 4,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/investment-position-snapshots.ts",
+          "name": "monthAt",
+          "startLine": 13,
+          "endLine": 17,
+          "lines": 5
+        },
+        {
+          "file": "lib/demo/fixture-data/investment-position-snapshots.ts",
+          "name": "anonymous",
+          "startLine": 19,
+          "endLine": 32,
+          "lines": 14
+        },
+        {
+          "file": "lib/demo/fixture-data/investment-position-snapshots.ts",
+          "name": "anonymous",
+          "startLine": 20,
+          "endLine": 32,
+          "lines": 13
         },
         {
           "file": "lib/demo/fixture-data/monthly-budgets.ts",
@@ -22827,6 +23415,181 @@
           "name": "anonymous",
           "startLine": 10,
           "endLine": 10,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "listHistoryMonths",
+          "startLine": 20,
+          "endLine": 24,
+          "lines": 5
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "operationFlowCents",
+          "startLine": 27,
+          "endLine": 31,
+          "lines": 5
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "groupSnapshots",
+          "startLine": 33,
+          "endLine": 38,
+          "lines": 6
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 36,
+          "endLine": 36,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "holdingValues",
+          "startLine": 41,
+          "endLine": 53,
+          "lines": 13
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 44,
+          "endLine": 52,
+          "lines": 9
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "addTo",
+          "startLine": 55,
+          "endLine": 57,
+          "lines": 3
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "buildInvestmentHistory",
+          "startLine": 63,
+          "endLine": 128,
+          "lines": 66
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 65,
+          "endLine": 65,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 66,
+          "endLine": 66,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 69,
+          "endLine": 69,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 84,
+          "endLine": 84,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 94,
+          "endLine": 97,
+          "lines": 4
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 106,
+          "endLine": 126,
+          "lines": 21
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 107,
+          "endLine": 107,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "sliceInvestmentHistory",
+          "startLine": 131,
+          "endLine": 148,
+          "lines": 18
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "summarizeInvestmentHistory",
+          "startLine": 150,
+          "endLine": 165,
+          "lines": 16
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 153,
+          "endLine": 153,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 154,
+          "endLine": 154,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 155,
+          "endLine": 155,
+          "lines": 1
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "buildBenchmarkPoints",
+          "startLine": 168,
+          "endLine": 181,
+          "lines": 14
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 170,
+          "endLine": 180,
+          "lines": 11
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "shareOfCdi",
+          "startLine": 184,
+          "endLine": 187,
+          "lines": 4
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "availableBenchmarks",
+          "startLine": 189,
+          "endLine": 191,
+          "lines": 3
+        },
+        {
+          "file": "lib/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 190,
+          "endLine": 190,
           "lines": 1
         },
         {
@@ -23812,43 +24575,43 @@
         {
           "file": "lib/recurring-calendar.ts",
           "name": "isRecurringTemplateVisibleInMonth",
-          "startLine": 8,
-          "endLine": 17,
+          "startLine": 10,
+          "endLine": 19,
           "lines": 10
         },
         {
           "file": "lib/recurring-calendar.ts",
           "name": "buildRecurringCalendarEvents",
-          "startLine": 19,
-          "endLine": 43,
-          "lines": 25
+          "startLine": 21,
+          "endLine": 46,
+          "lines": 26
         },
         {
           "file": "lib/recurring-calendar.ts",
           "name": "anonymous",
-          "startLine": 27,
-          "endLine": 27,
+          "startLine": 30,
+          "endLine": 30,
           "lines": 1
         },
         {
           "file": "lib/recurring-calendar.ts",
           "name": "anonymous",
-          "startLine": 28,
-          "endLine": 37,
+          "startLine": 31,
+          "endLine": 40,
           "lines": 10
         },
         {
           "file": "lib/recurring-calendar.ts",
           "name": "anonymous",
-          "startLine": 39,
-          "endLine": 41,
+          "startLine": 42,
+          "endLine": 44,
           "lines": 3
         },
         {
           "file": "lib/recurring-calendar.ts",
           "name": "getMonthFromDate",
-          "startLine": 45,
-          "endLine": 47,
+          "startLine": 48,
+          "endLine": 50,
           "lines": 3
         },
         {
@@ -23873,52 +24636,178 @@
           "lines": 4
         },
         {
+          "file": "lib/recurring-matching.ts",
+          "name": "dayDistance",
+          "startLine": 15,
+          "endLine": 17,
+          "lines": 3
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "shiftDate",
+          "startLine": 19,
+          "endLine": 21,
+          "lines": 3
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "recurringCandidateWindow",
+          "startLine": 24,
+          "endLine": 27,
+          "lines": 4
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "isCompatibleCandidate",
+          "startLine": 30,
+          "endLine": 32,
+          "lines": 3
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "amountGap",
+          "startLine": 34,
+          "endLine": 36,
+          "lines": 3
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "isStrongMatch",
+          "startLine": 38,
+          "endLine": 45,
+          "lines": 8
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "scoreCandidate",
+          "startLine": 48,
+          "endLine": 53,
+          "lines": 6
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "findAutoLinks",
+          "startLine": 56,
+          "endLine": 67,
+          "lines": 12
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 57,
+          "endLine": 60,
+          "lines": 4
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 59,
+          "endLine": 59,
+          "lines": 1
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 60,
+          "endLine": 60,
+          "lines": 1
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "count",
+          "startLine": 62,
+          "endLine": 63,
+          "lines": 2
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 63,
+          "endLine": 63,
+          "lines": 1
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 64,
+          "endLine": 64,
+          "lines": 1
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 65,
+          "endLine": 65,
+          "lines": 1
+        },
+        {
+          "file": "lib/recurring-matching.ts",
+          "name": "anonymous",
+          "startLine": 66,
+          "endLine": 66,
+          "lines": 1
+        },
+        {
+          "file": "lib/recurring-status.ts",
+          "name": "emptyRecurringOccurrences",
+          "startLine": 3,
+          "endLine": 5,
+          "lines": 3
+        },
+        {
+          "file": "lib/recurring-status.ts",
+          "name": "isRecurringRecorded",
+          "startLine": 8,
+          "endLine": 10,
+          "lines": 3
+        },
+        {
           "file": "lib/recurring-summary.ts",
           "name": "sumAmounts",
-          "startLine": 4,
-          "endLine": 6,
+          "startLine": 6,
+          "endLine": 8,
           "lines": 3
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "anonymous",
-          "startLine": 5,
-          "endLine": 5,
+          "startLine": 7,
+          "endLine": 7,
           "lines": 1
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "summarizeRecurringMonth",
-          "startLine": 9,
-          "endLine": 28,
-          "lines": 20
+          "startLine": 11,
+          "endLine": 33,
+          "lines": 23
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "anonymous",
-          "startLine": 10,
-          "endLine": 10,
+          "startLine": 12,
+          "endLine": 12,
           "lines": 1
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "ofType",
-          "startLine": 11,
-          "endLine": 11,
+          "startLine": 13,
+          "endLine": 13,
           "lines": 1
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "anonymous",
-          "startLine": 11,
-          "endLine": 11,
+          "startLine": 13,
+          "endLine": 13,
           "lines": 1
         },
         {
           "file": "lib/recurring-summary.ts",
-          "name": "anonymous",
-          "startLine": 16,
-          "endLine": 16,
+          "name": "isRecorded",
+          "startLine": 14,
+          "endLine": 14,
           "lines": 1
         },
         {
@@ -23931,29 +24820,29 @@
         {
           "file": "lib/recurring-summary.ts",
           "name": "anonymous",
-          "startLine": 26,
-          "endLine": 26,
+          "startLine": 31,
+          "endLine": 31,
           "lines": 1
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "buildRecurringAgenda",
-          "startLine": 31,
-          "endLine": 35,
+          "startLine": 36,
+          "endLine": 40,
           "lines": 5
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "anonymous",
-          "startLine": 33,
-          "endLine": 33,
+          "startLine": 38,
+          "endLine": 38,
           "lines": 1
         },
         {
           "file": "lib/recurring-summary.ts",
           "name": "anonymous",
-          "startLine": 34,
-          "endLine": 34,
+          "startLine": 39,
+          "endLine": 39,
           "lines": 1
         },
         {
@@ -24909,25 +25798,109 @@
           "lines": 4
         },
         {
+          "file": "lib/server/benchmarks.ts",
+          "name": "toBcbDate",
+          "startLine": 23,
+          "endLine": 26,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "lastDay",
+          "startLine": 28,
+          "endLine": 31,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "fetchSgsMonthlyRates",
+          "startLine": 33,
+          "endLine": 46,
+          "lines": 14
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "closesToMonthlyRates",
+          "startLine": 49,
+          "endLine": 57,
+          "lines": 9
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "anonymous",
+          "startLine": 52,
+          "endLine": 55,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "brapiRangeFor",
+          "startLine": 59,
+          "endLine": 61,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "anonymous",
+          "startLine": 60,
+          "endLine": 60,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "fetchIbovespaRates",
+          "startLine": 63,
+          "endLine": 69,
+          "lines": 7
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "settled",
+          "startLine": 71,
+          "endLine": 73,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/benchmarks.ts",
+          "name": "getBenchmarkRates",
+          "startLine": 76,
+          "endLine": 86,
+          "lines": 11
+        },
+        {
           "file": "lib/server/brapi.ts",
           "name": "normalizeMarketState",
-          "startLine": 16,
-          "endLine": 21,
+          "startLine": 26,
+          "endLine": 31,
           "lines": 6
         },
         {
           "file": "lib/server/brapi.ts",
           "name": "BrapiMarketDataProvider",
-          "startLine": 26,
-          "endLine": 30,
+          "startLine": 36,
+          "endLine": 40,
           "lines": 5
         },
         {
           "file": "lib/server/brapi.ts",
           "name": "getQuote",
-          "startLine": 32,
-          "endLine": 54,
+          "startLine": 42,
+          "endLine": 64,
           "lines": 23
+        },
+        {
+          "file": "lib/server/brapi.ts",
+          "name": "getMonthlyCloses",
+          "startLine": 67,
+          "endLine": 82,
+          "lines": 16
+        },
+        {
+          "file": "lib/server/brapi.ts",
+          "name": "anonymous",
+          "startLine": 78,
+          "endLine": 78,
+          "lines": 1
         },
         {
           "file": "lib/server/budgets.ts",
@@ -25688,29 +26661,15 @@
         {
           "file": "lib/server/dashboard-bills.ts",
           "name": "readDashboardBills",
-          "startLine": 8,
-          "endLine": 20,
-          "lines": 13
+          "startLine": 9,
+          "endLine": 17,
+          "lines": 9
         },
         {
           "file": "lib/server/dashboard-bills.ts",
           "name": "anonymous",
           "startLine": 15,
           "endLine": 15,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/dashboard-bills.ts",
-          "name": "anonymous",
-          "startLine": 18,
-          "endLine": 18,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/dashboard-bills.ts",
-          "name": "anonymous",
-          "startLine": 18,
-          "endLine": 18,
           "lines": 1
         },
         {
@@ -26414,6 +27373,20 @@
           "lines": 1
         },
         {
+          "file": "lib/server/investment-operations/history.ts",
+          "name": "getInvestmentHistory",
+          "startLine": 15,
+          "endLine": 38,
+          "lines": 24
+        },
+        {
+          "file": "lib/server/investment-operations/history.ts",
+          "name": "anonymous",
+          "startLine": 31,
+          "endLine": 31,
+          "lines": 1
+        },
+        {
           "file": "lib/server/investment-operations/mutations.ts",
           "name": "createOperationalInvestmentAsset",
           "startLine": 16,
@@ -26563,9 +27536,16 @@
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "listLongTermInvestmentPositions",
-          "startLine": 26,
-          "endLine": 44,
+          "startLine": 25,
+          "endLine": 43,
           "lines": 19
+        },
+        {
+          "file": "lib/server/investment-operations/queries.ts",
+          "name": "anonymous",
+          "startLine": 33,
+          "endLine": 33,
+          "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
@@ -26577,16 +27557,16 @@
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 35,
-          "endLine": 35,
-          "lines": 1
+          "startLine": 34,
+          "endLine": 40,
+          "lines": 7
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 35,
+          "startLine": 41,
           "endLine": 41,
-          "lines": 7
+          "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
@@ -26597,30 +27577,37 @@
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
-          "name": "anonymous",
-          "startLine": 43,
-          "endLine": 43,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/investment-operations/queries.ts",
           "name": "getInvestmentAssetDetails",
-          "startLine": 46,
-          "endLine": 58,
+          "startLine": 45,
+          "endLine": 57,
           "lines": 13
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "getInvestmentOverview",
-          "startLine": 60,
-          "endLine": 80,
-          "lines": 21
+          "startLine": 59,
+          "endLine": 78,
+          "lines": 20
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 70,
-          "endLine": 70,
+          "startLine": 68,
+          "endLine": 68,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investment-operations/queries.ts",
+          "name": "anonymous",
+          "startLine": 71,
+          "endLine": 71,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investment-operations/queries.ts",
+          "name": "anonymous",
+          "startLine": 72,
+          "endLine": 72,
           "lines": 1
         },
         {
@@ -26633,106 +27620,92 @@
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 74,
-          "endLine": 74,
+          "startLine": 73,
+          "endLine": 73,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 75,
-          "endLine": 75,
+          "startLine": 73,
+          "endLine": 73,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 75,
-          "endLine": 75,
+          "startLine": 73,
+          "endLine": 73,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 75,
-          "endLine": 75,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/investment-operations/queries.ts",
-          "name": "anonymous",
-          "startLine": 75,
-          "endLine": 75,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/investment-operations/queries.ts",
-          "name": "anonymous",
-          "startLine": 79,
-          "endLine": 79,
+          "startLine": 77,
+          "endLine": 77,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "getEmergencyReserveComposition",
-          "startLine": 82,
-          "endLine": 98,
+          "startLine": 80,
+          "endLine": 96,
           "lines": 17
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 90,
-          "endLine": 93,
+          "startLine": 88,
+          "endLine": 91,
           "lines": 4
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 92,
+          "endLine": 92,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 95,
-          "endLine": 95,
+          "startLine": 93,
+          "endLine": 93,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "refreshInvestmentQuotes",
-          "startLine": 100,
-          "endLine": 129,
+          "startLine": 98,
+          "endLine": 127,
           "lines": 30
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 128,
-          "endLine": 128,
+          "startLine": 126,
+          "endLine": 126,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 128,
-          "endLine": 128,
+          "startLine": 126,
+          "endLine": 126,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 128,
-          "endLine": 128,
+          "startLine": 126,
+          "endLine": 126,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 128,
-          "endLine": 128,
+          "startLine": 126,
+          "endLine": 126,
           "lines": 1
         },
         {
@@ -27536,29 +28509,64 @@
         {
           "file": "lib/server/investments/movements.ts",
           "name": "createInvestmentContribution",
-          "startLine": 12,
-          "endLine": 32,
+          "startLine": 14,
+          "endLine": 34,
           "lines": 21
         },
         {
           "file": "lib/server/investments/movements.ts",
           "name": "createInvestmentWithdrawal",
-          "startLine": 34,
-          "endLine": 55,
+          "startLine": 36,
+          "endLine": 57,
           "lines": 22
         },
         {
           "file": "lib/server/investments/movements.ts",
+          "name": "readBankPurchases",
+          "startLine": 62,
+          "endLine": 65,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/investments/movements.ts",
+          "name": "anonymous",
+          "startLine": 64,
+          "endLine": 64,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investments/movements.ts",
+          "name": "anonymous",
+          "startLine": 64,
+          "endLine": 64,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investments/movements.ts",
           "name": "getInvestmentContributionHistory",
-          "startLine": 57,
-          "endLine": 127,
-          "lines": 71
+          "startLine": 67,
+          "endLine": 141,
+          "lines": 75
         },
         {
           "file": "lib/server/investments/movements.ts",
           "name": "orderBy",
-          "startLine": 66,
-          "endLine": 66,
+          "startLine": 77,
+          "endLine": 77,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investments/movements.ts",
+          "name": "monthTotals",
+          "startLine": 83,
+          "endLine": 83,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investments/movements.ts",
+          "name": "anonymous",
+          "startLine": 95,
+          "endLine": 95,
           "lines": 1
         },
         {
@@ -31665,9 +32673,16 @@
         },
         {
           "file": "lib/server/pluggy/investments/create-linked-holding.ts",
-          "name": "insertLinkedHolding",
+          "name": "bankPurchase",
           "startLine": 10,
-          "endLine": 14,
+          "endLine": 12,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/investments/create-linked-holding.ts",
+          "name": "insertLinkedHolding",
+          "startLine": 15,
+          "endLine": 19,
           "lines": 5
         },
         {
@@ -32218,7 +33233,7 @@
         },
         {
           "file": "lib/server/pluggy/mappers/investment.ts",
-          "name": "netValueCents",
+          "name": "reaisCents",
           "startLine": 43,
           "endLine": 46,
           "lines": 4
@@ -32227,14 +33242,14 @@
           "file": "lib/server/pluggy/mappers/investment.ts",
           "name": "mapPluggyInvestment",
           "startLine": 49,
-          "endLine": 60,
-          "lines": 12
+          "endLine": 63,
+          "lines": 15
         },
         {
           "file": "lib/server/pluggy/mappers/investment.ts",
           "name": "anonymous",
-          "startLine": 57,
-          "endLine": 57,
+          "startLine": 60,
+          "endLine": 60,
           "lines": 1
         },
         {
@@ -32436,15 +33451,15 @@
         {
           "file": "lib/server/pluggy/schemas.ts",
           "name": "pluggyPageSchema",
-          "startLine": 84,
-          "endLine": 86,
+          "startLine": 88,
+          "endLine": 90,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/schemas.ts",
           "name": "pluggyCursorSchema",
-          "startLine": 88,
-          "endLine": 90,
+          "startLine": 92,
+          "endLine": 94,
           "lines": 3
         },
         {
@@ -32701,72 +33716,65 @@
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
+          "name": "recordBankPurchase",
+          "startLine": 89,
+          "endLine": 92,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
+          "name": "anonymous",
+          "startLine": 91,
+          "endLine": 91,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "syncPosition",
-          "startLine": 88,
-          "endLine": 102,
-          "lines": 15
+          "startLine": 94,
+          "endLine": 109,
+          "lines": 16
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "syncItemPositions",
-          "startLine": 104,
-          "endLine": 125,
+          "startLine": 111,
+          "endLine": 132,
           "lines": 22
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "anonymous",
-          "startLine": 110,
-          "endLine": 110,
+          "startLine": 117,
+          "endLine": 117,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "anonymous",
-          "startLine": 112,
-          "endLine": 112,
+          "startLine": 119,
+          "endLine": 119,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "anonymous",
-          "startLine": 113,
-          "endLine": 113,
+          "startLine": 120,
+          "endLine": 120,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "anonymous",
-          "startLine": 114,
-          "endLine": 114,
+          "startLine": 121,
+          "endLine": 121,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
           "name": "anonymous",
-          "startLine": 114,
-          "endLine": 114,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
-          "name": "anonymous",
-          "startLine": 116,
-          "endLine": 116,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
-          "name": "anonymous",
-          "startLine": 116,
-          "endLine": 116,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
-          "name": "anonymous",
-          "startLine": 118,
-          "endLine": 118,
+          "startLine": 121,
+          "endLine": 121,
           "lines": 1
         },
         {
@@ -32774,6 +33782,27 @@
           "name": "anonymous",
           "startLine": 123,
           "endLine": 123,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
+          "name": "anonymous",
+          "startLine": 123,
+          "endLine": 123,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
+          "name": "anonymous",
+          "startLine": 125,
+          "endLine": 125,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/steps/sync-investment-positions.ts",
+          "name": "anonymous",
+          "startLine": 130,
+          "endLine": 130,
           "lines": 1
         },
         {
@@ -32835,197 +33864,197 @@
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "emptySummary",
-          "startLine": 47,
-          "endLine": 49,
+          "startLine": 49,
+          "endLine": 51,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "describeFailure",
-          "startLine": 51,
-          "endLine": 57,
+          "startLine": 53,
+          "endLine": 59,
           "lines": 7
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "addResult",
-          "startLine": 59,
-          "endLine": 67,
+          "startLine": 61,
+          "endLine": 69,
           "lines": 9
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "recordFailure",
-          "startLine": 69,
-          "endLine": 71,
+          "startLine": 71,
+          "endLine": 73,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "runItemStep",
-          "startLine": 73,
-          "endLine": 83,
+          "startLine": 75,
+          "endLine": 85,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "runAccountStep",
-          "startLine": 85,
-          "endLine": 96,
+          "startLine": 87,
+          "endLine": 98,
           "lines": 12
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 86,
-          "endLine": 86,
+          "startLine": 88,
+          "endLine": 88,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "resolveStatus",
-          "startLine": 98,
-          "endLine": 104,
+          "startLine": 100,
+          "endLine": 106,
           "lines": 7
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "createContext",
-          "startLine": 106,
-          "endLine": 129,
+          "startLine": 108,
+          "endLine": 131,
           "lines": 24
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "write",
-          "startLine": 115,
-          "endLine": 115,
+          "startLine": 117,
+          "endLine": 117,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "remoteAccounts",
-          "startLine": 116,
-          "endLine": 119,
+          "startLine": 118,
+          "endLine": 121,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "remoteTransactions",
-          "startLine": 120,
-          "endLine": 123,
+          "startLine": 122,
+          "endLine": 125,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "remoteBills",
-          "startLine": 124,
-          "endLine": 127,
+          "startLine": 126,
+          "endLine": 129,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "recordItemOutcomes",
-          "startLine": 131,
-          "endLine": 138,
+          "startLine": 133,
+          "endLine": 140,
           "lines": 8
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 133,
-          "endLine": 133,
+          "startLine": 135,
+          "endLine": 135,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "loadTargets",
-          "startLine": 140,
-          "endLine": 143,
+          "startLine": 142,
+          "endLine": 145,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 142,
-          "endLine": 142,
+          "startLine": 144,
+          "endLine": 144,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "logAiFailure",
-          "startLine": 146,
-          "endLine": 148,
+          "startLine": 148,
+          "endLine": 150,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/sync.ts",
+          "name": "linkRecurringSafely",
+          "startLine": 153,
+          "endLine": 160,
+          "lines": 8
+        },
+        {
+          "file": "lib/server/pluggy/sync.ts",
           "name": "suggestCategoriesSafely",
-          "startLine": 154,
-          "endLine": 164,
+          "startLine": 166,
+          "endLine": 176,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "executeSteps",
-          "startLine": 166,
-          "endLine": 186,
-          "lines": 21
+          "startLine": 178,
+          "endLine": 199,
+          "lines": 22
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 179,
-          "endLine": 179,
+          "startLine": 192,
+          "endLine": 192,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 181,
-          "endLine": 181,
+          "startLine": 194,
+          "endLine": 194,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "executeRun",
-          "startLine": 188,
-          "endLine": 198,
+          "startLine": 201,
+          "endLine": 211,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 195,
-          "endLine": 195,
+          "startLine": 208,
+          "endLine": 208,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "runPluggySync",
-          "startLine": 200,
-          "endLine": 209,
+          "startLine": 213,
+          "endLine": 222,
           "lines": 10
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "findCycleAnchorDay",
-          "startLine": 21,
-          "endLine": 29,
+          "startLine": 22,
+          "endLine": 30,
           "lines": 9
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 22,
-          "endLine": 22,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/predictability.ts",
-          "name": "anonymous",
-          "startLine": 25,
-          "endLine": 25,
+          "startLine": 23,
+          "endLine": 23,
           "lines": 1
         },
         {
@@ -33037,79 +34066,86 @@
         },
         {
           "file": "lib/server/predictability.ts",
+          "name": "anonymous",
+          "startLine": 27,
+          "endLine": 27,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/predictability.ts",
           "name": "eventAccountName",
-          "startLine": 31,
-          "endLine": 33,
+          "startLine": 32,
+          "endLine": 34,
           "lines": 3
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "toBudgetItem",
-          "startLine": 35,
-          "endLine": 44,
+          "startLine": 36,
+          "endLine": 45,
           "lines": 10
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "listPredictabilityExpenses",
-          "startLine": 50,
-          "endLine": 100,
+          "startLine": 52,
+          "endLine": 102,
           "lines": 51
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 55,
-          "endLine": 55,
+          "startLine": 57,
+          "endLine": 57,
           "lines": 1
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 74,
-          "endLine": 74,
+          "startLine": 77,
+          "endLine": 77,
           "lines": 1
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 75,
-          "endLine": 75,
+          "startLine": 77,
+          "endLine": 77,
           "lines": 1
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 80,
-          "endLine": 84,
+          "startLine": 82,
+          "endLine": 86,
           "lines": 5
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 87,
-          "endLine": 90,
+          "startLine": 89,
+          "endLine": 92,
           "lines": 4
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 92,
-          "endLine": 99,
+          "startLine": 94,
+          "endLine": 101,
           "lines": 8
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "getPredictability",
-          "startLine": 102,
-          "endLine": 121,
+          "startLine": 104,
+          "endLine": 123,
           "lines": 20
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 118,
-          "endLine": 118,
+          "startLine": 120,
+          "endLine": 120,
           "lines": 1
         },
         {
@@ -33512,52 +34548,178 @@
           "lines": 1
         },
         {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "isScheduledIn",
+          "startLine": 12,
+          "endLine": 14,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "autoLinkRecurringOccurrences",
+          "startLine": 17,
+          "endLine": 50,
+          "lines": 34
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 26,
+          "endLine": 26,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 27,
+          "endLine": 27,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 29,
+          "endLine": 29,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 30,
+          "endLine": 30,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 30,
+          "endLine": 30,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 31,
+          "endLine": 31,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "anonymous",
+          "startLine": 36,
+          "endLine": 43,
+          "lines": 8
+        },
+        {
+          "file": "lib/server/recurring/auto-link.ts",
+          "name": "autoLinkRecentRecurringOccurrences",
+          "startLine": 53,
+          "endLine": 56,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "linkEntryId",
+          "startLine": 11,
+          "endLine": 13,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "listOccurrenceLinks",
+          "startLine": 15,
+          "endLine": 17,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "listRecurringMatchCandidates",
+          "startLine": 23,
+          "endLine": 63,
+          "lines": 41
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "anonymous",
+          "startLine": 37,
+          "endLine": 37,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "anonymous",
+          "startLine": 38,
+          "endLine": 48,
+          "lines": 11
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "anonymous",
+          "startLine": 50,
+          "endLine": 50,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "anonymous",
+          "startLine": 51,
+          "endLine": 61,
+          "lines": 11
+        },
+        {
+          "file": "lib/server/recurring/candidates.ts",
+          "name": "anonymous",
+          "startLine": 62,
+          "endLine": 62,
+          "lines": 1
+        },
+        {
           "file": "lib/server/recurring/generation.ts",
           "name": "markTemplateGenerated",
-          "startLine": 14,
-          "endLine": 31,
+          "startLine": 15,
+          "endLine": 32,
           "lines": 18
         },
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "settleDueRecurringExpenses",
-          "startLine": 34,
-          "endLine": 41,
+          "startLine": 35,
+          "endLine": 42,
           "lines": 8
         },
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 39,
+          "endLine": 39,
           "lines": 1
         },
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 39,
+          "endLine": 39,
           "lines": 1
         },
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "generateRecurringTransactions",
-          "startLine": 43,
-          "endLine": 114,
-          "lines": 72
+          "startLine": 44,
+          "endLine": 71,
+          "lines": 28
         },
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "anonymous",
-          "startLine": 63,
-          "endLine": 63,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/recurring/generation.ts",
-          "name": "anonymous",
-          "startLine": 63,
-          "endLine": 63,
+          "startLine": 64,
+          "endLine": 64,
           "lines": 1
         },
         {
@@ -33570,15 +34732,351 @@
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "anonymous",
-          "startLine": 76,
-          "endLine": 76,
+          "startLine": 65,
+          "endLine": 65,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/generation.ts",
+          "name": "generateMissingOccurrences",
+          "startLine": 73,
+          "endLine": 127,
+          "lines": 55
+        },
+        {
+          "file": "lib/server/recurring/generation.ts",
+          "name": "anonymous",
+          "startLine": 89,
+          "endLine": 89,
           "lines": 1
         },
         {
           "file": "lib/server/recurring/generation.ts",
           "name": "anonymous",
-          "startLine": 81,
-          "endLine": 81,
+          "startLine": 94,
+          "endLine": 94,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "listRecurringLinkCandidates",
+          "startLine": 24,
+          "endLine": 52,
+          "lines": 29
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 36,
+          "endLine": 36,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 37,
+          "endLine": 37,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 38,
+          "endLine": 38,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 39,
+          "endLine": 39,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 41,
+          "endLine": 41,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 42,
+          "endLine": 42,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 43,
+          "endLine": 43,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 44,
+          "endLine": 44,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 44,
+          "endLine": 44,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 48,
+          "endLine": 48,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 49,
+          "endLine": 49,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "saveRecurringLinks",
+          "startLine": 58,
+          "endLine": 94,
+          "lines": 37
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 62,
+          "endLine": 62,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 64,
+          "endLine": 64,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 65,
+          "endLine": 65,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 70,
+          "endLine": 70,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 71,
+          "endLine": 71,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 74,
+          "endLine": 93,
+          "lines": 20
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 75,
+          "endLine": 75,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 76,
+          "endLine": 76,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 76,
+          "endLine": 76,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 77,
+          "endLine": 77,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 77,
+          "endLine": 77,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 78,
+          "endLine": 78,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 78,
+          "endLine": 78,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 82,
+          "endLine": 82,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/links.ts",
+          "name": "anonymous",
+          "startLine": 84,
+          "endLine": 91,
+          "lines": 8
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "inRange",
+          "startLine": 12,
+          "endLine": 14,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "listActiveLinks",
+          "startLine": 17,
+          "endLine": 23,
+          "lines": 7
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 22,
+          "endLine": 22,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "listRecordedOccurrenceKeys",
+          "startLine": 29,
+          "endLine": 43,
+          "lines": 15
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 39,
+          "endLine": 39,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 39,
+          "endLine": 39,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 40,
+          "endLine": 40,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 42,
+          "endLine": 42,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 42,
+          "endLine": 42,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "addEntry",
+          "startLine": 45,
+          "endLine": 49,
+          "lines": 5
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "listRecurringOccurrences",
+          "startLine": 52,
+          "endLine": 75,
+          "lines": 24
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 55,
+          "endLine": 55,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 73,
+          "endLine": 73,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "listPaidRecurringTemplateIds",
+          "startLine": 78,
+          "endLine": 91,
+          "lines": 14
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 88,
+          "endLine": 88,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 88,
+          "endLine": 88,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 89,
+          "endLine": 89,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/recurring/occurrences.ts",
+          "name": "anonymous",
+          "startLine": 89,
+          "endLine": 89,
           "lines": 1
         },
         {
@@ -33690,15 +35188,8 @@
           "file": "lib/server/recurring-occurrences.ts",
           "name": "recurringOccurrences",
           "startLine": 5,
-          "endLine": 20,
-          "lines": 16
-        },
-        {
-          "file": "lib/server/recurring-occurrences.ts",
-          "name": "anonymous",
-          "startLine": 19,
-          "endLine": 19,
-          "lines": 1
+          "endLine": 12,
+          "lines": 8
         },
         {
           "file": "lib/server/report-request.ts",
@@ -34968,6 +36459,27 @@
           "lines": 10
         },
         {
+          "file": "lib/server/transactions/settlement-ids.ts",
+          "name": "listSettlementTransactionIds",
+          "startLine": 7,
+          "endLine": 16,
+          "lines": 10
+        },
+        {
+          "file": "lib/server/transactions/settlement-ids.ts",
+          "name": "anonymous",
+          "startLine": 13,
+          "endLine": 13,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/transactions/settlement-ids.ts",
+          "name": "anonymous",
+          "startLine": 14,
+          "endLine": 14,
+          "lines": 1
+        },
+        {
           "file": "lib/server/transactions/update-funded.ts",
           "name": "updateInvestmentFundedExpenseInTransaction",
           "startLine": 19,
@@ -35801,11 +37313,67 @@
           "lines": 5
         },
         {
+          "file": "lib/utils/components/investment-chart.ts",
+          "name": "tickFormatter",
+          "startLine": 14,
+          "endLine": 14,
+          "lines": 1
+        },
+        {
+          "file": "lib/utils/components/investment-contribution-chart.ts",
+          "name": "bankBackfillCents",
+          "startLine": 11,
+          "endLine": 13,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/components/investment-contribution-chart.ts",
+          "name": "contributionHistoryDescription",
+          "startLine": 15,
+          "endLine": 19,
+          "lines": 5
+        },
+        {
           "file": "lib/utils/components/investment-growth-chart.ts",
           "name": "formatAxisCurrency",
           "startLine": 9,
           "endLine": 11,
           "lines": 3
+        },
+        {
+          "file": "lib/utils/components/investment-history.ts",
+          "name": "formatSignedPercent",
+          "startLine": 20,
+          "endLine": 22,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/components/investment-history.ts",
+          "name": "formatAxisPercent",
+          "startLine": 24,
+          "endLine": 26,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/components/investment-history.ts",
+          "name": "formatShare",
+          "startLine": 28,
+          "endLine": 30,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/components/investment-history.ts",
+          "name": "isInvestmentHistoryPeriod",
+          "startLine": 32,
+          "endLine": 34,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/components/investment-history.ts",
+          "name": "anonymous",
+          "startLine": 33,
+          "endLine": 33,
+          "lines": 1
         },
         {
           "file": "lib/utils/components/investment-movement-list.ts",
@@ -36141,33 +37709,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 11793,
-      "total": 13071
+      "covered": 12264,
+      "total": 13555
     },
     "statements": {
-      "covered": 13517,
-      "total": 15083
+      "covered": 14108,
+      "total": 15692
     },
     "functions": {
-      "covered": 4353,
-      "total": 4963
+      "covered": 4559,
+      "total": 5182
     },
     "branches": {
-      "covered": 8682,
-      "total": 10537
+      "covered": 9040,
+      "total": 10943
     }
   },
   "duplication": {
-    "totalLines": 59032,
+    "totalLines": 60641,
     "duplicatedLines": 382,
     "fragments": 42
   },
-  "headSha": "e18d2804e0bf731fa90064f0ebdcebb91576bca3",
-  "runId": "45870869545",
+  "headSha": "c714752648f23526ed4b30ed93a2a4fcf14fd77e",
+  "runId": "46187183463",
   "runAttempt": "1",
   "source": {
-    "commit": "e18d2804e0bf731fa90064f0ebdcebb91576bca3",
-    "runId": "45870869545",
+    "commit": "c714752648f23526ed4b30ed93a2a4fcf14fd77e",
+    "runId": "46187183463",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
