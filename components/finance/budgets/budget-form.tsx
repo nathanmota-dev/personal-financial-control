@@ -7,7 +7,8 @@ import { FinanceField } from "@/components/finance/finance-field";
 import { MoneyInput } from "@/components/finance/money-input";
 import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { FormSelect } from "@/components/finance/form-select";
+import { SelectItem } from "@/components/ui/select";
 import { centsToMoneyInput, moneyInputToCents } from "@/lib/finance-ui";
 import type { BudgetFormProps } from "@/lib/interfaces/budgets";
 
@@ -28,10 +29,9 @@ export function BudgetForm({ month, categories, limit, onSaved, onCancel }: Budg
   return (
     <form onSubmit={(event) => { event.preventDefault(); submit(); }} className="space-y-5">
       {!limit && <FinanceField label="Categoria">
-        <Select name="categoryId" value={categoryId} onValueChange={setCategoryId} disabled={pending} required>
-          <SelectTrigger aria-label="Categoria" className="w-full"><SelectValue placeholder="Selecione uma categoria" /></SelectTrigger>
-          <SelectContent>{categories.map((category) => <SelectItem key={category.id} value={category.id}><CategoryOptionLabel category={category} /></SelectItem>)}</SelectContent>
-        </Select>
+        <FormSelect name="categoryId" aria-label="Categoria" placeholder="Selecione uma categoria" value={categoryId} onValueChange={setCategoryId} disabled={pending} required>
+          {categories.map((category) => <SelectItem key={category.id} value={category.id}><CategoryOptionLabel category={category} /></SelectItem>)}
+        </FormSelect>
       </FinanceField>}
       <FinanceField label="Limite mensal (R$)">
         <MoneyInput name="amount" aria-label={limit ? `Limite de ${categories[0]?.name ?? "categoria"}` : "Limite mensal (R$)"} value={amount} onValueChange={setAmount} required disabled={pending} placeholder="0,00" />

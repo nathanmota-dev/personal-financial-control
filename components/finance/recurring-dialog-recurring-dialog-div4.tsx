@@ -32,7 +32,7 @@ export function RecurringDialogDiv4({ formId, selectedCategoryId, setSelectedCat
                   >
                     <SelectValue placeholder="Selecione a categoria" />
                   </SelectTrigger>
-                  <SelectContent className={recurringSelectContentClassName}>
+                  <SelectContent position="popper" className={recurringSelectContentClassName}>
                     {filteredCategories.map((category) => (
                       <SelectItem
                         key={category.id}
