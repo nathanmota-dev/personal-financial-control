@@ -18,27 +18,27 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 12264,
-          "total": 13555
+          "covered": 12310,
+          "total": 13594
         },
         "statements": {
-          "covered": 14108,
-          "total": 15692
+          "covered": 14157,
+          "total": 15736
         },
         "functions": {
-          "covered": 4559,
-          "total": 5182
+          "covered": 4577,
+          "total": 5197
         },
         "branches": {
-          "covered": 9040,
-          "total": 10943
+          "covered": 9107,
+          "total": 11008
         }
       },
-      "coverageFileCount": 1365,
+      "coverageFileCount": 1376,
       "duplication": {
-        "totalLines": 60641,
-        "duplicatedLines": 382,
-        "fragments": 42
+        "totalLines": 60880,
+        "duplicatedLines": 367,
+        "fragments": 41
       },
       "lintViolations": 0,
       "files": {
@@ -69,7 +69,7 @@
         "app/(finance)/investments/page.tsx": 13,
         "app/(finance)/investments/portfolio/loading.tsx": 1,
         "app/(finance)/investments/portfolio/page.tsx": 13,
-        "app/(finance)/layout.tsx": 43,
+        "app/(finance)/layout.tsx": 51,
         "app/(finance)/loading.tsx": 1,
         "app/(finance)/not-found.tsx": 5,
         "app/(finance)/predictability/loading.tsx": 1,
@@ -177,9 +177,9 @@
         "components/finance/budgets/budget-actions.tsx": 19,
         "components/finance/budgets/budget-card.tsx": 17,
         "components/finance/budgets/budget-copy.tsx": 22,
-        "components/finance/budgets/budget-dialog.tsx": 29,
-        "components/finance/budgets/budget-expenses.tsx": 26,
-        "components/finance/budgets/budget-form.tsx": 43,
+        "components/finance/budgets/budget-dialog.tsx": 30,
+        "components/finance/budgets/budget-expenses.tsx": 27,
+        "components/finance/budgets/budget-form.tsx": 46,
         "components/finance/budgets/budget-remove.tsx": 22,
         "components/finance/budgets/budget-row.tsx": 66,
         "components/finance/budgets/budget-rules.tsx": 13,
@@ -211,6 +211,12 @@
         "components/finance/calculators/income-summary.tsx": 39,
         "components/finance/calculators/income-table.tsx": 12,
         "components/finance/calculators/pj-regime-guide.tsx": 21,
+        "components/finance/category-markers/category-preview.tsx": 37,
+        "components/finance/category-markers/context.ts": 19,
+        "components/finance/category-markers/group-picker.tsx": 39,
+        "components/finance/category-markers/marker-icon.tsx": 13,
+        "components/finance/category-markers/option-label.tsx": 18,
+        "components/finance/category-markers/provider.tsx": 13,
         "components/finance/category-spending-charts.tsx": 8,
         "components/finance/chat/chat-composer.tsx": 44,
         "components/finance/chat/chat-context.ts": 13,
@@ -239,14 +245,14 @@
         "components/finance/credit-card-month-loading.tsx": 23,
         "components/finance/credit-card-month-strip-credit-card-month-strip-section1.tsx": 48,
         "components/finance/credit-card-month-strip.tsx": 66,
-        "components/finance/credit-card-next-invoice-card-credit-card-next-invoice-card-dialog-content1.tsx": 58,
+        "components/finance/credit-card-next-invoice-card-credit-card-next-invoice-card-dialog-content1.tsx": 51,
         "components/finance/credit-card-next-invoice-card.tsx": 77,
         "components/finance/credit-card-page-actions.tsx": 54,
-        "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx": 102,
-        "components/finance/credit-card-purchase-dialog.tsx": 128,
+        "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx": 97,
+        "components/finance/credit-card-purchase-dialog.tsx": 129,
         "components/finance/credit-card-setup-card.tsx": 16,
         "components/finance/credit-card-transaction-row.tsx": 72,
-        "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx": 106,
+        "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx": 107,
         "components/finance/credit-card-transactions-panel.tsx": 36,
         "components/finance/credit-card-view-credit-card-view-div1.tsx": 89,
         "components/finance/credit-card-view.tsx": 146,
@@ -286,6 +292,7 @@
         "components/finance/day-view-tabs.tsx": 56,
         "components/finance/delete-category-button.tsx": 41,
         "components/finance/detail-sheet.tsx": 32,
+        "components/finance/dialog-amount-field.tsx": 31,
         "components/finance/ds/alert-list-item.tsx": 18,
         "components/finance/ds/category-chip.tsx": 21,
         "components/finance/ds/date-group-label.tsx": 17,
@@ -307,9 +314,9 @@
         "components/finance/finance-styles.ts": 19,
         "components/finance/form-select.tsx": 30,
         "components/finance/goals/components/allocation-breakdown-card.tsx": 89,
-        "components/finance/goals/components/allocation-dialog.tsx": 103,
+        "components/finance/goals/components/allocation-dialog.tsx": 104,
         "components/finance/goals/components/archive-dialog.tsx": 52,
-        "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx": 110,
+        "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx": 106,
         "components/finance/goals/components/contribution-dialog.tsx": 33,
         "components/finance/goals/components/goal-archive-card.tsx": 32,
         "components/finance/goals/components/goal-card-item-goal-card-item-div1.tsx": 85,
@@ -320,13 +327,14 @@
         "components/finance/goals/components/goal-metric.tsx": 12,
         "components/finance/goals/components/icon-button.tsx": 35,
         "components/finance/goals/components/index.ts": 9,
+        "components/finance/goals/components/labeled-date-field.tsx": 15,
         "components/finance/goals/components/labeled-input.tsx": 34,
         "components/finance/goals/components/monthly-evolution-card.tsx": 41,
         "components/finance/goals/components/monthly-evolution-chart.tsx": 86,
         "components/finance/goals/components/recent-allocations-card.tsx": 44,
         "components/finance/goals/components/select-field.tsx": 50,
         "components/finance/goals/goals-constants.ts": 83,
-        "components/finance/goals/goals-types.ts": 173,
+        "components/finance/goals/goals-types.ts": 180,
         "components/finance/goals/goals-utils.ts": 98,
         "components/finance/goals-view-goals-view-div2.tsx": 82,
         "components/finance/goals-view-goals-view-section1.tsx": 51,
@@ -336,7 +344,7 @@
         "components/finance/housing-templates.tsx": 41,
         "components/finance/housing-view.tsx": 50,
         "components/finance/inline-warning.tsx": 10,
-        "components/finance/investment-asset-detail-view.tsx": 96,
+        "components/finance/investment-asset-detail-view.tsx": 98,
         "components/finance/investment-asset-hero.tsx": 33,
         "components/finance/investment-asset-result.tsx": 64,
         "components/finance/investment-benchmark-chart-plot.tsx": 31,
@@ -347,7 +355,7 @@
         "components/finance/investment-contribution-chart.tsx": 48,
         "components/finance/investment-evolution-chart-plot.tsx": 33,
         "components/finance/investment-evolution-chart.tsx": 36,
-        "components/finance/investment-field.tsx": 38,
+        "components/finance/investment-field.tsx": 46,
         "components/finance/investment-growth-chart-investment-growth-chart-chart-container1.tsx": 92,
         "components/finance/investment-growth-chart.tsx": 78,
         "components/finance/investment-growth-summary-metric.tsx": 20,
@@ -364,7 +372,7 @@
         "components/finance/investment-overview-link.tsx": 23,
         "components/finance/investment-overview-view.tsx": 101,
         "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-dialog-footer3.tsx": 34,
-        "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx": 35,
+        "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx": 34,
         "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-portfolio-field1.tsx": 36,
         "components/finance/investment-portfolio/allocation-dialog.tsx": 112,
         "components/finance/investment-portfolio/distribution-chart-distribution-chart-card-content1.tsx": 104,
@@ -394,7 +402,7 @@
         "components/finance/investment-position-row.tsx": 40,
         "components/finance/investment-reduction-dialog-investment-reduction-dialog-div2.tsx": 67,
         "components/finance/investment-reduction-dialog-investment-reduction-dialog-section1.tsx": 72,
-        "components/finance/investment-reduction-dialog.tsx": 108,
+        "components/finance/investment-reduction-dialog.tsx": 99,
         "components/finance/investments-view-investments-view-card1.tsx": 79,
         "components/finance/investments-view-investments-view-div2.tsx": 74,
         "components/finance/investments-view-investments-view-section1.tsx": 29,
@@ -439,7 +447,7 @@
         "components/finance/onboarding/theme-preview.tsx": 13,
         "components/finance/onboarding/theme-step.tsx": 25,
         "components/finance/onboarding/welcome-step.tsx": 26,
-        "components/finance/open-finance/open-finance-category-review-row.tsx": 34,
+        "components/finance/open-finance/open-finance-category-review-row.tsx": 35,
         "components/finance/open-finance/open-finance-category-review.tsx": 32,
         "components/finance/open-finance/open-finance-category-suggestion.tsx": 24,
         "components/finance/open-finance/open-finance-identity-card.tsx": 24,
@@ -449,7 +457,7 @@
         "components/finance/open-finance/open-finance-item-card.tsx": 40,
         "components/finance/open-finance/open-finance-item-form.tsx": 44,
         "components/finance/open-finance/open-finance-link-row.tsx": 54,
-        "components/finance/open-finance/open-finance-remove-item.tsx": 35,
+        "components/finance/open-finance/open-finance-remove-item.tsx": 36,
         "components/finance/open-finance/open-finance-run-attention.tsx": 23,
         "components/finance/open-finance/open-finance-run-invoices.tsx": 26,
         "components/finance/open-finance/open-finance-run-summary.tsx": 37,
@@ -459,7 +467,7 @@
         "components/finance/open-finance/open-finance-workspace.tsx": 45,
         "components/finance/open-finance/pluggy-daily-sync.tsx": 41,
         "components/finance/operational-portfolio-hero.tsx": 41,
-        "components/finance/operational-portfolio-view.tsx": 120,
+        "components/finance/operational-portfolio-view.tsx": 121,
         "components/finance/page-header.tsx": 13,
         "components/finance/predictability/labels.ts": 59,
         "components/finance/predictability/predictability-alerts.tsx": 35,
@@ -476,8 +484,8 @@
         "components/finance/predictability/predictability-mobile-day.tsx": 36,
         "components/finance/predictability/predictability-month-picker.tsx": 21,
         "components/finance/predictability/predictability-simulation-banner.tsx": 73,
-        "components/finance/predictability/predictability-simulation-dialog.tsx": 42,
-        "components/finance/predictability/predictability-simulation-form.tsx": 65,
+        "components/finance/predictability/predictability-simulation-dialog.tsx": 43,
+        "components/finance/predictability/predictability-simulation-form.tsx": 66,
         "components/finance/predictability/predictability-status-chip.tsx": 12,
         "components/finance/predictability/predictability-table-row.tsx": 37,
         "components/finance/predictability/predictability-table.tsx": 76,
@@ -504,7 +512,7 @@
         "components/finance/projected-balance-components/projected-balance-calendar-nav.tsx": 61,
         "components/finance/projected-balance-components/projected-balance-calendar.tsx": 94,
         "components/finance/projected-balance-components/projection-simulation-dialog-projection-simulation-dialog-form1.tsx": 107,
-        "components/finance/projected-balance-components/projection-simulation-dialog.tsx": 113,
+        "components/finance/projected-balance-components/projection-simulation-dialog.tsx": 114,
         "components/finance/projected-balance-components/simulation-panel.tsx": 113,
         "components/finance/projected-balance-components/status-badge.tsx": 13,
         "components/finance/projected-balance-components/summary.tsx": 105,
@@ -518,12 +526,12 @@
         "components/finance/recurring-calendar-nav.tsx": 53,
         "components/finance/recurring-calendar.tsx": 62,
         "components/finance/recurring-card.tsx": 69,
-        "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx": 104,
-        "components/finance/recurring-dialog-recurring-dialog-div1.tsx": 57,
+        "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx": 105,
+        "components/finance/recurring-dialog-recurring-dialog-div1.tsx": 58,
         "components/finance/recurring-dialog-recurring-dialog-div2.tsx": 65,
         "components/finance/recurring-dialog-recurring-dialog-div3.tsx": 48,
-        "components/finance/recurring-dialog-recurring-dialog-div4.tsx": 55,
-        "components/finance/recurring-dialog-recurring-dialog-div5.tsx": 48,
+        "components/finance/recurring-dialog-recurring-dialog-div4.tsx": 56,
+        "components/finance/recurring-dialog-recurring-dialog-div5.tsx": 19,
         "components/finance/recurring-dialog-recurring-dialog-div6.tsx": 83,
         "components/finance/recurring-dialog.tsx": 82,
         "components/finance/recurring-generated-entries.tsx": 23,
@@ -568,18 +576,18 @@
         "components/finance/reports/summary-evidence.tsx": 10,
         "components/finance/reports/tables.tsx": 40,
         "components/finance/reports/view-loading.tsx": 8,
-        "components/finance/reserve-classification-dialog.tsx": 24,
+        "components/finance/reserve-classification-dialog.tsx": 21,
         "components/finance/reserve-contribution-form.tsx": 49,
-        "components/finance/reserve-destination-dialog.tsx": 23,
+        "components/finance/reserve-destination-dialog.tsx": 21,
         "components/finance/reserve-destination-notice.tsx": 31,
         "components/finance/reserve-destination-row.tsx": 69,
         "components/finance/reserve-figure.tsx": 15,
         "components/finance/reserve-shortcut-buttons.tsx": 17,
-        "components/finance/reserve-withdrawal-dialog.tsx": 22,
+        "components/finance/reserve-withdrawal-dialog.tsx": 20,
         "components/finance/reserve-withdrawal-notice.tsx": 27,
         "components/finance/reserve-withdrawal-row.tsx": 38,
         "components/finance/route-status.tsx": 21,
-        "components/finance/settings/settings-account-row.tsx": 49,
+        "components/finance/settings/settings-account-row.tsx": 48,
         "components/finance/settings/settings-accounts-panel.tsx": 38,
         "components/finance/settings/settings-ai-fields.tsx": 94,
         "components/finance/settings/settings-ai-key-field.tsx": 55,
@@ -594,30 +602,30 @@
         "components/finance/settings/settings-card-tile.tsx": 31,
         "components/finance/settings/settings-cards-panel.tsx": 46,
         "components/finance/settings/settings-categories-panel.tsx": 64,
-        "components/finance/settings/settings-category-row.tsx": 33,
+        "components/finance/settings/settings-category-row.tsx": 32,
         "components/finance/settings/settings-category-suggestion.tsx": 40,
         "components/finance/settings/settings-category-suggestions.tsx": 42,
         "components/finance/settings/settings-reserve-panel.tsx": 26,
         "components/finance/settings-view.tsx": 112,
-        "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx": 111,
-        "components/finance/setup-dialogs-category-setup-dialog-content.tsx": 64,
-        "components/finance/setup-dialogs.tsx": 205,
+        "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx": 118,
+        "components/finance/setup-dialogs-category-setup-dialog-content.tsx": 65,
+        "components/finance/setup-dialogs.tsx": 211,
         "components/finance/sidebar-footer.tsx": 43,
         "components/finance/sidebar-navigation-links.tsx": 102,
         "components/finance/sidebar-navigation.tsx": 57,
         "components/finance/stale-position-row.tsx": 39,
-        "components/finance/stale-positions-dialog.tsx": 23,
+        "components/finance/stale-positions-dialog.tsx": 21,
         "components/finance/stale-positions-notice.tsx": 31,
         "components/finance/status-dot-badge.tsx": 25,
         "components/finance/theme-toggle.tsx": 35,
-        "components/finance/transaction-actions-transfer-dialog-dialog1.tsx": 109,
-        "components/finance/transaction-actions.tsx": 114,
+        "components/finance/transaction-actions-transfer-dialog-dialog1.tsx": 107,
+        "components/finance/transaction-actions.tsx": 115,
         "components/finance/transaction-destination-button.tsx": 26,
-        "components/finance/transaction-dialog-transaction-dialog-dialog7.tsx": 96,
+        "components/finance/transaction-dialog-transaction-dialog-dialog7.tsx": 97,
         "components/finance/transaction-dialog-transaction-dialog-div2.tsx": 45,
-        "components/finance/transaction-dialog-transaction-dialog-div3.tsx": 49,
-        "components/finance/transaction-dialog-transaction-dialog-div4.tsx": 35,
-        "components/finance/transaction-dialog-transaction-dialog-div5.tsx": 36,
+        "components/finance/transaction-dialog-transaction-dialog-div3.tsx": 50,
+        "components/finance/transaction-dialog-transaction-dialog-div4.tsx": 36,
+        "components/finance/transaction-dialog-transaction-dialog-div5.tsx": 18,
         "components/finance/transaction-dialog-transaction-dialog-div6.tsx": 96,
         "components/finance/transaction-dialog-transaction-dialog-fieldset1.tsx": 73,
         "components/finance/transaction-dialog-transaction-dialog-investment-reduction-dialog8.tsx": 30,
@@ -626,6 +634,7 @@
         "components/finance/transaction-filters.tsx": 132,
         "components/finance/transaction-list-row.tsx": 78,
         "components/finance/transaction-list.tsx": 51,
+        "components/finance/transaction-type-option.tsx": 20,
         "components/finance/transactions-flow-bar.tsx": 12,
         "components/finance/transactions-summary.tsx": 36,
         "components/finance/transactions-view.tsx": 153,
@@ -635,7 +644,7 @@
         "components/i18n/locale-dom-bridge.tsx": 167,
         "components/providers.tsx": 40,
         "components/ui/accordion.tsx": 81,
-        "components/ui/alert-dialog.tsx": 199,
+        "components/ui/alert-dialog.tsx": 218,
         "components/ui/alert.tsx": 76,
         "components/ui/aspect-ratio.tsx": 11,
         "components/ui/avatar.tsx": 109,
@@ -661,7 +670,7 @@
         "components/ui/command.tsx": 195,
         "components/ui/context-menu.tsx": 252,
         "components/ui/date-picker-field.tsx": 134,
-        "components/ui/dialog.tsx": 192,
+        "components/ui/dialog.tsx": 200,
         "components/ui/direction.tsx": 22,
         "components/ui/drawer.tsx": 123,
         "components/ui/dropdown-menu.tsx": 260,
@@ -743,6 +752,7 @@
         "hooks/use-open-finance.ts": 74,
         "hooks/use-report-views.ts": 35,
         "lib/account-illustrations.ts": 5,
+        "lib/account-type-icons.ts": 8,
         "lib/ai-model-catalog.ts": 90,
         "lib/ai-settings-form.ts": 25,
         "lib/auth/client.ts": 27,
@@ -766,7 +776,7 @@
         "lib/calculators-catalog.ts": 29,
         "lib/category-catalog.ts": 138,
         "lib/category-defaults.ts": 81,
-        "lib/category-markers.ts": 55,
+        "lib/category-markers.ts": 63,
         "lib/category-spending.ts": 34,
         "lib/chat/capture-mcp-tools.ts": 26,
         "lib/chat/tool-labels.ts": 22,
@@ -842,6 +852,7 @@
         "lib/demo/fixture-data/transfers.ts": 23,
         "lib/demo/fixture.ts": 37,
         "lib/demo/mode.ts": 6,
+        "lib/dialog-illustrations.ts": 24,
         "lib/env.ts": 103,
         "lib/expense-groups-presentation.ts": 9,
         "lib/expense-groups.ts": 55,
@@ -866,7 +877,7 @@
         "lib/interfaces/bank-reserve.ts": 41,
         "lib/interfaces/budgets.ts": 29,
         "lib/interfaces/calendar.ts": 12,
-        "lib/interfaces/category-catalog.ts": 12,
+        "lib/interfaces/category-catalog.ts": 46,
         "lib/interfaces/chat-tools.ts": 10,
         "lib/interfaces/component-actions/credit-card-month-strip-show-next-page.ts": 7,
         "lib/interfaces/component-actions/credit-card-month-strip-show-previous-page.ts": 6,
@@ -943,11 +954,11 @@
         "lib/interfaces/date-pickers.ts": 53,
         "lib/interfaces/day-detail.ts": 32,
         "lib/interfaces/day-of-month.ts": 26,
-        "lib/interfaces/design-system.ts": 78,
+        "lib/interfaces/design-system.ts": 98,
         "lib/interfaces/expense-groups.ts": 39,
         "lib/interfaces/finance-actions.ts": 9,
         "lib/interfaces/finance-command.ts": 49,
-        "lib/interfaces/finance-fields.ts": 69,
+        "lib/interfaces/finance-fields.ts": 80,
         "lib/interfaces/finance-presentation.ts": 53,
         "lib/interfaces/finance-utils.ts": 10,
         "lib/interfaces/financial-json.ts": 13,
@@ -1029,7 +1040,7 @@
         "lib/interfaces/render/recurring-dialog-recurring-dialog-div4.ts": 8,
         "lib/interfaces/render/recurring-dialog-recurring-dialog-div5.ts": 8,
         "lib/interfaces/render/recurring-dialog-recurring-dialog-div6.ts": 20,
-        "lib/interfaces/render/setup-dialogs-account-setup-dialog-dialog-content1.ts": 22,
+        "lib/interfaces/render/setup-dialogs-account-setup-dialog-dialog-content1.ts": 23,
         "lib/interfaces/render/tooltip-chart-tooltip-content-div1.ts": 17,
         "lib/interfaces/render/transaction-actions-transfer-dialog-dialog1.ts": 11,
         "lib/interfaces/render/transaction-dialog-transaction-dialog-dialog7.ts": 30,
@@ -1074,7 +1085,7 @@
         "lib/interfaces/stages/validate-purpose-allocation-capacity.ts": 8,
         "lib/interfaces/stale-positions.ts": 9,
         "lib/interfaces/transaction-funding.ts": 14,
-        "lib/interfaces/transactions.ts": 180,
+        "lib/interfaces/transactions.ts": 184,
         "lib/investment-asset-illustrations.ts": 6,
         "lib/investment-class-distribution.ts": 11,
         "lib/investment-history.ts": 191,
@@ -1566,15 +1577,36 @@
         {
           "file": "app/(finance)/layout.tsx",
           "name": "FinanceLayout",
-          "startLine": 17,
-          "endLine": 43,
-          "lines": 27
+          "startLine": 19,
+          "endLine": 51,
+          "lines": 33
         },
         {
           "file": "app/(finance)/layout.tsx",
           "name": "anonymous",
-          "startLine": 27,
-          "endLine": 27,
+          "startLine": 29,
+          "endLine": 29,
+          "lines": 1
+        },
+        {
+          "file": "app/(finance)/layout.tsx",
+          "name": "anonymous",
+          "startLine": 32,
+          "endLine": 32,
+          "lines": 1
+        },
+        {
+          "file": "app/(finance)/layout.tsx",
+          "name": "anonymous",
+          "startLine": 32,
+          "endLine": 32,
+          "lines": 1
+        },
+        {
+          "file": "app/(finance)/layout.tsx",
+          "name": "anonymous",
+          "startLine": 33,
+          "endLine": 33,
           "lines": 1
         },
         {
@@ -3827,64 +3859,71 @@
         {
           "file": "components/finance/budgets/budget-dialog.tsx",
           "name": "BudgetDialog",
-          "startLine": 13,
-          "endLine": 29,
+          "startLine": 14,
+          "endLine": 30,
           "lines": 17
         },
         {
           "file": "components/finance/budgets/budget-dialog.tsx",
           "name": "anonymous",
-          "startLine": 25,
-          "endLine": 25,
+          "startLine": 26,
+          "endLine": 26,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/budgets/budget-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 26,
+          "endLine": 26,
           "lines": 1
         },
         {
           "file": "components/finance/budgets/budget-expenses.tsx",
           "name": "BudgetExpenses",
-          "startLine": 13,
-          "endLine": 26,
+          "startLine": 14,
+          "endLine": 27,
           "lines": 14
         },
         {
           "file": "components/finance/budgets/budget-expenses.tsx",
           "name": "anonymous",
-          "startLine": 19,
-          "endLine": 23,
+          "startLine": 20,
+          "endLine": 24,
           "lines": 5
         },
         {
           "file": "components/finance/budgets/budget-form.tsx",
           "name": "BudgetForm",
-          "startLine": 12,
-          "endLine": 43,
+          "startLine": 15,
+          "endLine": 46,
           "lines": 32
         },
         {
           "file": "components/finance/budgets/budget-form.tsx",
           "name": "submit",
-          "startLine": 17,
-          "endLine": 25,
+          "startLine": 20,
+          "endLine": 28,
           "lines": 9
         },
         {
           "file": "components/finance/budgets/budget-form.tsx",
           "name": "anonymous",
-          "startLine": 18,
-          "endLine": 24,
+          "startLine": 21,
+          "endLine": 27,
           "lines": 7
         },
         {
           "file": "components/finance/budgets/budget-form.tsx",
           "name": "anonymous",
-          "startLine": 27,
-          "endLine": 27,
+          "startLine": 30,
+          "endLine": 30,
           "lines": 1
         },
         {
           "file": "components/finance/budgets/budget-form.tsx",
           "name": "anonymous",
-          "startLine": 31,
-          "endLine": 31,
+          "startLine": 33,
+          "endLine": 33,
           "lines": 1
         },
         {
@@ -4630,6 +4669,76 @@
           "lines": 5
         },
         {
+          "file": "components/finance/category-markers/category-preview.tsx",
+          "name": "CategoryPreview",
+          "startLine": 9,
+          "endLine": 37,
+          "lines": 29
+        },
+        {
+          "file": "components/finance/category-markers/category-preview.tsx",
+          "name": "anonymous",
+          "startLine": 10,
+          "endLine": 10,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/category-markers/context.ts",
+          "name": "useCategoryMarker",
+          "startLine": 14,
+          "endLine": 19,
+          "lines": 6
+        },
+        {
+          "file": "components/finance/category-markers/group-picker.tsx",
+          "name": "CategoryGroupPicker",
+          "startLine": 11,
+          "endLine": 39,
+          "lines": 29
+        },
+        {
+          "file": "components/finance/category-markers/group-picker.tsx",
+          "name": "anonymous",
+          "startLine": 16,
+          "endLine": 16,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/category-markers/group-picker.tsx",
+          "name": "anonymous",
+          "startLine": 20,
+          "endLine": 36,
+          "lines": 17
+        },
+        {
+          "file": "components/finance/category-markers/marker-icon.tsx",
+          "name": "CategoryMarkerIcon",
+          "startLine": 5,
+          "endLine": 13,
+          "lines": 9
+        },
+        {
+          "file": "components/finance/category-markers/option-label.tsx",
+          "name": "CategoryOptionLabel",
+          "startLine": 10,
+          "endLine": 18,
+          "lines": 9
+        },
+        {
+          "file": "components/finance/category-markers/provider.tsx",
+          "name": "CategoryMarkersProvider",
+          "startLine": 10,
+          "endLine": 13,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/category-markers/provider.tsx",
+          "name": "anonymous",
+          "startLine": 11,
+          "endLine": 11,
+          "lines": 1
+        },
+        {
           "file": "components/finance/category-spending-charts.tsx",
           "name": "CategorySpendingCharts",
           "startLine": 6,
@@ -5242,21 +5351,21 @@
           "file": "components/finance/credit-card-next-invoice-card-credit-card-next-invoice-card-dialog-content1.tsx",
           "name": "CreditCardNextInvoiceCardDialogContent1",
           "startLine": 15,
-          "endLine": 58,
-          "lines": 44
+          "endLine": 51,
+          "lines": 37
         },
         {
           "file": "components/finance/credit-card-next-invoice-card-credit-card-next-invoice-card-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 49,
+          "startLine": 42,
+          "endLine": 42,
           "lines": 1
         },
         {
           "file": "components/finance/credit-card-next-invoice-card-credit-card-next-invoice-card-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 52,
-          "endLine": 52,
+          "startLine": 45,
+          "endLine": 45,
           "lines": 1
         },
         {
@@ -5311,64 +5420,64 @@
         {
           "file": "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx",
           "name": "CreditCardPurchaseDialogForm1",
-          "startLine": 18,
-          "endLine": 102,
-          "lines": 85
-        },
-        {
-          "file": "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx",
-          "name": "anonymous",
-          "startLine": 21,
-          "endLine": 22,
-          "lines": 2
+          "startLine": 19,
+          "endLine": 97,
+          "lines": 79
         },
         {
           "file": "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx",
           "name": "anonymous",
           "startLine": 22,
-          "endLine": 22,
+          "endLine": 23,
+          "lines": 2
+        },
+        {
+          "file": "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx",
+          "name": "anonymous",
+          "startLine": 23,
+          "endLine": 23,
           "lines": 1
         },
         {
           "file": "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx",
           "name": "anonymous",
-          "startLine": 29,
-          "endLine": 33,
+          "startLine": 36,
+          "endLine": 40,
           "lines": 5
         },
         {
           "file": "components/finance/credit-card-purchase-dialog-credit-card-purchase-dialog-form1.tsx",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 50,
+          "startLine": 55,
+          "endLine": 57,
           "lines": 3
         },
         {
           "file": "components/finance/credit-card-purchase-dialog.tsx",
           "name": "CreditCardPurchaseDialog",
-          "startLine": 28,
-          "endLine": 128,
+          "startLine": 29,
+          "endLine": 129,
           "lines": 101
         },
         {
           "file": "components/finance/credit-card-purchase-dialog.tsx",
           "name": "anonymous",
-          "startLine": 46,
-          "endLine": 51,
+          "startLine": 47,
+          "endLine": 52,
           "lines": 6
         },
         {
           "file": "components/finance/credit-card-purchase-dialog.tsx",
           "name": "onSubmit",
-          "startLine": 53,
-          "endLine": 79,
+          "startLine": 54,
+          "endLine": 80,
           "lines": 27
         },
         {
           "file": "components/finance/credit-card-purchase-dialog.tsx",
           "name": "anonymous",
-          "startLine": 86,
-          "endLine": 89,
+          "startLine": 87,
+          "endLine": 90,
           "lines": 4
         },
         {
@@ -5388,57 +5497,57 @@
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "CreditCardTransactionsPanelSection1",
-          "startLine": 17,
-          "endLine": 106,
+          "startLine": 18,
+          "endLine": 107,
           "lines": 90
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 19,
-          "endLine": 19,
+          "startLine": 20,
+          "endLine": 20,
           "lines": 1
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 39,
-          "endLine": 39,
+          "startLine": 40,
+          "endLine": 40,
           "lines": 1
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 46,
-          "endLine": 50,
+          "startLine": 47,
+          "endLine": 51,
           "lines": 5
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 59,
-          "endLine": 59,
+          "startLine": 60,
+          "endLine": 60,
           "lines": 1
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 65,
-          "endLine": 65,
+          "startLine": 66,
+          "endLine": 66,
           "lines": 1
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 79,
-          "endLine": 94,
+          "startLine": 80,
+          "endLine": 95,
           "lines": 16
         },
         {
           "file": "components/finance/credit-card-transactions-panel-credit-card-transactions-panel-section1.tsx",
           "name": "anonymous",
-          "startLine": 83,
-          "endLine": 91,
+          "startLine": 84,
+          "endLine": 92,
           "lines": 9
         },
         {
@@ -6191,6 +6300,13 @@
           "lines": 20
         },
         {
+          "file": "components/finance/dialog-amount-field.tsx",
+          "name": "DialogAmountField",
+          "startLine": 11,
+          "endLine": 31,
+          "lines": 21
+        },
+        {
           "file": "components/finance/ds/alert-list-item.tsx",
           "name": "AlertListItem",
           "startLine": 6,
@@ -6564,64 +6680,64 @@
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "AllocationDialog",
-          "startLine": 23,
-          "endLine": 103,
+          "startLine": 24,
+          "endLine": 104,
           "lines": 81
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 47,
-          "endLine": 50,
+          "startLine": 48,
+          "endLine": 51,
           "lines": 4
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 57,
-          "endLine": 58,
+          "startLine": 58,
+          "endLine": 59,
           "lines": 2
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 58,
-          "endLine": 58,
+          "startLine": 59,
+          "endLine": 59,
           "lines": 1
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
           "startLine": 66,
-          "endLine": 67,
-          "lines": 2
-        },
-        {
-          "file": "components/finance/goals/components/allocation-dialog.tsx",
-          "name": "anonymous",
-          "startLine": 67,
-          "endLine": 67,
+          "endLine": 66,
           "lines": 1
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 82,
-          "endLine": 83,
-          "lines": 2
+          "startLine": 66,
+          "endLine": 66,
+          "lines": 1
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
           "startLine": 83,
-          "endLine": 83,
+          "endLine": 84,
+          "lines": 2
+        },
+        {
+          "file": "components/finance/goals/components/allocation-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 84,
+          "endLine": 84,
           "lines": 1
         },
         {
           "file": "components/finance/goals/components/allocation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 89,
-          "endLine": 89,
+          "startLine": 90,
+          "endLine": 90,
           "lines": 1
         },
         {
@@ -6641,106 +6757,106 @@
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "ContributionDialogDialogContent1",
-          "startLine": 22,
-          "endLine": 110,
-          "lines": 89
+          "startLine": 24,
+          "endLine": 106,
+          "lines": 83
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 41,
+          "startLine": 40,
+          "endLine": 43,
           "lines": 4
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 49,
+          "startLine": 50,
+          "endLine": 51,
           "lines": 2
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 49,
+          "startLine": 51,
+          "endLine": 51,
           "lines": 1
-        },
-        {
-          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
-          "name": "anonymous",
-          "startLine": 57,
-          "endLine": 61,
-          "lines": 5
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
           "startLine": 58,
-          "endLine": 61,
-          "lines": 4
-        },
-        {
-          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
-          "name": "anonymous",
-          "startLine": 67,
-          "endLine": 68,
-          "lines": 2
-        },
-        {
-          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
-          "name": "anonymous",
-          "startLine": 68,
-          "endLine": 68,
+          "endLine": 58,
           "lines": 1
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 70,
-          "endLine": 73,
-          "lines": 4
-        },
-        {
-          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
-          "name": "anonymous",
-          "startLine": 78,
-          "endLine": 79,
-          "lines": 2
-        },
-        {
-          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
-          "name": "anonymous",
-          "startLine": 79,
-          "endLine": 79,
+          "startLine": 58,
+          "endLine": 58,
           "lines": 1
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 81,
-          "endLine": 84,
-          "lines": 4
-        },
-        {
-          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
-          "name": "anonymous",
-          "startLine": 93,
-          "endLine": 94,
+          "startLine": 63,
+          "endLine": 64,
           "lines": 2
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 64,
+          "endLine": 64,
           "lines": 1
         },
         {
           "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 100,
-          "endLine": 100,
+          "startLine": 66,
+          "endLine": 69,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
+          "name": "anonymous",
+          "startLine": 74,
+          "endLine": 75,
+          "lines": 2
+        },
+        {
+          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
+          "name": "anonymous",
+          "startLine": 75,
+          "endLine": 75,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
+          "name": "anonymous",
+          "startLine": 77,
+          "endLine": 80,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
+          "name": "anonymous",
+          "startLine": 89,
+          "endLine": 90,
+          "lines": 2
+        },
+        {
+          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
+          "name": "anonymous",
+          "startLine": 90,
+          "endLine": 90,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/goals/components/contribution-dialog-contribution-dialog-dialog-content1.tsx",
+          "name": "anonymous",
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
@@ -6980,6 +7096,20 @@
           "startLine": 12,
           "endLine": 35,
           "lines": 24
+        },
+        {
+          "file": "components/finance/goals/components/labeled-date-field.tsx",
+          "name": "LabeledDateField",
+          "startLine": 8,
+          "endLine": 15,
+          "lines": 8
+        },
+        {
+          "file": "components/finance/goals/components/labeled-date-field.tsx",
+          "name": "anonymous",
+          "startLine": 12,
+          "endLine": 12,
+          "lines": 1
         },
         {
           "file": "components/finance/goals/components/labeled-input.tsx",
@@ -7376,169 +7506,169 @@
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "today",
-          "startLine": 30,
-          "endLine": 30,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/investment-asset-detail-view.tsx",
-          "name": "emptyForm",
           "startLine": 32,
           "endLine": 32,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
-          "name": "InvestmentAssetDetailView",
+          "name": "emptyForm",
           "startLine": 34,
-          "endLine": 96,
+          "endLine": 34,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-asset-detail-view.tsx",
+          "name": "InvestmentAssetDetailView",
+          "startLine": 36,
+          "endLine": 98,
           "lines": 63
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "openNewOperation",
-          "startLine": 46,
-          "endLine": 46,
+          "startLine": 48,
+          "endLine": 48,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "openEdit",
-          "startLine": 47,
-          "endLine": 51,
+          "startLine": 49,
+          "endLine": 53,
           "lines": 5
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "submitOperation",
-          "startLine": 52,
-          "endLine": 59,
+          "startLine": 54,
+          "endLine": 61,
           "lines": 8
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 53,
-          "endLine": 58,
+          "startLine": 55,
+          "endLine": 60,
           "lines": 6
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "submitValue",
-          "startLine": 60,
-          "endLine": 67,
+          "startLine": 62,
+          "endLine": 69,
           "lines": 8
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 61,
-          "endLine": 66,
+          "startLine": 63,
+          "endLine": 68,
           "lines": 6
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "removeOperation",
-          "startLine": 68,
-          "endLine": 71,
+          "startLine": 70,
+          "endLine": 73,
           "lines": 4
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 70,
-          "endLine": 70,
+          "startLine": 72,
+          "endLine": 72,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 75,
-          "endLine": 75,
+          "startLine": 77,
+          "endLine": 77,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 90,
-          "endLine": 90,
+          "startLine": 92,
+          "endLine": 92,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 90,
-          "endLine": 90,
+          "startLine": 92,
+          "endLine": 92,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 90,
-          "endLine": 90,
+          "startLine": 92,
+          "endLine": 92,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 93,
-          "endLine": 93,
+          "startLine": 95,
+          "endLine": 95,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
           "name": "anonymous",
-          "startLine": 94,
-          "endLine": 94,
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
@@ -7754,15 +7884,22 @@
         {
           "file": "components/finance/investment-field.tsx",
           "name": "InvestmentField",
-          "startLine": 6,
-          "endLine": 38,
-          "lines": 33
+          "startLine": 7,
+          "endLine": 46,
+          "lines": 40
         },
         {
           "file": "components/finance/investment-field.tsx",
           "name": "anonymous",
-          "startLine": 33,
-          "endLine": 33,
+          "startLine": 26,
+          "endLine": 26,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-field.tsx",
+          "name": "anonymous",
+          "startLine": 41,
+          "endLine": 41,
           "lines": 1
         },
         {
@@ -7986,8 +8123,8 @@
           "file": "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx",
           "name": "AllocationDialogDiv2",
           "startLine": 8,
-          "endLine": 35,
-          "lines": 28
+          "endLine": 34,
+          "lines": 27
         },
         {
           "file": "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx",
@@ -8006,15 +8143,15 @@
         {
           "file": "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx",
           "name": "anonymous",
-          "startLine": 28,
-          "endLine": 29,
+          "startLine": 27,
+          "endLine": 28,
           "lines": 2
         },
         {
           "file": "components/finance/investment-portfolio/allocation-dialog-allocation-dialog-div2.tsx",
           "name": "anonymous",
-          "startLine": 29,
-          "endLine": 29,
+          "startLine": 28,
+          "endLine": 28,
           "lines": 1
         },
         {
@@ -8181,71 +8318,71 @@
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "HoldingDialogForm1",
-          "startLine": 14,
+          "startLine": 15,
           "endLine": 102,
-          "lines": 89
+          "lines": 88
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
-          "startLine": 18,
-          "endLine": 21,
+          "startLine": 19,
+          "endLine": 22,
           "lines": 4
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
-          "startLine": 28,
-          "endLine": 28,
+          "startLine": 29,
+          "endLine": 29,
           "lines": 1
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
-          "startLine": 28,
-          "endLine": 28,
+          "startLine": 29,
+          "endLine": 29,
           "lines": 1
-        },
-        {
-          "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
-          "name": "anonymous",
-          "startLine": 37,
-          "endLine": 38,
-          "lines": 2
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
           "startLine": 38,
-          "endLine": 38,
-          "lines": 1
+          "endLine": 39,
+          "lines": 2
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 50,
-          "lines": 2
+          "startLine": 39,
+          "endLine": 39,
+          "lines": 1
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
           "startLine": 50,
-          "endLine": 50,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
-          "name": "anonymous",
-          "startLine": 63,
-          "endLine": 64,
+          "endLine": 51,
           "lines": 2
         },
         {
           "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
           "name": "anonymous",
+          "startLine": 51,
+          "endLine": 51,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
+          "name": "anonymous",
           "startLine": 64,
-          "endLine": 64,
+          "endLine": 65,
+          "lines": 2
+        },
+        {
+          "file": "components/finance/investment-portfolio/holding-dialog-holding-dialog-form1.tsx",
+          "name": "anonymous",
+          "startLine": 65,
+          "endLine": 65,
           "lines": 1
         },
         {
@@ -8903,8 +9040,8 @@
           "file": "components/finance/investment-reduction-dialog.tsx",
           "name": "InvestmentReductionDialog",
           "startLine": 24,
-          "endLine": 108,
-          "lines": 85
+          "endLine": 99,
+          "lines": 76
         },
         {
           "file": "components/finance/investment-reduction-dialog.tsx",
@@ -8972,29 +9109,29 @@
         {
           "file": "components/finance/investment-reduction-dialog.tsx",
           "name": "anonymous",
-          "startLine": 91,
+          "startLine": 82,
+          "endLine": 82,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-reduction-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 87,
+          "endLine": 87,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/investment-reduction-dialog.tsx",
+          "name": "anonymous",
+          "startLine": 88,
           "endLine": 91,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/investment-reduction-dialog.tsx",
-          "name": "anonymous",
-          "startLine": 96,
-          "endLine": 96,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/investment-reduction-dialog.tsx",
-          "name": "anonymous",
-          "startLine": 97,
-          "endLine": 100,
           "lines": 4
         },
         {
           "file": "components/finance/investment-reduction-dialog.tsx",
           "name": "anonymous",
-          "startLine": 98,
-          "endLine": 98,
+          "startLine": 89,
+          "endLine": 89,
           "lines": 1
         },
         {
@@ -9889,22 +10026,15 @@
         {
           "file": "components/finance/open-finance/open-finance-category-review-row.tsx",
           "name": "OpenFinanceCategoryReviewRow",
-          "startLine": 11,
-          "endLine": 34,
+          "startLine": 12,
+          "endLine": 35,
           "lines": 24
         },
         {
           "file": "components/finance/open-finance/open-finance-category-review-row.tsx",
           "name": "anonymous",
-          "startLine": 15,
-          "endLine": 15,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/open-finance/open-finance-category-review-row.tsx",
-          "name": "anonymous",
-          "startLine": 26,
-          "endLine": 26,
+          "startLine": 16,
+          "endLine": 16,
           "lines": 1
         },
         {
@@ -9917,8 +10047,15 @@
         {
           "file": "components/finance/open-finance/open-finance-category-review-row.tsx",
           "name": "anonymous",
-          "startLine": 29,
-          "endLine": 29,
+          "startLine": 28,
+          "endLine": 28,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/open-finance/open-finance-category-review-row.tsx",
+          "name": "anonymous",
+          "startLine": 30,
+          "endLine": 30,
           "lines": 1
         },
         {
@@ -10190,8 +10327,8 @@
         {
           "file": "components/finance/open-finance/open-finance-remove-item.tsx",
           "name": "OpenFinanceRemoveItem",
-          "startLine": 17,
-          "endLine": 35,
+          "startLine": 18,
+          "endLine": 36,
           "lines": 19
         },
         {
@@ -10372,76 +10509,62 @@
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "OperationalPortfolioView",
-          "startLine": 33,
-          "endLine": 120,
+          "startLine": 34,
+          "endLine": 121,
           "lines": 88
         },
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "anonymous",
-          "startLine": 43,
-          "endLine": 46,
-          "lines": 4
-        },
-        {
-          "file": "components/finance/operational-portfolio-view.tsx",
-          "name": "anonymous",
-          "startLine": 43,
-          "endLine": 46,
-          "lines": 4
-        },
-        {
-          "file": "components/finance/operational-portfolio-view.tsx",
-          "name": "anonymous",
-          "startLine": 47,
+          "startLine": 44,
           "endLine": 47,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/operational-portfolio-view.tsx",
+          "name": "anonymous",
+          "startLine": 44,
+          "endLine": 47,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/operational-portfolio-view.tsx",
+          "name": "anonymous",
+          "startLine": 48,
+          "endLine": 48,
           "lines": 1
         },
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "submit",
-          "startLine": 49,
-          "endLine": 56,
+          "startLine": 50,
+          "endLine": 57,
           "lines": 8
         },
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "anonymous",
-          "startLine": 50,
-          "endLine": 55,
+          "startLine": 51,
+          "endLine": 56,
           "lines": 6
         },
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "refreshQuotes",
-          "startLine": 58,
-          "endLine": 66,
+          "startLine": 59,
+          "endLine": 67,
           "lines": 9
         },
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "anonymous",
-          "startLine": 60,
-          "endLine": 65,
+          "startLine": 61,
+          "endLine": 66,
           "lines": 6
         },
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "anonymous",
-          "startLine": 76,
-          "endLine": 76,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/operational-portfolio-view.tsx",
-          "name": "anonymous",
-          "startLine": 77,
-          "endLine": 77,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/operational-portfolio-view.tsx",
-          "name": "anonymous",
           "startLine": 77,
           "endLine": 77,
           "lines": 1
@@ -10463,8 +10586,15 @@
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "anonymous",
-          "startLine": 109,
-          "endLine": 109,
+          "startLine": 79,
+          "endLine": 79,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/operational-portfolio-view.tsx",
+          "name": "anonymous",
+          "startLine": 79,
+          "endLine": 79,
           "lines": 1
         },
         {
@@ -10477,8 +10607,15 @@
         {
           "file": "components/finance/operational-portfolio-view.tsx",
           "name": "anonymous",
-          "startLine": 113,
-          "endLine": 113,
+          "startLine": 111,
+          "endLine": 111,
+          "lines": 1
+        },
+        {
+          "file": "components/finance/operational-portfolio-view.tsx",
+          "name": "anonymous",
+          "startLine": 114,
+          "endLine": 114,
           "lines": 1
         },
         {
@@ -10729,50 +10866,50 @@
         {
           "file": "components/finance/predictability/predictability-simulation-dialog.tsx",
           "name": "PredictabilitySimulationDialog",
-          "startLine": 13,
-          "endLine": 42,
+          "startLine": 14,
+          "endLine": 43,
           "lines": 30
         },
         {
           "file": "components/finance/predictability/predictability-simulation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 34,
-          "endLine": 37,
+          "startLine": 35,
+          "endLine": 38,
           "lines": 4
         },
         {
           "file": "components/finance/predictability/predictability-simulation-form.tsx",
           "name": "parseAmount",
-          "startLine": 16,
-          "endLine": 22,
+          "startLine": 17,
+          "endLine": 23,
           "lines": 7
         },
         {
           "file": "components/finance/predictability/predictability-simulation-form.tsx",
           "name": "PredictabilitySimulationForm",
-          "startLine": 24,
-          "endLine": 65,
+          "startLine": 25,
+          "endLine": 66,
           "lines": 42
         },
         {
           "file": "components/finance/predictability/predictability-simulation-form.tsx",
           "name": "submit",
-          "startLine": 31,
-          "endLine": 40,
+          "startLine": 32,
+          "endLine": 41,
           "lines": 10
         },
         {
           "file": "components/finance/predictability/predictability-simulation-form.tsx",
           "name": "anonymous",
-          "startLine": 44,
-          "endLine": 47,
+          "startLine": 45,
+          "endLine": 48,
           "lines": 4
         },
         {
           "file": "components/finance/predictability/predictability-simulation-form.tsx",
           "name": "anonymous",
-          "startLine": 57,
-          "endLine": 57,
+          "startLine": 58,
+          "endLine": 58,
           "lines": 1
         },
         {
@@ -11373,36 +11510,36 @@
         {
           "file": "components/finance/projected-balance-components/projection-simulation-dialog.tsx",
           "name": "ProjectionSimulationDialog",
-          "startLine": 24,
-          "endLine": 113,
+          "startLine": 25,
+          "endLine": 114,
           "lines": 90
         },
         {
           "file": "components/finance/projected-balance-components/projection-simulation-dialog.tsx",
           "name": "resetForm",
-          "startLine": 37,
-          "endLine": 43,
+          "startLine": 38,
+          "endLine": 44,
           "lines": 7
         },
         {
           "file": "components/finance/projected-balance-components/projection-simulation-dialog.tsx",
           "name": "handleOpenChange",
-          "startLine": 45,
-          "endLine": 51,
+          "startLine": 46,
+          "endLine": 52,
           "lines": 7
         },
         {
           "file": "components/finance/projected-balance-components/projection-simulation-dialog.tsx",
           "name": "handleSubmit",
-          "startLine": 53,
-          "endLine": 90,
+          "startLine": 54,
+          "endLine": 91,
           "lines": 38
         },
         {
           "file": "components/finance/projected-balance-components/projection-simulation-dialog.tsx",
           "name": "anonymous",
-          "startLine": 55,
-          "endLine": 55,
+          "startLine": 56,
+          "endLine": 56,
           "lines": 1
         },
         {
@@ -11548,64 +11685,64 @@
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "PauseRecurringButton",
-          "startLine": 30,
-          "endLine": 52,
+          "startLine": 31,
+          "endLine": 53,
           "lines": 23
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "pause",
-          "startLine": 34,
-          "endLine": 45,
+          "startLine": 35,
+          "endLine": 46,
           "lines": 12
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "anonymous",
-          "startLine": 35,
-          "endLine": 44,
+          "startLine": 36,
+          "endLine": 45,
           "lines": 10
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "ResumeRecurringButton",
-          "startLine": 54,
-          "endLine": 77,
+          "startLine": 55,
+          "endLine": 78,
           "lines": 24
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "resume",
-          "startLine": 58,
-          "endLine": 70,
+          "startLine": 59,
+          "endLine": 71,
           "lines": 13
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "anonymous",
-          "startLine": 59,
-          "endLine": 69,
+          "startLine": 60,
+          "endLine": 70,
           "lines": 11
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "RecurringDeleteDialog",
-          "startLine": 79,
+          "startLine": 80,
           "endLine": 158,
-          "lines": 80
+          "lines": 79
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "deleteWithMode",
-          "startLine": 84,
-          "endLine": 100,
+          "startLine": 85,
+          "endLine": 101,
           "lines": 17
         },
         {
           "file": "components/finance/recurring-actions.tsx",
           "name": "anonymous",
-          "startLine": 85,
-          "endLine": 99,
+          "startLine": 86,
+          "endLine": 100,
           "lines": 15
         },
         {
@@ -11751,29 +11888,29 @@
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx",
           "name": "RecurringDialogDialog7",
-          "startLine": 24,
-          "endLine": 104,
+          "startLine": 25,
+          "endLine": 105,
           "lines": 81
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 49,
+          "startLine": 49,
+          "endLine": 50,
           "lines": 2
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-dialog7.tsx",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 49,
+          "startLine": 50,
+          "endLine": 50,
           "lines": 1
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-div1.tsx",
           "name": "RecurringDialogDiv1",
-          "startLine": 14,
-          "endLine": 57,
+          "startLine": 15,
+          "endLine": 58,
           "lines": 44
         },
         {
@@ -11800,23 +11937,23 @@
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-div4.tsx",
           "name": "RecurringDialogDiv4",
-          "startLine": 14,
-          "endLine": 55,
+          "startLine": 15,
+          "endLine": 56,
           "lines": 42
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-div4.tsx",
           "name": "anonymous",
-          "startLine": 35,
-          "endLine": 43,
+          "startLine": 36,
+          "endLine": 44,
           "lines": 9
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-div5.tsx",
           "name": "RecurringDialogDiv5",
-          "startLine": 13,
-          "endLine": 48,
-          "lines": 36
+          "startLine": 7,
+          "endLine": 19,
+          "lines": 13
         },
         {
           "file": "components/finance/recurring-dialog-recurring-dialog-div6.tsx",
@@ -12857,16 +12994,9 @@
         {
           "file": "components/finance/reserve-classification-dialog.tsx",
           "name": "ReserveClassificationDialog",
-          "startLine": 9,
-          "endLine": 24,
-          "lines": 16
-        },
-        {
-          "file": "components/finance/reserve-classification-dialog.tsx",
-          "name": "anonymous",
-          "startLine": 19,
-          "endLine": 19,
-          "lines": 1
+          "startLine": 8,
+          "endLine": 21,
+          "lines": 14
         },
         {
           "file": "components/finance/reserve-contribution-form.tsx",
@@ -12906,15 +13036,15 @@
         {
           "file": "components/finance/reserve-destination-dialog.tsx",
           "name": "ReserveDestinationDialog",
-          "startLine": 9,
-          "endLine": 23,
-          "lines": 15
+          "startLine": 8,
+          "endLine": 21,
+          "lines": 14
         },
         {
           "file": "components/finance/reserve-destination-dialog.tsx",
           "name": "anonymous",
-          "startLine": 20,
-          "endLine": 20,
+          "startLine": 18,
+          "endLine": 18,
           "lines": 1
         },
         {
@@ -13004,15 +13134,15 @@
         {
           "file": "components/finance/reserve-withdrawal-dialog.tsx",
           "name": "ReserveWithdrawalDialog",
-          "startLine": 9,
-          "endLine": 22,
-          "lines": 14
+          "startLine": 8,
+          "endLine": 20,
+          "lines": 13
         },
         {
           "file": "components/finance/reserve-withdrawal-dialog.tsx",
           "name": "anonymous",
-          "startLine": 19,
-          "endLine": 19,
+          "startLine": 17,
+          "endLine": 17,
           "lines": 1
         },
         {
@@ -13074,8 +13204,8 @@
         {
           "file": "components/finance/settings/settings-account-row.tsx",
           "name": "SettingsAccountRow",
-          "startLine": 18,
-          "endLine": 49,
+          "startLine": 17,
+          "endLine": 48,
           "lines": 32
         },
         {
@@ -13564,9 +13694,9 @@
         {
           "file": "components/finance/settings/settings-category-row.tsx",
           "name": "SettingsCategoryRow",
-          "startLine": 12,
-          "endLine": 33,
-          "lines": 22
+          "startLine": 13,
+          "endLine": 32,
+          "lines": 20
         },
         {
           "file": "components/finance/settings/settings-category-suggestion.tsx",
@@ -13662,58 +13792,51 @@
         {
           "file": "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx",
           "name": "AccountSetupDialogDialogContent1",
-          "startLine": 29,
-          "endLine": 111,
-          "lines": 83
+          "startLine": 30,
+          "endLine": 118,
+          "lines": 89
         },
         {
           "file": "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 39,
-          "endLine": 39,
+          "startLine": 40,
+          "endLine": 40,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 39,
-          "endLine": 39,
+          "startLine": 40,
+          "endLine": 40,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 53,
-          "endLine": 54,
+          "startLine": 55,
+          "endLine": 56,
           "lines": 2
         },
         {
           "file": "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 57,
-          "endLine": 57,
+          "startLine": 59,
+          "endLine": 59,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx",
           "name": "anonymous",
-          "startLine": 57,
-          "endLine": 61,
-          "lines": 5
+          "startLine": 59,
+          "endLine": 69,
+          "lines": 11
         },
         {
           "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
           "name": "CategorySetupDialogContent",
           "startLine": 17,
-          "endLine": 64,
-          "lines": 48
-        },
-        {
-          "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
-          "name": "anonymous",
-          "startLine": 32,
-          "endLine": 32,
-          "lines": 1
+          "endLine": 65,
+          "lines": 49
         },
         {
           "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
@@ -13725,16 +13848,9 @@
         {
           "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
           "name": "anonymous",
-          "startLine": 39,
-          "endLine": 39,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
-          "name": "anonymous",
           "startLine": 40,
-          "endLine": 42,
-          "lines": 3
+          "endLine": 40,
+          "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
@@ -13761,49 +13877,49 @@
           "file": "components/finance/setup-dialogs.tsx",
           "name": "CategorySetupDialog",
           "startLine": 112,
-          "endLine": 178,
-          "lines": 67
+          "endLine": 184,
+          "lines": 73
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "handleOpenChange",
-          "startLine": 124,
-          "endLine": 128,
-          "lines": 5
+          "startLine": 125,
+          "endLine": 132,
+          "lines": 8
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "handleNameChange",
-          "startLine": 130,
-          "endLine": 133,
-          "lines": 4
+          "startLine": 134,
+          "endLine": 138,
+          "lines": 5
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "onSubmit",
-          "startLine": 135,
-          "endLine": 156,
+          "startLine": 140,
+          "endLine": 161,
           "lines": 22
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "anonymous",
-          "startLine": 174,
-          "endLine": 174,
+          "startLine": 180,
+          "endLine": 180,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "anonymous",
-          "startLine": 174,
-          "endLine": 174,
+          "startLine": 180,
+          "endLine": 180,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "SetupCallout",
-          "startLine": 180,
-          "endLine": 205,
+          "startLine": 186,
+          "endLine": 211,
           "lines": 26
         },
         {
@@ -13900,15 +14016,15 @@
         {
           "file": "components/finance/stale-positions-dialog.tsx",
           "name": "StalePositionsDialog",
-          "startLine": 10,
-          "endLine": 23,
-          "lines": 14
+          "startLine": 9,
+          "endLine": 21,
+          "lines": 13
         },
         {
           "file": "components/finance/stale-positions-dialog.tsx",
           "name": "anonymous",
-          "startLine": 20,
-          "endLine": 20,
+          "startLine": 18,
+          "endLine": 18,
           "lines": 1
         },
         {
@@ -13991,85 +14107,78 @@
         {
           "file": "components/finance/transaction-actions-transfer-dialog-dialog1.tsx",
           "name": "TransferDialogDialog1",
-          "startLine": 25,
-          "endLine": 109,
-          "lines": 85
+          "startLine": 27,
+          "endLine": 107,
+          "lines": 81
         },
         {
           "file": "components/finance/transaction-actions-transfer-dialog-dialog1.tsx",
           "name": "anonymous",
-          "startLine": 42,
-          "endLine": 43,
+          "startLine": 28,
+          "endLine": 32,
+          "lines": 5
+        },
+        {
+          "file": "components/finance/transaction-actions-transfer-dialog-dialog1.tsx",
+          "name": "anonymous",
+          "startLine": 48,
+          "endLine": 49,
           "lines": 2
         },
         {
           "file": "components/finance/transaction-actions-transfer-dialog-dialog1.tsx",
           "name": "anonymous",
-          "startLine": 43,
-          "endLine": 43,
-          "lines": 1
-        },
-        {
-          "file": "components/finance/transaction-actions-transfer-dialog-dialog1.tsx",
-          "name": "anonymous",
           "startLine": 49,
-          "endLine": 53,
-          "lines": 5
-        },
-        {
-          "file": "components/finance/transaction-actions-transfer-dialog-dialog1.tsx",
-          "name": "anonymous",
-          "startLine": 61,
-          "endLine": 65,
-          "lines": 5
+          "endLine": 49,
+          "lines": 1
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "TransferDialog",
-          "startLine": 29,
-          "endLine": 63,
+          "startLine": 30,
+          "endLine": 64,
           "lines": 35
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "anonymous",
-          "startLine": 36,
-          "endLine": 40,
+          "startLine": 37,
+          "endLine": 41,
           "lines": 5
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "onSubmit",
-          "startLine": 42,
-          "endLine": 58,
+          "startLine": 43,
+          "endLine": 59,
           "lines": 17
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "DeleteTransactionDialog",
-          "startLine": 65,
-          "endLine": 114,
+          "startLine": 66,
+          "endLine": 115,
           "lines": 50
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "onDelete",
-          "startLine": 70,
-          "endLine": 82,
+          "startLine": 71,
+          "endLine": 83,
           "lines": 13
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "anonymous",
-          "startLine": 71,
-          "endLine": 81,
+          "startLine": 72,
+          "endLine": 82,
           "lines": 11
         },
         {
           "file": "components/finance/transaction-actions.tsx",
           "name": "anonymous",
-          "startLine": 104,
-          "endLine": 104,
+          "startLine": 105,
+          "endLine": 105,
           "lines": 1
         },
         {
@@ -14089,22 +14198,22 @@
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-dialog7.tsx",
           "name": "TransactionDialogDialog7",
-          "startLine": 23,
-          "endLine": 96,
+          "startLine": 24,
+          "endLine": 97,
           "lines": 74
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-dialog7.tsx",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 49,
+          "startLine": 49,
+          "endLine": 50,
           "lines": 2
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-dialog7.tsx",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 49,
+          "startLine": 50,
+          "endLine": 50,
           "lines": 1
         },
         {
@@ -14124,37 +14233,37 @@
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-div3.tsx",
           "name": "TransactionDialogDiv3",
-          "startLine": 9,
-          "endLine": 49,
+          "startLine": 10,
+          "endLine": 50,
           "lines": 41
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-div3.tsx",
           "name": "anonymous",
-          "startLine": 36,
-          "endLine": 40,
+          "startLine": 37,
+          "endLine": 41,
           "lines": 5
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-div4.tsx",
           "name": "TransactionDialogDiv4",
-          "startLine": 12,
-          "endLine": 35,
+          "startLine": 13,
+          "endLine": 36,
           "lines": 24
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-div4.tsx",
           "name": "anonymous",
-          "startLine": 26,
-          "endLine": 30,
+          "startLine": 27,
+          "endLine": 31,
           "lines": 5
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-div5.tsx",
           "name": "TransactionDialogDiv5",
-          "startLine": 12,
-          "endLine": 36,
-          "lines": 25
+          "startLine": 7,
+          "endLine": 18,
+          "lines": 12
         },
         {
           "file": "components/finance/transaction-dialog-transaction-dialog-div6.tsx",
@@ -14400,6 +14509,13 @@
           "startLine": 41,
           "endLine": 41,
           "lines": 1
+        },
+        {
+          "file": "components/finance/transaction-type-option.tsx",
+          "name": "TransactionTypeOption",
+          "startLine": 13,
+          "endLine": 20,
+          "lines": 8
         },
         {
           "file": "components/finance/transactions-flow-bar.tsx",
@@ -14747,85 +14863,85 @@
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialog",
-          "startLine": 9,
-          "endLine": 13,
+          "startLine": 11,
+          "endLine": 15,
           "lines": 5
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogTrigger",
-          "startLine": 15,
-          "endLine": 21,
+          "startLine": 17,
+          "endLine": 23,
           "lines": 7
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogPortal",
-          "startLine": 23,
-          "endLine": 29,
+          "startLine": 25,
+          "endLine": 31,
           "lines": 7
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogOverlay",
-          "startLine": 31,
-          "endLine": 45,
+          "startLine": 33,
+          "endLine": 47,
           "lines": 15
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogContent",
-          "startLine": 47,
-          "endLine": 68,
+          "startLine": 49,
+          "endLine": 70,
           "lines": 22
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogHeader",
-          "startLine": 70,
-          "endLine": 84,
-          "lines": 15
+          "startLine": 72,
+          "endLine": 103,
+          "lines": 32
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogFooter",
-          "startLine": 86,
-          "endLine": 100,
+          "startLine": 105,
+          "endLine": 119,
           "lines": 15
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogMedia",
-          "startLine": 102,
-          "endLine": 116,
+          "startLine": 121,
+          "endLine": 135,
           "lines": 15
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogTitle",
-          "startLine": 118,
-          "endLine": 132,
+          "startLine": 137,
+          "endLine": 151,
           "lines": 15
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogDescription",
-          "startLine": 134,
-          "endLine": 148,
+          "startLine": 153,
+          "endLine": 167,
           "lines": 15
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogAction",
-          "startLine": 150,
-          "endLine": 166,
+          "startLine": 169,
+          "endLine": 185,
           "lines": 17
         },
         {
           "file": "components/ui/alert-dialog.tsx",
           "name": "AlertDialogCancel",
-          "startLine": 168,
-          "endLine": 184,
+          "startLine": 187,
+          "endLine": 203,
           "lines": 17
         },
         {
@@ -15700,28 +15816,28 @@
           "file": "components/ui/dialog.tsx",
           "name": "DialogHeader",
           "startLine": 90,
-          "endLine": 123,
-          "lines": 34
+          "endLine": 121,
+          "lines": 32
         },
         {
           "file": "components/ui/dialog.tsx",
           "name": "DialogFooter",
-          "startLine": 125,
-          "endLine": 150,
-          "lines": 26
+          "startLine": 123,
+          "endLine": 152,
+          "lines": 30
         },
         {
           "file": "components/ui/dialog.tsx",
           "name": "DialogTitle",
-          "startLine": 152,
-          "endLine": 163,
-          "lines": 12
+          "startLine": 154,
+          "endLine": 171,
+          "lines": 18
         },
         {
           "file": "components/ui/dialog.tsx",
           "name": "DialogDescription",
-          "startLine": 165,
-          "endLine": 179,
+          "startLine": 173,
+          "endLine": 187,
           "lines": 15
         },
         {
@@ -19612,57 +19728,57 @@
         {
           "file": "lib/category-markers.ts",
           "name": "normalizeCategoryName",
-          "startLine": 13,
-          "endLine": 15,
+          "startLine": 21,
+          "endLine": 23,
           "lines": 3
         },
         {
           "file": "lib/category-markers.ts",
           "name": "findCatalogCategory",
-          "startLine": 26,
-          "endLine": 28,
+          "startLine": 34,
+          "endLine": 36,
           "lines": 3
         },
         {
           "file": "lib/category-markers.ts",
           "name": "distinctCategoryColor",
-          "startLine": 31,
-          "endLine": 35,
+          "startLine": 39,
+          "endLine": 43,
           "lines": 5
         },
         {
           "file": "lib/category-markers.ts",
           "name": "buildCategoryMarkers",
-          "startLine": 41,
-          "endLine": 49,
+          "startLine": 49,
+          "endLine": 57,
           "lines": 9
         },
         {
           "file": "lib/category-markers.ts",
           "name": "anonymous",
-          "startLine": 44,
-          "endLine": 44,
+          "startLine": 52,
+          "endLine": 52,
           "lines": 1
         },
         {
           "file": "lib/category-markers.ts",
           "name": "suggestCatalogCategories",
-          "startLine": 52,
-          "endLine": 55,
+          "startLine": 60,
+          "endLine": 63,
           "lines": 4
         },
         {
           "file": "lib/category-markers.ts",
           "name": "anonymous",
-          "startLine": 53,
-          "endLine": 53,
+          "startLine": 61,
+          "endLine": 61,
           "lines": 1
         },
         {
           "file": "lib/category-markers.ts",
           "name": "anonymous",
-          "startLine": 54,
-          "endLine": 54,
+          "startLine": 62,
+          "endLine": 62,
           "lines": 1
         },
         {
@@ -37709,33 +37825,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 12264,
-      "total": 13555
+      "covered": 12310,
+      "total": 13594
     },
     "statements": {
-      "covered": 14108,
-      "total": 15692
+      "covered": 14157,
+      "total": 15736
     },
     "functions": {
-      "covered": 4559,
-      "total": 5182
+      "covered": 4577,
+      "total": 5197
     },
     "branches": {
-      "covered": 9040,
-      "total": 10943
+      "covered": 9107,
+      "total": 11008
     }
   },
   "duplication": {
-    "totalLines": 60641,
-    "duplicatedLines": 382,
-    "fragments": 42
+    "totalLines": 60880,
+    "duplicatedLines": 367,
+    "fragments": 41
   },
-  "headSha": "c714752648f23526ed4b30ed93a2a4fcf14fd77e",
-  "runId": "46187183463",
+  "headSha": "6fd473baef7cb58b6eafaf19e99e56bef7555dbb",
+  "runId": "46415121410",
   "runAttempt": "1",
   "source": {
-    "commit": "c714752648f23526ed4b30ed93a2a4fcf14fd77e",
-    "runId": "46187183463",
+    "commit": "6fd473baef7cb58b6eafaf19e99e56bef7555dbb",
+    "runId": "46415121410",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
