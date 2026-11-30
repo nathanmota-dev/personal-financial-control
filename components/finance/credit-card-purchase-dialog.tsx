@@ -3,7 +3,7 @@
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
 import type { CreditCardPurchaseDialogProps } from "@/lib/interfaces/finance-fields";
-import { Pencil, Plus, CreditCard } from "lucide-react";
+import { Pencil, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect,useId,useRef,useState,useTransition } from "react";
 import { toast } from "sonner";
@@ -24,6 +24,7 @@ DialogTrigger
 } from "@/components/ui/dialog";
 
 import { extractErrorMessage,moneyInputToCents } from "@/lib/finance-ui";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function CreditCardPurchaseDialog({
   accountId,
@@ -105,7 +106,7 @@ export function CreditCardPurchaseDialog({
         )}
       </DialogTrigger>
       <DialogContent className="sm:max-w-xl">
-        <DialogHeader icon={<CreditCard />} tone="brand">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.creditCard} eyebrow="Cartões">
           <DialogTitle>
             {isEditing ? "Editar compra no cartão" : "Nova compra no cartão"}
           </DialogTitle>

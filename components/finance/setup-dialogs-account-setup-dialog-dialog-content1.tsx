@@ -1,12 +1,11 @@
 "use client";
 
-import { Wallet } from "lucide-react";
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
 import { FinanceField } from "@/components/finance/finance-field";
 import { FormSelect } from "@/components/finance/form-select";
-import { MoneyInput } from "@/components/finance/money-input";
+import { DialogAmountField } from "@/components/finance/dialog-amount-field";
 import { Button } from "@/components/ui/button";
 import {
 
@@ -17,6 +16,7 @@ DialogTitle
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { SelectItem } from "@/components/ui/select";
+import { ACCOUNT_TYPE_ICONS } from "@/lib/account-type-icons";
 import {
 accountTypeLabels,
 centsToMoneyInput
@@ -25,11 +25,12 @@ import type {
 AccountRow
 } from "@/lib/interfaces/finance-fields";
 import type { AccountSetupDialogDialogContent1Props } from "@/lib/interfaces/render/setup-dialogs-account-setup-dialog-dialog-content1";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function AccountSetupDialogDialogContent1({ allowedTypes, account, startTransition, onSubmit, selectedAccountType, setSelectedAccountType, isPending }: AccountSetupDialogDialogContent1Props) {
   return (
-<DialogContent>
-        <DialogHeader icon={<Wallet />} tone="brand">
+<DialogContent className="sm:max-w-xl">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.account} eyebrow="Contas">
           <DialogTitle>{account ? "Editar conta" : "Nova conta"}</DialogTitle>
           <DialogDescription>
             Crie a base para lançamentos, transferências e recorrências.
@@ -37,41 +38,47 @@ export function AccountSetupDialogDialogContent1({ allowedTypes, account, startT
         </DialogHeader>
         <form
           action={(formData) => startTransition(() => void onSubmit(formData))}
-          className="grid gap-4"
+          className="grid gap-5"
         >
-          <FinanceField label="Nome">
-            <Input
-              name="name"
-              defaultValue={account?.name ?? ""}
-              placeholder="Nome da conta"
-            />
-          </FinanceField>
-          <FinanceField label="Tipo de conta">
-            <FormSelect
-              name="type"
-              value={selectedAccountType}
-              onValueChange={(value) =>
-                setSelectedAccountType(value as AccountRow["type"])
-              }
-            >
-              {Object.entries(accountTypeLabels).filter(([value]) => !allowedTypes || allowedTypes.includes(value as AccountRow["type"]) || value === account?.type).map(([value, label]) => (
-                <SelectItem key={value} value={value}>
-                  {label}
-                </SelectItem>
-              ))}
-            </FormSelect>
-          </FinanceField>
-          <FinanceField label="Saldo inicial (R$)">
-            <MoneyInput
-              name="initialBalance"
-              defaultValue={
-                account
-                  ? centsToMoneyInput(account.initialBalanceCents)
-                  : "0,00"
-              }
-              placeholder="0,00"
-            />
-          </FinanceField>
+          <div className="grid gap-4 md:grid-cols-2">
+            <FinanceField label="Nome">
+              <Input
+                name="name"
+                defaultValue={account?.name ?? ""}
+                placeholder="Ex.: Nubank, Carteira"
+              />
+            </FinanceField>
+            <FinanceField label="Tipo de conta">
+              <FormSelect
+                name="type"
+                value={selectedAccountType}
+                onValueChange={(value) =>
+                  setSelectedAccountType(value as AccountRow["type"])
+                }
+              >
+                {(Object.keys(accountTypeLabels) as AccountRow["type"][]).filter((value) => !allowedTypes || allowedTypes.includes(value) || value === account?.type).map((value) => {
+                  const Icon = ACCOUNT_TYPE_ICONS[value];
+                  return (
+                    <SelectItem key={value} value={value}>
+                      <span className="flex items-center gap-2">
+                        <Icon aria-hidden="true" className="size-4 text-content" />
+                        {accountTypeLabels[value]}
+                      </span>
+                    </SelectItem>
+                  );
+                })}
+              </FormSelect>
+            </FinanceField>
+          </div>
+          <DialogAmountField
+            name="initialBalance"
+            label="Saldo inicial (R$)"
+            defaultValue={
+              account
+                ? centsToMoneyInput(account.initialBalanceCents)
+                : "0,00"
+            }
+          />
           {selectedAccountType === "credit" ? (
             <div className="grid gap-4 md:grid-cols-2">
               <FinanceField label="Dia do fechamento">
@@ -96,7 +103,7 @@ export function AccountSetupDialogDialogContent1({ allowedTypes, account, startT
               </FinanceField>
             </div>
           ) : null}
-          <DialogFooter>
+          <DialogFooter cancelLabel="Cancelar">
             <Button type="submit" disabled={isPending}>
               {isPending
                 ? "Salvando..."

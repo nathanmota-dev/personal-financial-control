@@ -89,6 +89,32 @@ describe("financial setup", () => {
       );
     },
   );
+  it("previews the catalog emoji and saves the group picked in the tiles", async () => {
+    const { user } = renderUI(<CategorySetupDialog />);
+    await user.click(screen.getByRole("button", { name: "Nova categoria" }));
+    const dialog = screen.getByRole("dialog", { name: "Nova categoria" });
+    expect(within(dialog).getByText(/ganha uma cor própria/)).toBeVisible();
+    await user.type(within(dialog).getByLabelText("Nome"), "Academia");
+    expect(within(dialog).getByText("🏋️")).toBeVisible();
+    expect(within(dialog).getByText(/ganha este emoji/)).toBeVisible();
+    // A catalog name moves the group to the one it belongs to.
+    expect(within(dialog).getByRole("radio", { name: "Gastos fixos" })).toBeChecked();
+    await user.click(within(dialog).getByRole("radio", { name: "Receitas" }));
+    await user.click(within(dialog).getByRole("button", { name: "Criar categoria" }));
+    await waitFor(() =>
+      expect(createCategoryAction).toHaveBeenCalledWith(
+        expect.objectContaining({ name: "Academia", group: "income" }),
+      ),
+    );
+  });
+  it("closes the account dialog from the footer cancel button", async () => {
+    const { user } = renderUI(<AccountSetupDialog />);
+    await user.click(screen.getByRole("button", { name: "Nova conta" }));
+    const dialog = screen.getByRole("dialog", { name: "Nova conta" });
+    await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(createAccountAction).not.toHaveBeenCalled();
+  });
   it("opens both setup forms from the callout", async () => {
     const { user } = renderUI(
       <SetupCallout title="Configurar" description="Cadastre seus dados" />,

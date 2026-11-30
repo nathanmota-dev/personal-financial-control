@@ -26,6 +26,7 @@ RecurringDeleteDialogProps,
 RecurringDeleteMode,
 } from "@/lib/interfaces/recurring";
 import { resetRecurringGeneration } from "@/lib/recurring-generation-session";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function PauseRecurringButton({ id }: RecurringActionButtonProps) {
   const router = useRouter();
@@ -106,10 +107,9 @@ export function RecurringDeleteDialog({ id }: RecurringDeleteDialogProps) {
           <Trash2 className="size-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="border-border bg-card sm:max-w-lg">
-        <DialogHeader icon={<Trash2 />} tone="danger">
-          <p className="text-[0.68rem] font-semibold text-danger">Ação definitiva</p>
-          <DialogTitle className="text-2xl text-content-strong">Excluir recorrência?</DialogTitle>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.danger} eyebrow="Ação definitiva">
+          <DialogTitle>Excluir recorrência?</DialogTitle>
           <DialogDescription>
             Escolha o que fazer com os lançamentos que foram gerados por esta regra. Lançamentos manuais nunca entram nesta exclusão.
           </DialogDescription>
@@ -120,26 +120,26 @@ export function RecurringDeleteDialog({ id }: RecurringDeleteDialogProps) {
             type="button"
             variant="outline"
             disabled={isPending}
-            className="h-auto items-start justify-between gap-4 rounded-2xl border-input bg-card px-4 py-4 text-left whitespace-normal hover:border-brand/40 hover:bg-brand/[0.06]"
+            className="h-auto items-start justify-between gap-4 rounded-[14px] border-border bg-card px-4 py-3.5 text-left whitespace-normal hover:border-brand hover:bg-brand/10"
             onClick={() => deleteWithMode("keep_history")}
           >
             <span>
-              <span className="block font-semibold text-content-strong">Manter histórico</span>
+              <span className="block text-[13px] font-semibold text-content-strong">Manter histórico</span>
               <span className="mt-1 block text-xs font-normal leading-5 text-content">
                 Remove somente a regra e preserva os lançamentos já gerados.
               </span>
             </span>
-            <span className="shrink-0 text-xs font-medium text-brand">Recomendado</span>
+            <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand">Recomendado</span>
           </Button>
           <Button
             type="button"
             variant="destructive"
             disabled={isPending}
-            className="h-auto items-start justify-between gap-4 rounded-2xl px-4 py-4 text-left whitespace-normal"
+            className="h-auto items-start justify-between gap-4 rounded-[14px] px-4 py-3.5 text-left whitespace-normal"
             onClick={() => deleteWithMode("delete_history")}
           >
             <span>
-              <span className="block font-semibold">Excluir histórico</span>
+              <span className="block text-[13px] font-semibold">Excluir histórico</span>
               <span className="mt-1 block text-xs font-normal leading-5 text-danger/80">
                 Remove a regra e todos os lançamentos vinculados a ela.
               </span>
@@ -148,7 +148,7 @@ export function RecurringDeleteDialog({ id }: RecurringDeleteDialogProps) {
         </div>
 
         <DialogFooter>
-          <Button type="button" variant="outline" disabled={isPending} onClick={() => setOpen(false)}>
+          <Button type="button" variant="secondary" disabled={isPending} onClick={() => setOpen(false)}>
             Cancelar
           </Button>
         </DialogFooter>

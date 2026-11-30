@@ -2,8 +2,8 @@
 
 import { PortfolioField } from "@/components/finance/investment-portfolio/portfolio-field";
 import { MoneyInput } from "@/components/finance/money-input";
-import { Input } from "@/components/ui/input";
 import type { AllocationDialogDiv2Props } from "@/lib/interfaces/render/allocation-dialog-allocation-dialog-div2";
+import { DatePickerField } from "@/components/ui/date-picker-field";
 
 export function AllocationDialogDiv2({ form, setForm }: AllocationDialogDiv2Props) {
   return (
@@ -21,12 +21,11 @@ export function AllocationDialogDiv2({ form, setForm }: AllocationDialogDiv2Prop
               />
             </PortfolioField>
             <PortfolioField label="Data da alocação" htmlFor="allocation-date">
-              <Input
+              <DatePickerField
                 id="allocation-date"
-                type="date"
                 value={form.allocatedOn}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, allocatedOn: event.target.value }))
+                onDateChange={(allocatedOn) =>
+                  setForm((current) => ({ ...current, allocatedOn: allocatedOn ?? "" }))
                 }
               />
             </PortfolioField>

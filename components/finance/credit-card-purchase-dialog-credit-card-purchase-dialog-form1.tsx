@@ -1,8 +1,9 @@
 "use client";
 
+import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
 import { FinanceField } from "@/components/finance/finance-field";
 import { FormSelect } from "@/components/finance/form-select";
-import { MoneyInput } from "@/components/finance/money-input";
+import { DialogAmountField } from "@/components/finance/dialog-amount-field";
 import { Button } from "@/components/ui/button";
 import { DatePickerField } from "@/components/ui/date-picker-field";
 import {
@@ -24,11 +25,17 @@ export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defau
             className="grid gap-4"
           >
             <div className="grid gap-4 md:grid-cols-2">
+              <DialogAmountField
+                name="amount"
+                label="Valor total (R$)"
+                defaultValue={charge ? centsToInputValue(charge.totalAmountCents) : ""}
+                className="md:col-span-2"
+              />
               <FinanceField label="Categoria">
                 <FormSelect name="categoryId" defaultValue={defaultCategoryId}>
                   {categories.map((category) => (
-                    <SelectItem data-user-content key={category.id} value={category.id}>
-                      {category.name}
+                    <SelectItem key={category.id} value={category.id}>
+                      <CategoryOptionLabel category={category} />
                     </SelectItem>
                   ))}
                 </FormSelect>
@@ -50,15 +57,6 @@ export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defau
                   }}
                 />
               </div>
-              <FinanceField label="Valor total (R$)">
-                <MoneyInput
-                  name="amount"
-                  placeholder="0,00"
-                  defaultValue={
-                    charge ? centsToInputValue(charge.totalAmountCents) : ""
-                  }
-                />
-              </FinanceField>
               <FinanceField label="Parcelas">
                 <Input
                   name="installmentCount"
@@ -69,10 +67,7 @@ export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defau
                   placeholder="Quantidade de parcelas"
                 />
               </FinanceField>
-              <FinanceField
-                label="Descrição da compra"
-                className="md:col-span-2"
-              >
+              <FinanceField label="Descrição da compra">
                 <Input
                   name="description"
 
@@ -88,7 +83,7 @@ export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defau
                 placeholder="Observações"
               />
             </FinanceField>
-            <DialogFooter>
+            <DialogFooter cancelLabel="Cancelar">
               <Button type="submit" disabled={isPending}>
                 {isPending
                   ? "Salvando..."

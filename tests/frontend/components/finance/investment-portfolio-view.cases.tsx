@@ -18,7 +18,6 @@ it("creates a manual holding with all fields and converts its value to cents", a
     ["Ticker (opcional)", "BOVA11"],
     ["Instituição (opcional)", "Corretora"],
     ["Valor atual (R$)", "12345"],
-    ["Data do valor", "2026-07-16"],
     ["Observações (opcional)", "Saldo manual"],
   ])
     fireEvent.change(within(dialog).getByLabelText(label), {
@@ -123,9 +122,6 @@ it("modifies an existing allocation and removes it without changing asset value"
   const dialog = screen.getByRole("dialog", { name: "Editar alocação" });
   fireEvent.change(within(dialog).getByLabelText("Valor alocado (R$)"), {
     target: { value: "20000" },
-  });
-  fireEvent.change(within(dialog).getByLabelText("Data da alocação"), {
-    target: { value: "2026-07-16" },
   });
   fireEvent.change(within(dialog).getByLabelText("Observações (opcional)"), {
     target: { value: "Revisado" },

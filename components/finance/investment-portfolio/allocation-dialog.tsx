@@ -1,6 +1,5 @@
 "use client";
 
-import { PieChart } from "lucide-react";
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 import { AllocationDialogDialogFooter3 } from "./allocation-dialog-allocation-dialog-dialog-footer3";
@@ -25,6 +24,7 @@ SelectValue,
 import { Textarea } from "@/components/ui/textarea";
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
 import type { AllocationDialogProps } from "@/lib/interfaces/investment-portfolio";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function AllocationDialog({
   state,
@@ -43,10 +43,10 @@ export function AllocationDialog({
   const { formatCurrency } = useFinancialFormatter();
   return (
     <Dialog open={Boolean(state)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[min(720px,calc(100vh-2rem))] overflow-y-auto border-border bg-card text-content-strong sm:max-w-xl">
-        <DialogHeader icon={<PieChart />} tone="violet">
+      <DialogContent className="max-h-[min(720px,calc(100vh-2rem))] sm:max-w-xl">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.portfolio} eyebrow="Carteira">
           <DialogTitle>{isExisting ? "Editar alocação" : "Alocar ativo"}</DialogTitle>
-          <DialogDescription className="leading-6 text-content">
+          <DialogDescription>
             Divida uma posição entre finalidades sem alterar o valor do ativo, os aportes ou as
             transações da conta.
           </DialogDescription>
@@ -82,14 +82,14 @@ export function AllocationDialog({
 
           <AllocationDialogDiv2 form={form} setForm={setForm} />
 
-          <div className="rounded-2xl border border-brand/15 bg-brand/[0.06] px-4 py-3 text-sm">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-content">Valor ainda livre neste ativo</span>
-              <strong className="text-lg text-brand">
-                {formatCurrency(Math.max(availableCents, 0))}
-              </strong>
-            </div>
-            <p className="mt-1 text-xs leading-5 text-content">
+          <div className="rounded-[14px] border border-border bg-surface px-4 py-3">
+            <p className="text-[10px] font-bold tracking-wider text-content uppercase">
+              Valor ainda livre neste ativo
+            </p>
+            <p className="mt-1 text-xl font-semibold tabular-nums text-content-strong">
+              {formatCurrency(Math.max(availableCents, 0))}
+            </p>
+            <p className="mt-1 text-xs text-content-muted">
               O valor disponível considera as outras caixinhas deste ativo.
             </p>
           </div>

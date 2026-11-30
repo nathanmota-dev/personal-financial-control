@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
 import { FormSelect } from "@/components/finance/form-select";
 import { Label } from "@/components/ui/label";
 import { SelectItem } from "@/components/ui/select";
@@ -34,8 +35,8 @@ export function TransactionDialogDiv3({ formId, selectedCategoryId, setSelectedC
                       </SelectItem>
                     ) : null}
                     {filteredCategories.map((category) => (
-                      <SelectItem data-user-content key={category.id} value={category.id}>
-                        {category.name}
+                      <SelectItem key={category.id} value={category.id}>
+                        <CategoryOptionLabel category={category} />
                       </SelectItem>
                     ))}
                   </FormSelect>

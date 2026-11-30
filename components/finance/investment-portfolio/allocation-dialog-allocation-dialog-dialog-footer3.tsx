@@ -22,7 +22,7 @@ export function AllocationDialogDialogFooter3({ isExisting, isPending, onDelete,
               ) : null}
             </div>
             <div className="flex flex-col-reverse gap-2 sm:flex-row">
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
                 Cancelar
               </Button>
               <Button type="submit" disabled={isPending || !holdings.length || !purposes.length}>

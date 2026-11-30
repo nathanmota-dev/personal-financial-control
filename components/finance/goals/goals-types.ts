@@ -163,11 +163,18 @@ export type SelectFieldProps = {
   label: string;
   value: string;
   onValueChange: (value: string) => void;
-  options: Array<{ value: string; label: string }>;
+  options: Array<{ value: string; label: ReactNode }>;
 };
 
 export type LabeledInputProps = ComponentProps<typeof Input> & {
   monetary?: boolean;
   id: string;
   label: string;
+};
+
+export type LabeledDateFieldProps = {
+  id: string;
+  label: string;
+  value: string;
+  onDateChange: (date: string) => void;
 };

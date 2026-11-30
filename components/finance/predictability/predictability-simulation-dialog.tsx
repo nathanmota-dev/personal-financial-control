@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 import { PredictabilitySimulationForm } from "./predictability-simulation-form";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function PredictabilitySimulationDialog({ predictability, purchase, onSimulate }: PredictabilitySimulationDialogProps) {
   const [open, setOpen] = useState(false);
@@ -21,8 +22,8 @@ export function PredictabilitySimulationDialog({ predictability, purchase, onSim
           {purchase ? "Editar simulação" : "Simular compra"}
         </Button>
       </DialogTrigger>
-      <DialogContent className="border-border bg-card sm:max-w-md">
-        <DialogHeader icon={<ShoppingBag />} tone="brand">
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.predictability} eyebrow="Previsibilidade">
           <DialogTitle>Simular compra</DialogTitle>
           <DialogDescription>
             Veja quantos dias do ciclo uma compra consumiria antes de fazê-la. Nada é salvo: a simulação some ao sair da página.

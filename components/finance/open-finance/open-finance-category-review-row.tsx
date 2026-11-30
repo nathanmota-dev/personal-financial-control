@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
 import { FormSelect } from "@/components/finance/form-select";
 import { OpenFinanceCategorySuggestion } from "@/components/finance/open-finance/open-finance-category-suggestion";
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
@@ -24,7 +25,7 @@ export function OpenFinanceCategoryReviewRow({ group, categories, applying, disa
       <div className="min-w-0 space-y-1.5">
         <Label htmlFor={fieldId}>Categoria de {group.normalizedDescription}</Label>
         <FormSelect id={fieldId} className="w-full" value="" disabled={disabled} placeholder="Selecione uma categoria" onValueChange={(value) => { if (value) onApply(group, value); }}>
-          {options.map((category) => <SelectItem data-user-content key={category.id} value={category.id}>{category.name}</SelectItem>)}
+          {options.map((category) => <SelectItem key={category.id} value={category.id}><CategoryOptionLabel category={category} /></SelectItem>)}
         </FormSelect>
         {suggested ? <OpenFinanceCategorySuggestion categoryName={suggested.name} reason={group.suggestion?.reason ?? null} disabled={disabled} onAccept={() => onApply(group, suggested.id)} /> : null}
         {applying ? <p role="status" className="text-xs text-content-muted">Aplicando categoria…</p> : null}

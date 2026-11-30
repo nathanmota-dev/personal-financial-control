@@ -17,6 +17,7 @@ import { fieldClassName,labelClassName,selectClassName } from "@/lib/utils/compo
 export function TransactionDialogDiv6({ formId, selectedType, handleTypeChange, transaction, isManualExpense, fundingSource, setFundingSource, isInvestmentExpense, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, categoryRequired, filteredCategories, transactionDate, setTransactionDate, competenceMonth, setCompetenceMonth }: TransactionDialogDiv6Props) {
   return (
 <div className="grid gap-4 md:grid-cols-2">
+                <TransactionDialogDiv5 formId={formId} transaction={transaction} />
                 <TransactionDialogDiv4 formId={formId} selectedType={selectedType} handleTypeChange={handleTypeChange} />
                 <div className="space-y-2">
                   <Label
@@ -41,7 +42,6 @@ export function TransactionDialogDiv6({ formId, selectedType, handleTypeChange, 
                 ) : null}
                 <TransactionDialogDiv2 formId={formId} isInvestmentExpense={isInvestmentExpense} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} filteredAccounts={filteredAccounts} />
                 <TransactionDialogDiv3 formId={formId} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} categoryRequired={categoryRequired} filteredCategories={filteredCategories} />
-                <TransactionDialogDiv5 formId={formId} transaction={transaction} />
                 <div className="space-y-2">
                   <Label htmlFor={`${formId}-date`} className={labelClassName}>
                     Data
@@ -75,7 +75,7 @@ export function TransactionDialogDiv6({ formId, selectedType, handleTypeChange, 
                     className={fieldClassName}
                   />
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-2 md:col-span-2">
                   <Label
                     htmlFor={`${formId}-description`}
                     className={labelClassName}

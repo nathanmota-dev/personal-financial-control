@@ -10,6 +10,14 @@ export const CATEGORY_GROUP_DISPLAY: { group: CategoryRow["group"]; dotClassName
   { group: "investment", dotClassName: "bg-chart-3" },
 ];
 
+/** Examples shown under each group when picking one. */
+export const CATEGORY_GROUP_HINTS: Record<CategoryRow["group"], string> = {
+  fixed_expense: "Aluguel, contas, assinaturas",
+  variable_expense: "Mercado, lazer, delivery",
+  income: "Salário, freelas, reembolsos",
+  investment: "Aportes e resgates",
+};
+
 export function normalizeCategoryName(name: string) {
   return name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
 }

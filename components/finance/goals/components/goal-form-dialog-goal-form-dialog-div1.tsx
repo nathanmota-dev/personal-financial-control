@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function GoalFormDialogDiv1({ setForm, form }: GoalFormDialogDiv1Props) {
   return (
 <div className="space-y-2">
-            <Label className="text-content-strong">Cor</Label>
+            <Label className="text-xs font-medium text-content">Cor</Label>
             <div className="flex flex-wrap gap-2">
               {GOAL_COLORS.map((color) => (
                 <button

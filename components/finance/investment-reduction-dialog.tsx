@@ -2,9 +2,9 @@
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 import { buildInitialAmounts,groupSources,parseInputCents } from "@/lib/utils/components/investment-reduction-dialog";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 import { InvestmentReductionDialogDiv2 } from "./investment-reduction-dialog-investment-reduction-dialog-div2";
 
-import { ArrowDownRight } from "lucide-react";
 import { useMemo,useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -70,25 +70,16 @@ export function InvestmentReductionDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[min(92vh,760px)] overflow-hidden border-brand/15 bg-card text-content-strong shadow-none sm:max-w-2xl">
-        <DialogHeader className="pr-8">
-          <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
-              <ArrowDownRight className="size-5" />
-            </div>
-            <div>
-              <DialogTitle className="text-xl tracking-tight text-content-strong">{title}</DialogTitle>
-              <DialogDescription className="mt-2 leading-6 text-content">
-                {description}
-              </DialogDescription>
-            </div>
-          </div>
+      <DialogContent className="max-h-[min(92vh,760px)] overflow-hidden sm:max-w-2xl">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.investmentMovement} eyebrow="Investimentos">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
 
         <InvestmentReductionDialogDiv2 amountCents={amountCents} selectedCents={selectedCents} groupedSources={groupedSources} amounts={amounts} changeAmount={changeAmount} isClosed={isClosed} remainingCents={remainingCents} footerNote={footerNote} />
 
-        <DialogFooter className="border-t border-border/80 pt-4">
-          <Button type="button" variant="outline" onClick={() => handleOpenChange(false)} disabled={isPending}>
+        <DialogFooter>
+          <Button type="button" variant="secondary" onClick={() => handleOpenChange(false)} disabled={isPending}>
             Cancelar
           </Button>
           <Button

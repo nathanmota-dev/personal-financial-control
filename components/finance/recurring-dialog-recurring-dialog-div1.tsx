@@ -1,5 +1,6 @@
 "use client";
 
+import { TransactionTypeOption } from "@/components/finance/transaction-type-option";
 import { Label } from "@/components/ui/label";
 import {
 Select,
@@ -36,19 +37,19 @@ export function RecurringDialogDiv1({ formId, selectedType, handleTypeChange }: 
                       value="income"
                       className={recurringSelectItemClassName}
                     >
-                      Receita
+                      <TransactionTypeOption type="income" />
                     </SelectItem>
                     <SelectItem
                       value="expense"
                       className={recurringSelectItemClassName}
                     >
-                      Despesa
+                      <TransactionTypeOption type="expense" />
                     </SelectItem>
                     <SelectItem
                       value="investment_contribution"
                       className={recurringSelectItemClassName}
                     >
-                      Aporte
+                      <TransactionTypeOption type="investment_contribution" />
                     </SelectItem>
                   </SelectContent>
                 </Select>

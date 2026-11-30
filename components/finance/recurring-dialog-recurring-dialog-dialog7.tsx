@@ -19,7 +19,8 @@ import { Label } from "@/components/ui/label";
 import type { RecurringDialogDialog7Props } from "@/lib/interfaces/render/recurring-dialog-recurring-dialog-dialog7";
 import { cn } from "@/lib/utils";
 import { recurringFieldClassName,recurringFieldLabelClassName } from "@/lib/utils/components/recurring-dialog";
-import { Plus, Repeat } from "lucide-react";
+import { Plus } from "lucide-react";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function RecurringDialogDialog7({ open, handleOpenChange, trigger, template, hasSetup, startTransition, onSubmit, formId, selectedType, handleTypeChange, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, filteredCategories, startMonth, setStartMonth, endMonth, setEndMonth, formError, isPending }: RecurringDialogDialog7Props) {
   return (
@@ -32,8 +33,8 @@ export function RecurringDialogDialog7({ open, handleOpenChange, trigger, templa
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-h-[calc(100vh-2rem)] overflow-y-auto border-border bg-card sm:max-w-2xl">
-        <DialogHeader icon={<Repeat />} tone="violet">
+      <DialogContent className="sm:max-w-2xl">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.recurring} eyebrow="Recorrentes">
           <DialogTitle>
             {template ? "Editar recorrência" : "Nova recorrência"}
           </DialogTitle>
@@ -82,7 +83,7 @@ export function RecurringDialogDialog7({ open, handleOpenChange, trigger, templa
               </p>
             ) : null}
 
-            <DialogFooter>
+            <DialogFooter cancelLabel="Cancelar">
               <Button type="submit" disabled={isPending} className="min-w-40">
                 {isPending
                   ? "Salvando..."

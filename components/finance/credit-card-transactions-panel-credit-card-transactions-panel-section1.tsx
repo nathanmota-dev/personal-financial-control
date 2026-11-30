@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
 import { CategorySpendingCharts } from "@/components/finance/category-spending-charts";
 import { FormSelect } from "@/components/finance/form-select";
 import { CreditCardTransactionRow } from "@/components/finance/credit-card-transaction-row";
@@ -44,8 +45,8 @@ export function CreditCardTransactionsPanelSection1({ entries, view, setView, qu
             <FormSelect value={categoryFilter} onValueChange={setCategoryFilter} aria-label="Filtrar por categoria" className="w-full sm:w-[210px]">
               <SelectItem value="all">Todas as categorias</SelectItem>
               {categories.map((category) => (
-                <SelectItem data-user-content key={category.id} value={category.id}>
-                  {category.name}
+                <SelectItem key={category.id} value={category.id}>
+                  <CategoryOptionLabel category={category} />
                 </SelectItem>
               ))}
             </FormSelect>

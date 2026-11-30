@@ -119,16 +119,21 @@ export function CategorySetupDialog({
   const [dismissedCommandId, setDismissedCommandId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [selectedGroup, setSelectedGroup] = useState<CategoryRow["group"]>(category?.group ?? "variable_expense");
+  const [name, setName] = useState(category?.name ?? "");
   const open = manualOpen || Boolean(commandId && dismissedCommandId !== commandId);
 
   function handleOpenChange(nextOpen: boolean) {
     setManualOpen(nextOpen);
-    if (nextOpen) setSelectedGroup(category?.group ?? "variable_expense");
+    if (nextOpen) {
+      setSelectedGroup(category?.group ?? "variable_expense");
+      setName(category?.name ?? "");
+    }
     if (!nextOpen && commandId) setDismissedCommandId(commandId);
   }
 
-  function handleNameChange(name: string) {
-    const entry = findCatalogCategory(name);
+  function handleNameChange(nextName: string) {
+    setName(nextName);
+    const entry = findCatalogCategory(nextName);
     if (entry && !category) setSelectedGroup(entry.group);
   }
 
@@ -167,6 +172,7 @@ export function CategorySetupDialog({
       </DialogTrigger>
       <CategorySetupDialogContent
         category={category}
+        name={name}
         isPending={isPending}
         selectedGroup={selectedGroup}
         onGroupChange={setSelectedGroup}

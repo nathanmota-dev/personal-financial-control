@@ -12,6 +12,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 import type { OpenFinanceRemoveItemProps } from "@/lib/interfaces/components/open-finance";
 
 export function OpenFinanceRemoveItem({ label, busy, onRemove }: OpenFinanceRemoveItemProps) {
@@ -21,13 +22,13 @@ export function OpenFinanceRemoveItem({ label, busy, onRemove }: OpenFinanceRemo
         <Button variant="ghost" size="sm" disabled={busy}>Remover</Button>
       </AlertDialogTrigger>
       <AlertDialogContent>
-        <AlertDialogHeader>
+        <AlertDialogHeader illustration={DIALOG_ILLUSTRATIONS.danger} eyebrow="Open Finance">
           <AlertDialogTitle>Remover conexão?</AlertDialogTitle>
           <AlertDialogDescription>Os vínculos de {label} serão apagados. Suas contas locais não são alteradas.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={onRemove}>Remover conexão</AlertDialogAction>
+          <AlertDialogAction variant="destructive" onClick={onRemove}>Remover conexão</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

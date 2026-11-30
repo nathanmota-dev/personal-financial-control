@@ -407,10 +407,11 @@ describe("Open Finance settings", () => {
       expect(screen.getByText(/Receita · 1 lançamento/)).toHaveTextContent("R$ 5.000,00");
       expect(select).toHaveTextContent("Selecione uma categoria");
       await user.click(select);
-      expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["Alimentação", "Moradia"]);
+      // Each option shows the category emoji before the name.
+      expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["🍽️Alimentação", "🏠Moradia"]);
       await user.keyboard("{Escape}");
       await user.click(screen.getByLabelText("Categoria de SALARIO EMPRESA"));
-      expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["Salário"]);
+      expect((await screen.findAllByRole("option")).map((option) => option.textContent)).toEqual(["💰Salário"]);
     });
 
     it("shows progress while applying and removes the resolved description", async () => {

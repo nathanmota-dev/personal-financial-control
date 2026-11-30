@@ -1,6 +1,5 @@
 "use client";
 
-import { PiggyBank } from "lucide-react";
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
@@ -18,7 +17,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
 
 import type { AllocationDialogProps } from "../goals-types";
+import { LabeledDateField } from "./labeled-date-field";
 import { LabeledInput } from "./labeled-input";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function AllocationDialog({
   state,
@@ -34,10 +35,10 @@ export function AllocationDialog({
 
   return (
     <Dialog open={Boolean(state)} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-lg">
-        <DialogHeader icon={<PiggyBank />} tone="success">
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.goalAllocation} eyebrow="Metas">
           <DialogTitle>{isRelease ? "Liberar saldo" : "Alocar saldo"}</DialogTitle>
-          <DialogDescription className="text-content">
+          <DialogDescription>
             {state?.goal ? <span data-user-content>{state.goal.name}</span> : "Meta"}
           </DialogDescription>
         </DialogHeader>
@@ -58,22 +59,22 @@ export function AllocationDialog({
               setForm((current) => ({ ...current, amount: event.target.value }))
             }
           />
-          <LabeledInput
+          <LabeledDateField
             id="goal-allocation-date"
             label="Data"
-            type="date"
             value={form.occurredOn}
-            onChange={(event) =>
-              setForm((current) => ({ ...current, occurredOn: event.target.value }))
-            }
+            onDateChange={(occurredOn) => setForm((current) => ({ ...current, occurredOn }))}
           />
-          <div className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-content">
-            {isRelease
-              ? <>Alocado nesta meta: {formatCurrency(state?.goal.allocatedCents ?? 0)}</>
-              : <>Reserva livre: {formatCurrency(freeReserveCents)}</>}
+          <div className="rounded-[14px] border border-border bg-surface px-4 py-3">
+            <p className="text-[10px] font-bold tracking-wider text-content uppercase">
+              {isRelease ? "Alocado nesta meta" : "Reserva livre"}
+            </p>
+            <p className="mt-1 text-xl font-semibold tabular-nums text-content-strong">
+              {formatCurrency(isRelease ? state?.goal.allocatedCents ?? 0 : freeReserveCents)}
+            </p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="goal-allocation-notes" className="text-content-strong">
+            <Label htmlFor="goal-allocation-notes" className="text-xs font-medium text-content">
               Notas
             </Label>
             <Textarea
@@ -86,7 +87,7 @@ export function AllocationDialog({
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
             <Button
