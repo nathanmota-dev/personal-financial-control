@@ -204,6 +204,19 @@ Trilho `h-3.5 rounded-full bg-surface`, preenchimento `success` (ou `destructive
 - **Rosca (distribuição)**: `200px` (180px em telas grandes), `innerRadius 57%`, `outerRadius 89%`, `paddingAngle 3`, sem stroke, centro com "Total líquido" + valor, legenda ao lado com `%`. Agrupa em "Outras" acima de 5 fatias. Com privacidade ligada o gráfico some e deixa o espaço.
 - **Resumo abaixo do gráfico**: título `text-sm font-semibold`, texto `text-[13px] leading-[19px]`, divisor `border-t`, grid 2 colunas com rótulo `text-xs text-content-muted` + valor `text-xl font-semibold` (colorido por tom positivo/negativo).
 
+### Modais (`components/ui/dialog.tsx`, `alert-dialog.tsx`)
+
+Toda modal segue a mesma anatomia, que vem do onboarding:
+
+- **Conteúdo**: `rounded-[20px] border bg-card shadow-elevation p-6 gap-5`; largura por `sm:max-w-*` conforme o formulário.
+- **Cabeçalho** (`DialogHeader`): faixa `bg-hero` de 4px no topo, `border-b`, micro-rótulo da área em `eyebrow` ("Lançamentos", "Cartões"…), título `text-xl` semibold com o ponto azul (automático em `DialogTitle`, omitido quando termina em `?`/`!`/`.`) e descrição `text-[13px] text-content`. A ilustração 3D vai em `illustration`, sempre de `DIALOG_ILLUSTRATIONS` (`lib/dialog-illustrations.ts`), reaproveitando a arte da área que abriu a modal; ações destrutivas usam `danger`. Não usar ícone em tile no cabeçalho.
+- **Rodapé** (`DialogFooter`): fixo, `border-t`, "Cancelar" `secondary` à esquerda (`cancelLabel="Cancelar"` ou botão próprio quando precisa de handler) e ação principal `primary`/`destructive` à direita; no celular a ação principal fica em cima.
+- **Valor herói**: formulários de lançamento, recorrência, compra no cartão e conta abrem com `DialogAmountField` (R$ + 28px bold).
+- **Campos**: rótulo `text-xs font-medium text-content`; datas com `DatePickerField`, meses com `MonthPickerField`, dia do mês com `DayOfMonthPickerField`; nada de `type="date"`/`"month"` nativo.
+- **Categorias**: toda opção de categoria usa `CategoryOptionLabel` (emoji do catálogo ou a cor própria, a mesma de Configurações via `CategoryMarkersProvider` no layout). Tipos de lançamento usam `TransactionTypeOption` (bolinha `income`/`expense`/`invest`/`redeem`).
+- **Escolhas curtas** (grupo de categoria, origem da despesa) em tiles `rounded-[14px] border`, selecionado com `border-brand bg-brand/10`.
+- **Resumos internos**: caixa `rounded-[14px] border bg-surface` com micro-rótulo uppercase e valor `text-xl font-semibold`.
+
 ### Onboarding (modal)
 
 `components/finance/onboarding/*`: dialog `sm:max-w-[720px]` sem padding próprio, em três faixas. Cabeçalho com faixa `bg-hero` de 4px no topo, micro-rótulo "Etapa N de 5", pílulas de progresso em `primary` (`components/ui/onboarding/indicator.tsx`), título 28px com o ponto azul do `PageHeader` e ilustração 3D por etapa. Corpo em `@container`. Rodapé fixo com `border-t`: "Pular configuração"/"Pular etapa" como `ghost` à esquerda, "Voltar" `secondary` e "Continuar" `primary` à direita (no celular, os botões principais ficam em cima). Em demo mode, `?onboarding=preview` em qualquer rota abre o fluxo com o progresso em memória.
