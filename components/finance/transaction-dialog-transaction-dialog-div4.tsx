@@ -1,6 +1,7 @@
 "use client";
 
 import { FormSelect } from "@/components/finance/form-select";
+import { TransactionTypeOption } from "@/components/finance/transaction-type-option";
 import { Label } from "@/components/ui/label";
 import { SelectItem } from "@/components/ui/select";
 import {
@@ -22,10 +23,10 @@ export function TransactionDialogDiv4({ formId, selectedType, handleTypeChange }
                     onValueChange={handleTypeChange}
                     className={selectClassName}
                   >
-                    {Object.entries(transactionTypeLabels).map(
-                      ([value, label]) => (
+                    {(Object.keys(transactionTypeLabels) as (keyof typeof transactionTypeLabels)[]).map(
+                      (value) => (
                         <SelectItem key={value} value={value}>
-                          {label}
+                          <TransactionTypeOption type={value} />
                         </SelectItem>
                       ),
                     )}

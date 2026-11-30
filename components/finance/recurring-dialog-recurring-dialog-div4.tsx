@@ -1,5 +1,6 @@
 "use client";
 
+import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
 import { Label } from "@/components/ui/label";
 import {
 Select,
@@ -33,12 +34,12 @@ export function RecurringDialogDiv4({ formId, selectedCategoryId, setSelectedCat
                   </SelectTrigger>
                   <SelectContent className={recurringSelectContentClassName}>
                     {filteredCategories.map((category) => (
-                      <SelectItem data-user-content
+                      <SelectItem
                         key={category.id}
                         value={category.id}
                         className={recurringSelectItemClassName}
                       >
-                        {category.name}
+                        <CategoryOptionLabel category={category} />
                       </SelectItem>
                     ))}
                   </SelectContent>

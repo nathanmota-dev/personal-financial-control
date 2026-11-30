@@ -1,9 +1,10 @@
 "use client";
 
-import { HandCoins } from "lucide-react";
 
+import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
+import { LabeledDateField } from "@/components/finance/goals/components/labeled-date-field";
 import { LabeledInput } from "@/components/finance/goals/components/labeled-input";
 import { SelectField } from "@/components/finance/goals/components/select-field";
 import { InlineWarning } from "@/components/finance/inline-warning";
@@ -18,13 +19,14 @@ DialogTitle
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { ContributionDialogDialogContent1Props } from "@/lib/interfaces/render/contribution-dialog-contribution-dialog-dialog-content1";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function ContributionDialogDialogContent1({ state, sourceAccounts, investmentCategories, onSubmit, form, setForm, onOpenChange, isPending, canSubmit }: ContributionDialogDialogContent1Props) {
   return (
-<DialogContent className="border-border bg-card text-content-strong sm:max-w-lg">
-        <DialogHeader icon={<HandCoins />} tone="success">
+<DialogContent className="sm:max-w-lg">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.goal} eyebrow="Metas">
           <DialogTitle>Registrar aporte</DialogTitle>
-          <DialogDescription className="text-content">
+          <DialogDescription>
             {state?.goal ? <span data-user-content>{state.goal.name}</span> : "Meta"}
           </DialogDescription>
         </DialogHeader>
@@ -49,17 +51,11 @@ export function ContributionDialogDialogContent1({ state, sourceAccounts, invest
               setForm((current) => ({ ...current, amount: event.target.value }))
             }
           />
-          <LabeledInput
+          <LabeledDateField
             id="goal-contribution-date"
             label="Data"
-            type="date"
             value={form.transactionDate}
-            onChange={(event) =>
-              setForm((current) => ({
-                ...current,
-                transactionDate: event.target.value,
-              }))
-            }
+            onDateChange={(transactionDate) => setForm((current) => ({ ...current, transactionDate }))}
           />
           <SelectField
             label="Conta de origem"
@@ -80,11 +76,11 @@ export function ContributionDialogDialogContent1({ state, sourceAccounts, invest
             }
             options={investmentCategories.map((category) => ({
               value: category.id,
-              label: category.name,
+              label: <CategoryOptionLabel category={category} />,
             }))}
           />
           <div className="space-y-2">
-            <Label htmlFor="goal-contribution-notes" className="text-content-strong">
+            <Label htmlFor="goal-contribution-notes" className="text-xs font-medium text-content">
               Notas
             </Label>
             <Textarea
@@ -97,7 +93,7 @@ export function ContributionDialogDialogContent1({ state, sourceAccounts, invest
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
             <Button type="submit" disabled={isPending || !canSubmit}>

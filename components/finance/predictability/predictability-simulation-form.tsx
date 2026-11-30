@@ -6,6 +6,7 @@ import type { PredictabilitySimulationFormProps } from "@/app/interfaces/predict
 import { FinanceField } from "@/components/finance/finance-field";
 import { MoneyInput } from "@/components/finance/money-input";
 import { Button } from "@/components/ui/button";
+import { DialogFooter } from "@/components/ui/dialog";
 import { DatePickerField } from "@/components/ui/date-picker-field";
 import { Input } from "@/components/ui/input";
 import { centsToMoneyInput, moneyInputToCents } from "@/lib/finance-ui";
@@ -57,9 +58,9 @@ export function PredictabilitySimulationForm({ predictability, purchase, onSimul
         <Input value={description} onChange={(event) => setDescription(event.currentTarget.value)} placeholder={defaultDescription} maxLength={80} />
       </FinanceField>
       <p role="status" className="text-sm text-danger">{message}</p>
-      <div className="flex justify-end border-t border-border pt-4">
+      <DialogFooter cancelLabel="Cancelar">
         <Button type="submit">Simular</Button>
-      </div>
+      </DialogFooter>
     </form>
   );
 }

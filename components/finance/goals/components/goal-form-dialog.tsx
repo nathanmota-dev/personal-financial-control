@@ -1,6 +1,5 @@
 "use client";
 
-import { Target } from "lucide-react";
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
@@ -19,6 +18,7 @@ import { GoalFormDialogDiv1 } from "./goal-form-dialog-goal-form-dialog-div1";
 import { GoalFormDialogDiv2 } from "./goal-form-dialog-goal-form-dialog-div2";
 
 import type { GoalFormDialogProps } from "../goals-types";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function GoalFormDialog({
   open,
@@ -37,10 +37,10 @@ export function GoalFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-2xl">
-        <DialogHeader icon={<Target />} tone="success">
+      <DialogContent className="sm:max-w-2xl">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.goal} eyebrow="Metas">
           <DialogTitle>{isCreate ? "Nova meta" : "Editar meta"}</DialogTitle>
-          <DialogDescription className="text-content">
+          <DialogDescription>
             Defina o alvo, prazo e quanto da carteira já deve ficar separado.
           </DialogDescription>
         </DialogHeader>
@@ -57,7 +57,7 @@ export function GoalFormDialog({
           <GoalFormDialogDiv1  setForm={setForm} form={form} />
 
           <div className="space-y-2">
-            <Label htmlFor="goal-notes" className="text-content-strong">
+            <Label htmlFor="goal-notes" className="text-xs font-medium text-content">
               Notas
             </Label>
             <Textarea
@@ -71,7 +71,7 @@ export function GoalFormDialog({
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
             <Button type="submit" disabled={isSubmitDisabled}>

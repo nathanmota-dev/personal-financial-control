@@ -97,7 +97,7 @@ export function ProjectionSimulationDialogForm1({ handleSubmit, formId, descript
           ) : null}
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+            <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
               Cancelar
             </Button>
             <Button type="submit">Aplicar à projeção</Button>

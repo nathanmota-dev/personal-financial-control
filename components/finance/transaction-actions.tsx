@@ -25,6 +25,7 @@ import type {
 DeleteTransactionDialogProps,
 TransferDialogProps,
 } from "@/lib/interfaces/transactions";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function TransferDialog({ accounts, month, commandId }: TransferDialogProps) {
   const router = useRouter();
@@ -94,14 +95,14 @@ export function DeleteTransactionDialog({ id }: DeleteTransactionDialogProps) {
         </Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogHeader icon={<Trash2 />} tone="danger">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.danger} eyebrow="Lançamentos">
           <DialogTitle>Excluir lançamento</DialogTitle>
           <DialogDescription>
             Esta ação remove o registro em definitivo.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>
+          <Button variant="secondary" onClick={() => setOpen(false)}>
             Cancelar
           </Button>
           <Button variant="destructive" disabled={isPending} onClick={onDelete}>

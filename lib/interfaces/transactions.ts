@@ -178,3 +178,7 @@ export type TransactionsFlowSegment = {
 };
 
 export type TransactionsFlowBarProps = { segments: TransactionsFlowSegment[] };
+
+export type TransactionTypeOptionProps = {
+  type: TransactionRow["type"];
+};

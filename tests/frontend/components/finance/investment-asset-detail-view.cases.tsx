@@ -27,7 +27,6 @@ it.each([
     await user.click(screen.getByRole("option", { name: label }));
     const quoted = type === "buy" || type === "sell";
     for (const [name, value] of [
-      ["Data", "2026-07-16"],
       ["Taxas", "100"],
       ["Observação", "Operação teste"],
     ])

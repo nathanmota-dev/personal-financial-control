@@ -10,8 +10,8 @@ export type ReserveShortcutButtonsProps = {
 export type ReserveClassificationDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  icon: import("react").ReactNode;
-  tone: "brand" | "warning";
+  /** 3D illustration of the header, from `DIALOG_ILLUSTRATIONS`. */
+  illustration: string;
   title: string;
   description: string;
   listClassName?: string;

@@ -10,6 +10,7 @@ DialogFooter
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { HoldingDialogForm1Props } from "@/lib/interfaces/render/holding-dialog-holding-dialog-form1";
+import { DatePickerField } from "@/components/ui/date-picker-field";
 
 export function HoldingDialogForm1({ onSubmit, form, setForm, assetClasses, instrumentTypes, onOpenChange, isPending, state }: HoldingDialogForm1Props) {
   return (
@@ -68,12 +69,11 @@ export function HoldingDialogForm1({ onSubmit, form, setForm, assetClasses, inst
               />
             </PortfolioField>
             <PortfolioField label="Data do valor" htmlFor="holding-value-as-of">
-              <Input
+              <DatePickerField
                 id="holding-value-as-of"
-                type="date"
                 value={form.valueAsOf}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, valueAsOf: event.target.value }))
+                onDateChange={(valueAsOf) =>
+                  setForm((current) => ({ ...current, valueAsOf: valueAsOf ?? "" }))
                 }
               />
             </PortfolioField>
@@ -90,7 +90,7 @@ export function HoldingDialogForm1({ onSubmit, form, setForm, assetClasses, inst
           </PortfolioField>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
             <Button type="submit" disabled={isPending}>

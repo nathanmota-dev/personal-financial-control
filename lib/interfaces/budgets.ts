@@ -17,13 +17,13 @@ export type BudgetOverview = { month: string; categories: BudgetCategory[]; rows
 export type BudgetsPageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 export type BudgetRowProps = { row: BudgetRow; month: string };
 export type BudgetMetricValue = [label: string, value: ReactNode];
-export type BudgetFormProps = { month: string; categories: BudgetCategory[]; limit?: BudgetLimit; onSaved?: () => void };
+export type BudgetFormProps = { month: string; categories: BudgetCategory[]; limit?: BudgetLimit; onSaved?: () => void; onCancel?: () => void };
 
 export type BudgetMonthProps = { month: string };
 export type BudgetsViewProps = { overview: BudgetOverview };
 export type BudgetKey = Omit<BudgetInput, "amountCents">;
 
-export type BudgetDialogProps = BudgetFormProps & { trigger?: ReactNode };
+export type BudgetDialogProps = Omit<BudgetFormProps, "onSaved" | "onCancel"> & { trigger?: ReactNode };
 export type BudgetExpensesProps = { row: BudgetRow };
 export type BudgetSectionProps = { title: string; description: string; rows: BudgetRow[]; month: string; illustrationSrc?: string };
 export type BudgetCardProps = { title: string; description: string; count?: number; illustrationSrc?: string; children: ReactNode };

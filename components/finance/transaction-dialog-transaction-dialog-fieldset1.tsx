@@ -17,10 +17,10 @@ export function TransactionDialogFieldset1({ fundingSource, setFundingSource }: 
                     >
                       <label
                         className={cn(
-                          "flex cursor-pointer gap-3 rounded-2xl border p-3 transition-colors",
+                          "flex cursor-pointer gap-3 rounded-[14px] border px-3.5 py-3 transition-colors",
                           fundingSource === "account"
-                            ? "border-brand/35 bg-brand/[0.08]"
-                            : "border-border bg-card hover:border-input",
+                            ? "border-brand bg-brand/10"
+                            : "border-border bg-card hover:bg-muted",
                         )}
                       >
                         <input
@@ -32,10 +32,10 @@ export function TransactionDialogFieldset1({ fundingSource, setFundingSource }: 
                           className="mt-1 accent-brand"
                         />
                         <span>
-                          <span className="block text-sm font-medium text-content-strong">
+                          <span className="block text-[13px] font-semibold text-content-strong">
                             Saldo em conta
                           </span>
-                          <span className="mt-1 block text-xs leading-5 text-content">
+                          <span className="mt-0.5 block text-[11px] leading-4 text-content-muted">
                             A despesa reduz diretamente o saldo líquido da
                             conta.
                           </span>
@@ -43,10 +43,10 @@ export function TransactionDialogFieldset1({ fundingSource, setFundingSource }: 
                       </label>
                       <label
                         className={cn(
-                          "flex cursor-pointer gap-3 rounded-2xl border p-3 transition-colors",
+                          "flex cursor-pointer gap-3 rounded-[14px] border px-3.5 py-3 transition-colors",
                           fundingSource === "investments"
-                            ? "border-warning/35 bg-warning/[0.08]"
-                            : "border-border bg-card hover:border-input",
+                            ? "border-warning bg-warning/10"
+                            : "border-border bg-card hover:bg-muted",
                         )}
                       >
                         <input
@@ -58,10 +58,10 @@ export function TransactionDialogFieldset1({ fundingSource, setFundingSource }: 
                           className="mt-1 accent-warning"
                         />
                         <span>
-                          <span className="block text-sm font-medium text-content-strong">
+                          <span className="block text-[13px] font-semibold text-content-strong">
                             Investimentos
                           </span>
-                          <span className="mt-1 block text-xs leading-5 text-content">
+                          <span className="mt-0.5 block text-[11px] leading-4 text-content-muted">
                             Cria um resgate automático e registra de quais
                             ativos ele saiu.
                           </span>

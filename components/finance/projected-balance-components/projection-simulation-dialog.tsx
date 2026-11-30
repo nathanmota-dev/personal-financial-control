@@ -2,7 +2,7 @@
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
-import { Plus, FlaskConical } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useId,useState,type FormEvent } from "react";
 import { ProjectionSimulationDialogForm1 } from "./projection-simulation-dialog-projection-simulation-dialog-form1";
 
@@ -20,6 +20,7 @@ import {
 formatDateLabel,
 moneyInputToCents
 } from "@/lib/finance-ui";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function ProjectionSimulationDialog({
   accounts,
@@ -97,10 +98,10 @@ export function ProjectionSimulationDialog({
           Simular compra
         </Button>
       </DialogTrigger>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-lg">
-        <DialogHeader icon={<FlaskConical />} tone="violet">
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.projection} eyebrow="Saldo projetado">
           <DialogTitle>Simular compra</DialogTitle>
-          <DialogDescription className="text-content">
+          <DialogDescription>
             A compra será aplicada apenas nesta projeção, entre {formatDateLabel(filters.startDate)} e{" "}
             {formatDateLabel(filters.endDate)}.
           </DialogDescription>

@@ -2,6 +2,7 @@
 
 import { Pencil } from "lucide-react";
 
+import { CategoryMarkerIcon } from "@/components/finance/category-markers/marker-icon";
 import { ArchiveCategoryButton } from "@/components/finance/archive-category-button";
 import { DeleteCategoryButton } from "@/components/finance/delete-category-button";
 import { CategorySetupDialog } from "@/components/finance/setup-dialogs";
@@ -13,9 +14,7 @@ export function SettingsCategoryRow({ category, dotClassName, marker }: Settings
   return (
     <li aria-label={category.name} className="group flex min-h-11 items-center gap-3 py-1.5 text-[13px]">
       <span aria-hidden className={cn("size-2 shrink-0 rounded-full", dotClassName, category.isArchived && "opacity-40")} />
-      <span aria-hidden className={cn("flex w-5 shrink-0 items-center justify-center text-base leading-none", category.isArchived && "opacity-50 grayscale")}>
-        {marker?.kind === "emoji" ? marker.emoji : <span className="size-3.5 rounded-full ring-2 ring-card" style={{ backgroundColor: marker?.color }} />}
-      </span>
+      <CategoryMarkerIcon marker={marker} muted={category.isArchived} />
       <span className={cn("min-w-0 flex-1 truncate font-medium", category.isArchived ? "text-content-muted" : "text-content-strong")}>
         <span data-user-content>{category.name}</span>
         {category.isArchived ? <span className="ml-2 text-[11px] font-normal text-content-subtle">Arquivada</span> : null}

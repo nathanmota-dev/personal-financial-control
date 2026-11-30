@@ -1,6 +1,5 @@
 "use client";
 
-import { PiggyBank } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
@@ -13,6 +12,7 @@ import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } fr
 import type { BankReserveDialogProps } from "@/lib/interfaces/components/bank-reserve";
 import { bankReserveShortcuts, formatReserveInput, parseReserveInput } from "@/lib/utils/components/bank-reserve";
 import { BankReserveSubmit } from "@/lib/utils/component-actions/bank-reserve-submit";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function BankReserveDialog({ split, open, onOpenChange }: BankReserveDialogProps) {
   const router = useRouter();
@@ -27,10 +27,10 @@ export function BankReserveDialog({ split, open, onOpenChange }: BankReserveDial
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-lg">
-        <DialogHeader icon={<PiggyBank />} tone="brand">
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.reserve} eyebrow="Reserva">
           <DialogTitle>Quanto é reserva?</DialogTitle>
-          <DialogDescription className="leading-6 text-content">
+          <DialogDescription>
             Do total que o banco informou, defina a parte que é reserva de emergência. O restante fica como investimentos. O valor só muda quando você ajustar aqui.
           </DialogDescription>
         </DialogHeader>
@@ -43,14 +43,14 @@ export function BankReserveDialog({ split, open, onOpenChange }: BankReserveDial
         >
           <CurrencyInput id="bank-reserve-amount" label="Reserva" value={value} onValueChange={setValue} />
           <ReserveShortcutButtons shortcuts={bankReserveShortcuts(split.totalCents)} onPick={(cents) => setValue(formatReserveInput(cents))} />
-          <dl className="grid grid-cols-3 gap-4 rounded-xl border border-border p-4 text-xs">
-            <div className="min-w-0"><dt className="text-content">Total investido</dt><dd className="mt-1 text-[15px] font-semibold text-content-strong">{formatCurrency(split.totalCents)}</dd></div>
-            <div className="min-w-0"><dt className="text-content">Reserva</dt><dd className="mt-1 text-[15px] font-semibold text-content-strong">{formatCurrency(invalid || aboveTotal ? 0 : reserveCents)}</dd></div>
-            <div className="min-w-0"><dt className="text-content">Investimentos</dt><dd className="mt-1 text-[15px] font-semibold text-content-strong">{formatCurrency(portfolioCents)}</dd></div>
+          <dl className="grid grid-cols-3 gap-4 rounded-[14px] border border-border bg-surface p-4 text-xs">
+            <div className="min-w-0"><dt className="text-[10px] font-bold tracking-wider text-content uppercase">Total investido</dt><dd className="mt-1 text-[15px] font-semibold text-content-strong">{formatCurrency(split.totalCents)}</dd></div>
+            <div className="min-w-0"><dt className="text-[10px] font-bold tracking-wider text-content uppercase">Reserva</dt><dd className="mt-1 text-[15px] font-semibold text-content-strong">{formatCurrency(invalid || aboveTotal ? 0 : reserveCents)}</dd></div>
+            <div className="min-w-0"><dt className="text-[10px] font-bold tracking-wider text-content uppercase">Investimentos</dt><dd className="mt-1 text-[15px] font-semibold text-content-strong">{formatCurrency(portfolioCents)}</dd></div>
           </dl>
           {aboveTotal ? <p role="alert" className="text-xs text-destructive">A reserva não pode passar do total investido.</p> : null}
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>Cancelar</Button>
             <Button type="submit" disabled={isPending || invalid || aboveTotal}>{isPending ? "Salvando..." : "Salvar reserva"}</Button>
           </DialogFooter>
         </form>

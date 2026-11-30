@@ -67,3 +67,14 @@ export type FinanceFieldProps = {
   children: ReactNode;
   className?: string;
 };
+
+/** Amount input shown large at the top of a form dialog, as the hero value of the entry. */
+export type DialogAmountFieldProps = {
+  id?: string;
+  name: string;
+  label: string;
+  defaultValue?: string;
+  placeholder?: string;
+  required?: boolean;
+  className?: string;
+};

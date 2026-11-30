@@ -1,6 +1,5 @@
 "use client";
 
-import { Link2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -18,6 +17,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useRecurringLinkCandidates } from "@/hooks/finance/use-recurring-link-candidates";
 import { formatMonthLabel } from "@/lib/finance-ui";
 import type { RecurringLinkDialogProps } from "@/lib/interfaces/recurring";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 function matchesQuery(query: string, ...values: (string | null)[]) {
   const needle = query.trim().toLocaleLowerCase("pt-BR");
@@ -65,10 +65,10 @@ export function RecurringLinkDialog({ template, month, open, onOpenChange }: Rec
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-xl">
-        <DialogHeader icon={<Link2 />}>
+      <DialogContent className="sm:max-w-xl">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.recurring} eyebrow="Recorrentes">
           <DialogTitle>{`Lançamentos de ${template.description}`}</DialogTitle>
-          <DialogDescription className="leading-6 text-content">
+          <DialogDescription>
             {`${formatMonthLabel(month)} · previsto ${formatCurrency(template.amountCents)}. ${generated.length ? "O app já lançou esta recorrência no mês." : "Marque o que pagou esta recorrência, no banco ou no cartão."}`}
           </DialogDescription>
         </DialogHeader>
@@ -91,7 +91,7 @@ export function RecurringLinkDialog({ template, month, open, onOpenChange }: Rec
           )
         ) : null}
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{generated.length ? "Fechar" : "Cancelar"}</Button>
+          <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>{generated.length ? "Fechar" : "Cancelar"}</Button>
           {result && !generated.length && candidates.length ? (
             <Button type="button" disabled={isSaving} onClick={save}>{isSaving ? "Salvando..." : "Salvar vínculos"}</Button>
           ) : null}

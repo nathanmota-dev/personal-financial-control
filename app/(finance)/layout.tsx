@@ -13,6 +13,8 @@ import { OnboardingGate } from "@/components/finance/onboarding/gate";
 import { OnboardingDemoPreview } from "@/components/finance/onboarding/demo-preview";
 import { DatabaseSyncProvider } from "@/components/finance/database-sync-provider";
 import { getDatabaseSyncStatus } from "@/lib/db/replica";
+import { CategoryMarkersProvider } from "@/components/finance/category-markers/provider";
+import { listCategories } from "@/lib/server/categories";
 
 export default async function FinanceLayout({ children }: FinanceLayoutProps) {
   await connection();
@@ -23,9 +25,13 @@ export default async function FinanceLayout({ children }: FinanceLayoutProps) {
     photoURL: typeof session.picture === "string" ? session.picture : null,
   };
   const { DEMO_MODE: demoMode } = getServerEnv();
-  const onboarding = !demoMode && "uid" in session
-    ? await getOnboarding(session.uid).catch(() => null)
-    : null;
+  const [onboarding, categories] = await Promise.all([
+    !demoMode && "uid" in session ? getOnboarding(session.uid).catch(() => null) : null,
+    // Feeds the category emoji and colours in every picker; a failure only drops them.
+    listCategories({ includeArchived: true })
+      .then((rows) => rows.map(({ id, name }) => ({ id, name })))
+      .catch(() => []),
+  ]);
 
   return (
     <Suspense
@@ -34,7 +40,9 @@ export default async function FinanceLayout({ children }: FinanceLayoutProps) {
       <FinancialPrivacyProvider key={String(demoMode)} demoMode={demoMode}>
         {!demoMode && "user" in session && <SessionActivity timeoutMinutes={session.user.lockTimeoutMinutes} />}
         <DatabaseSyncProvider initialStatus={await getDatabaseSyncStatus()}>
-          <AppShell demoMode={demoMode} user={user}>{children}</AppShell>
+          <CategoryMarkersProvider categories={categories}>
+            <AppShell demoMode={demoMode} user={user}>{children}</AppShell>
+          </CategoryMarkersProvider>
         </DatabaseSyncProvider>
         {demoMode ? <OnboardingDemoPreview name={user.name} /> : <OnboardingGate initialState={onboarding} name={user.name} />}
       </FinancialPrivacyProvider>

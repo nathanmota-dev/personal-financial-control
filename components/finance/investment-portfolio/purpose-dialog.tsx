@@ -1,6 +1,5 @@
 "use client";
 
-import { Boxes } from "lucide-react";
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
@@ -26,6 +25,7 @@ SelectValue,
 import { Textarea } from "@/components/ui/textarea";
 import { investmentPurposeColorOptions } from "@/lib/finance-ui";
 import type { PurposeDialogProps } from "@/lib/interfaces/investment-portfolio";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function PurposeDialog({
   state,
@@ -37,10 +37,10 @@ export function PurposeDialog({
 }: PurposeDialogProps) {
   return (
     <Dialog open={Boolean(state)} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-lg">
-        <DialogHeader icon={<Boxes />} tone="violet">
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.portfolio} eyebrow="Carteira">
           <DialogTitle>{state?.mode === "edit" ? "Editar caixinha" : "Nova caixinha"}</DialogTitle>
-          <DialogDescription className="leading-6 text-content">
+          <DialogDescription>
             Caixinhas representam finalidades patrimoniais. Para prazos e aportes futuros, use
             Metas.
           </DialogDescription>
@@ -115,7 +115,7 @@ export function PurposeDialog({
           </PortfolioField>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>
             <Button type="submit" disabled={isPending}>

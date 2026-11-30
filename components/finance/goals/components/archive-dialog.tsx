@@ -1,6 +1,5 @@
 "use client";
 
-import { Archive } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +12,7 @@ DialogTitle,
 } from "@/components/ui/dialog";
 
 import type { ArchiveDialogProps } from "../goals-types";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function ArchiveDialog({
   goal,
@@ -22,10 +22,10 @@ export function ArchiveDialog({
 }: ArchiveDialogProps) {
   return (
     <Dialog open={Boolean(goal)} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-card text-content-strong sm:max-w-md">
-        <DialogHeader icon={<Archive />} tone="warning">
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader illustration={DIALOG_ILLUSTRATIONS.goal} eyebrow="Metas">
           <DialogTitle>Arquivar meta</DialogTitle>
-          <DialogDescription className="text-content">
+          <DialogDescription>
             {goal ? <span data-user-content>{goal.name}</span> : "Meta"}
           </DialogDescription>
         </DialogHeader>
@@ -34,7 +34,7 @@ export function ArchiveDialog({
           preservado para consulta.
         </p>
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+          <Button type="button" variant="secondary" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
           <Button

@@ -26,7 +26,7 @@ export function SelectField({
   const id = useId();
   return (
     <div className="space-y-2">
-      <Label htmlFor={id} className="text-content-strong">
+      <Label htmlFor={id} className="text-xs font-medium text-content">
         {label}
       </Label>
       <Select value={value} onValueChange={onValueChange}>

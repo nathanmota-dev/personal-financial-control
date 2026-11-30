@@ -14,6 +14,8 @@ import { recurringFieldClassName,recurringFieldLabelClassName } from "@/lib/util
 export function RecurringDialogDiv6({ formId, selectedType, handleTypeChange, template, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, filteredCategories, startMonth, setStartMonth, endMonth, setEndMonth }: RecurringDialogDiv6Props) {
   return (
 <div className="grid gap-4 md:grid-cols-2">
+              <RecurringDialogDiv5 formId={formId} template={template} />
+
               <RecurringDialogDiv1 formId={formId} selectedType={selectedType} handleTypeChange={handleTypeChange} />
 
               <RecurringDialogDiv2 formId={formId} template={template} />
@@ -21,8 +23,6 @@ export function RecurringDialogDiv6({ formId, selectedType, handleTypeChange, te
               <RecurringDialogDiv3 formId={formId} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} filteredAccounts={filteredAccounts} />
 
               <RecurringDialogDiv4 formId={formId} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} filteredCategories={filteredCategories} selectedType={selectedType} />
-
-              <RecurringDialogDiv5 formId={formId} template={template} />
 
               <div className="space-y-2">
                 <Label

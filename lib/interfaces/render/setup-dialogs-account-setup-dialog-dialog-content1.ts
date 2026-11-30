@@ -14,6 +14,7 @@ export interface AccountSetupDialogDialogContent1Props {
 
 export interface CategorySetupDialogContentProps {
   category: import("@/lib/interfaces/finance-fields").CategoryRow | undefined;
+  name: string;
   isPending: boolean;
   selectedGroup: import("@/lib/interfaces/finance-fields").CategoryRow["group"];
   onGroupChange: (group: import("@/lib/interfaces/finance-fields").CategoryRow["group"]) => void;

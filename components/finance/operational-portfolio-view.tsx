@@ -5,7 +5,7 @@ import { InvestmentClassDistribution } from "@/components/finance/investment-cla
 import { OperationalPortfolioHero } from "@/components/finance/operational-portfolio-hero";
 import { buildAssetClassDistribution } from "@/lib/investment-class-distribution";
 
-import { Plus, RefreshCw, Search, Landmark } from "lucide-react";
+import { Plus, RefreshCw, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo,useState,useTransition } from "react";
 import { toast } from "sonner";
@@ -13,15 +13,16 @@ import { toast } from "sonner";
 import { createOperationalInvestmentAssetAction,refreshInvestmentQuotesAction } from "@/app/actions/finance";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/finance/page-header";
+import { FinanceField } from "@/components/finance/finance-field";
 import { Button } from "@/components/ui/button";
-import { Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle,DialogTrigger } from "@/components/ui/dialog";
+import { Dialog,DialogContent,DialogDescription,DialogFooter,DialogHeader,DialogTitle,DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select,SelectContent,SelectItem,SelectTrigger,SelectValue } from "@/components/ui/select";
 import { investmentAssetClassLabels } from "@/lib/finance-ui";
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
 import { useDatabaseSync } from "@/lib/database-sync-context";
 import type { AssetFormState,OperationalPortfolioViewProps } from "@/lib/interfaces/investment-operations";
+import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 const initialForm: AssetFormState = { name: "", ticker: "", institutionName: "", assetClass: "equities", instrumentType: "stock", valuationMode: "market_quote", quoteSymbol: "" };
 const headerButtonClassName = "h-10 gap-[10px] rounded-[10px] text-[13px] font-medium";
@@ -71,13 +72,13 @@ export function OperationalPortfolioView({ positions }: OperationalPortfolioView
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button className={headerButtonClassName}><Plus className="size-[17px]" /> Cadastrar ativo</Button></DialogTrigger>
           <DialogContent>
-            <DialogHeader icon={<Landmark />} tone="violet"><DialogTitle>Novo ativo</DialogTitle><DialogDescription>A posição nasce das operações registradas.</DialogDescription></DialogHeader>
+            <DialogHeader illustration={DIALOG_ILLUSTRATIONS.investment} eyebrow="Carteira"><DialogTitle>Novo ativo</DialogTitle><DialogDescription>A posição nasce das operações registradas.</DialogDescription></DialogHeader>
             <div className="grid gap-4">
-              <Label className="grid min-w-0 gap-2 [&>input]:font-normal [&>button]:w-full">Nome<Input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></Label>
-              <div className="grid grid-cols-2 gap-3"><Label className="grid min-w-0 gap-2 [&>input]:font-normal [&>button]:w-full">Código<Input value={form.ticker} onChange={(event) => setForm({ ...form, ticker: event.target.value.toUpperCase() })} /></Label><Label className="grid min-w-0 gap-2 [&>input]:font-normal [&>button]:w-full">Instituição<Input value={form.institutionName} onChange={(event) => setForm({ ...form, institutionName: event.target.value })} /></Label></div>
-              <Label className="grid min-w-0 gap-2 [&>input]:font-normal [&>button]:w-full">Tipo de ativo<Select value={type} onValueChange={(value) => setType(value as typeof type)}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{supportedTypes.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></Label>
-              <Button disabled={pending || !form.name.trim()} onClick={submit}>{pending ? "Salvando..." : "Criar ativo"}</Button>
+              <FinanceField label="Nome"><Input value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></FinanceField>
+              <div className="grid grid-cols-2 gap-3"><FinanceField label="Código"><Input value={form.ticker} onChange={(event) => setForm({ ...form, ticker: event.target.value.toUpperCase() })} /></FinanceField><FinanceField label="Instituição"><Input value={form.institutionName} onChange={(event) => setForm({ ...form, institutionName: event.target.value })} /></FinanceField></div>
+              <FinanceField label="Tipo de ativo"><Select value={type} onValueChange={(value) => setType(value as typeof type)}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{supportedTypes.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}</SelectContent></Select></FinanceField>
             </div>
+            <DialogFooter cancelLabel="Cancelar"><Button disabled={pending || !form.name.trim()} onClick={submit}>{pending ? "Salvando..." : "Criar ativo"}</Button></DialogFooter>
           </DialogContent>
         </Dialog></div>
       } />

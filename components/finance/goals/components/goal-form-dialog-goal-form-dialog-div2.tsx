@@ -47,7 +47,7 @@ export function GoalFormDialogDiv2({ form, setForm, categories, statuses, isCrea
               }
             />
             <div className="space-y-2">
-              <Label className="text-content-strong">Prazo</Label>
+              <Label className="text-xs font-medium text-content">Prazo</Label>
               <MonthPickerField
                 month={form.targetDate}
                 onMonthChange={(targetDate) => {
