@@ -5,7 +5,11 @@ import { toast } from "sonner";
 
 export async function ReserveDestinationSubmit({ transactionId, reserveCents, router }: ReserveDestinationSubmitContext) {
   try {
-    await classifyReserveDestinationAction({ transactionId, reserveCents });
+    const result = await classifyReserveDestinationAction({ transactionId, reserveCents });
+    if (!result.ok) {
+      toast.error(result.error.message);
+      return;
+    }
     toast.success(reserveCents > 0 ? "Destino salvo e reserva atualizada." : "Aporte registrado em investimentos.");
     router.refresh();
   } catch (error) {

@@ -27,7 +27,7 @@ setBankReserveAmount,
 setReserveMonthlyContribution,
 updateInvestmentSettings,
 } from "@/lib/server/investments";
-import { revalidateFinanceViews } from "./action-runtime";
+import { revalidateFinanceViews, runFinanceAction } from "./action-runtime";
 
 export async function configureInvestmentPortfolioAction(
   input: Parameters<typeof configureInvestmentPortfolio>[0]
@@ -60,9 +60,7 @@ export async function classifyReserveDestinationAction(
   input: Parameters<typeof classifyReserveDestination>[0]
 ) {
   await requireActionSession();
-  const result = await classifyReserveDestination(input);
-  revalidateFinanceViews();
-  return result;
+  return runFinanceAction(() => classifyReserveDestination(input));
 }
 
 export async function retireStalePositionAction(

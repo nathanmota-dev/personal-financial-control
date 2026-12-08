@@ -19,6 +19,7 @@ vi.mock("@/lib/server/categories", () => ({
 }));
 import * as service2 from "@/lib/server/investments";
 vi.mock("@/lib/server/investments", () => ({
+  classifyReserveDestination: vi.fn(),
   configureInvestmentPortfolio: vi.fn(),
   createInvestmentContribution: vi.fn(),
   createInvestmentWithdrawal: vi.fn(),
@@ -279,6 +280,15 @@ const cases = [
     args: [payload],
     forwarded: [payload],
     wrapped: false,
+    output: "result",
+  },
+  {
+    name: "classifyReserveDestinationAction",
+    action: actions.classifyReserveDestinationAction,
+    service: service2.classifyReserveDestination,
+    args: [payload],
+    forwarded: [payload],
+    wrapped: true,
     output: "result",
   },
   {

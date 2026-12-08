@@ -74,7 +74,7 @@ export async function linkPluggyInvestment(input: PluggyInvestmentLinkInput, db:
     else {
       await insertLinkedHolding(tx, position);
       // A new holding adds money the reserve amount did not see.
-      await askDestinationsForNewPosition(tx, input.itemId);
+      await askDestinationsForNewPosition(tx, input.itemId, [position.purchasedOn]);
     }
   });
 }

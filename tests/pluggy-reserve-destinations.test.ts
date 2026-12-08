@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 
 import { investmentHoldings, pluggyAccountLinks, pluggyItems } from "@/lib/db/schema";
 import type { PluggyApi, PluggyRemoteInvestment, PluggyRemoteTransaction } from "@/lib/interfaces/pluggy";
-import { effectiveReserveShare, keptReserveShare, reserveAfterShareChange, yieldWithoutContributions } from "@/lib/reserve-destination";
+import { effectiveReserveShare, investedOutsideTotal, keptReserveShare, reserveAfterShareChange, yieldWithoutContributions } from "@/lib/reserve-destination";
 import { createAccount, getAccountDetails } from "@/lib/server/accounts";
 import { getInvestmentOverview } from "@/lib/server/investment-operations";
 import { createInvestmentHolding, createInvestmentPurpose, listStalePositions, retireStalePosition, upsertInvestmentPurposeAllocation } from "@/lib/server/investment-portfolio";
@@ -112,6 +112,28 @@ describe("reserve destination rule", () => {
     expect(yieldWithoutContributions(100, 500, 0)).toBe(-400);
   });
 
+  it("counts the posted money the bank's total does not include yet", () => {
+    const moved = (type: string, amountCents: number, transactionDate: string, status = "posted") => ({ type, status, amountCents, transactionDate });
+    const dates = { valueAsOf: "2026-07-08", lagSince: "2026-07-01" };
+    const rows = [
+      moved("investment_contribution", 5000, "2026-07-10"),
+      moved("investment_contribution", 2000, "2026-07-04"),
+      moved("investment_contribution", 2000, "2026-07-04"),
+      moved("investment_contribution", 700, "2026-07-01"),
+      moved("investment_contribution", 300, "2026-07-11", "pending"),
+      moved("investment_withdrawal", 1000, "2026-07-12"),
+      moved("investment_withdrawal", 400, "2026-07-04"),
+      moved("expense", 400, "2026-07-11"),
+    ];
+    expect(investedOutsideTotal([], [], dates)).toBe(0);
+    // Without purchases there is nothing to match, so only the date of the value counts.
+    expect(investedOutsideTotal(rows, [{ principalCents: null, purchasedOn: null }], dates)).toBe(4000);
+    // Each position explains one contribution, even when two are equal.
+    expect(investedOutsideTotal(rows, [{ principalCents: 2000, purchasedOn: "2026-07-06" }], dates)).toBe(6000);
+    // An older position with the same principal is another contribution.
+    expect(investedOutsideTotal(rows, [{ principalCents: 2000, purchasedOn: "2026-06-04" }], dates)).toBe(8000);
+  });
+
   it("offers all, half or none of the contribution", () => {
     expect(reserveDestinationShortcuts(1001)).toEqual([
       { label: "Tudo reserva", cents: 1001 },
@@ -153,6 +175,44 @@ describe("imported contribution destinations", () => {
     await expect(classify(row.id, 60000)).rejects.toMatchObject({ code: "RESERVE_DESTINATION_ABOVE_TOTAL" });
     await classify(row.id, 50000);
     expect(await reserve()).toBe(400000);
+  });
+
+  it("accepts a share the bank's older value does not include yet, counting only the money moved after it", async () => {
+    await linkedHolding(400000);
+    await setReserve(390000);
+    positions = [{ ...position("cdb-1", 4000), date: "2026-07-05T00:00:00.000Z" }];
+    feed = [contribution("c1", 1000), contribution("c2", 200, "2026-07-03")];
+    await sync();
+    const rows = await imported();
+    const late = rows.find((row) => row.transactionDate === "2026-07-10")!;
+    const early = rows.find((row) => row.transactionDate === "2026-07-03")!;
+    await classify(late.id, 100000);
+    expect(await reserve()).toBe(490000);
+    await expect(classify(early.id, 20000)).rejects.toMatchObject({ code: "RESERVE_DESTINATION_ABOVE_TOTAL" });
+    await classify(early.id, 10000);
+    expect(await reserve()).toBe(500000);
+  });
+
+  it("accepts a contribution whose position the bank has not reported, even after it updated the others", async () => {
+    const bought = (id: string, balance: number, principal: number, purchaseDate: string) => ({ ...position(id, balance), amountOriginal: principal, purchaseDate: `${purchaseDate}T03:00:00.000Z` });
+    await linkedHolding(400000);
+    await setReserve(400000);
+    feed = [contribution("c1", 2350), contribution("c2", 256)];
+    positions = [bought("cdb-1", 4000, 3900, "2026-06-01"), bought("cdb-2", 256, 256, "2026-07-10")];
+    await sync();
+    const rows = await imported();
+    const big = rows.find((row) => row.amountCents === 235000)!;
+    const small = rows.find((row) => row.amountCents === 25600)!;
+    await classify(small.id, 25600);
+    await classify(big.id, 235000);
+    expect(await reserve()).toBe(660600);
+
+    // Once the position arrives, the contribution is in the total and no longer raises the limit.
+    await classify(big.id, 0);
+    positions = [...positions, bought("cdb-3", 2350, 2350, "2026-07-10")];
+    await sync();
+    await classify(big.id, 235000);
+    expect(await reserve()).toBe(660600);
   });
 
   it("does not ask before the reserve exists or for contributions it already includes", async () => {
@@ -259,6 +319,24 @@ describe("new and stale bank positions", () => {
     expect(await reserve()).toBe(150000);
     await sync();
     expect((await database.db.query.investmentHoldings.findMany()).length).toBe(2);
+  });
+
+  it("does not ask again about a contribution the reserve includes when the new position was bought later", async () => {
+    await linkedHolding(400000);
+    await setReserve(100000);
+    feed = [contribution("before", 2200, "2026-06-28"), contribution("after", 1000)];
+    positions = [position("cdb-1", 4000), { ...position("cdb-2", 1000), amountOriginal: 1000, purchaseDate: "2026-07-10T03:00:00.000Z" }];
+    await sync();
+    expect(await listReserveDestinations(database.db)).toMatchObject([{ amountCents: 100000, transactionDate: "2026-07-10", pending: true }]);
+  });
+
+  it("asks about a contribution from before the reserve when the new position was bought around it", async () => {
+    await linkedHolding(400000);
+    await setReserve(100000);
+    feed = [contribution("weekend", 1000, "2026-06-28"), contribution("old", 500, "2026-06-25")];
+    positions = [position("cdb-1", 4000), { ...position("cdb-2", 1000), amountOriginal: 1000, purchaseDate: "2026-06-30T03:00:00.000Z" }];
+    await sync();
+    expect(await listReserveDestinations(database.db)).toMatchObject([{ amountCents: 100000, transactionDate: "2026-06-28", beforeReserve: true }]);
   });
 
   it("leaves new positions to the person on a new connection, without value or on a dry run", async () => {

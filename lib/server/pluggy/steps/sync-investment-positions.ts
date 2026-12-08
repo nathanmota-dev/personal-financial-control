@@ -33,6 +33,8 @@ type PositionScope = {
   newPositions: { tracked: boolean; free: PluggyLocalHolding[]; uniqueCodes: Set<string> };
   /** Value of the positions linked on their own in this run. */
   newPositionsCents: number;
+  /** When each of those positions was bought, `null` when the bank does not say. */
+  newPurchaseDates: (string | null)[];
 };
 
 function flag(scope: PositionScope, reason: PluggyAttentionReason, position: PluggyMappedInvestment, amountCents: number) {
@@ -82,6 +84,7 @@ async function linkNewPosition(scope: PositionScope, position: PluggyMappedInves
   if (!tracked || position.withdrawn || !valueCents || suggestHolding(position, free, uniqueCodes)) return bump(scope, "investmentsUnlinked");
   await scope.context.write((db) => insertLinkedHolding(db, position));
   scope.newPositionsCents += valueCents;
+  scope.newPurchaseDates.push(position.purchasedOn);
   bump(scope, "investmentsAutoLinked");
 }
 
@@ -119,10 +122,10 @@ async function syncItemPositions(context: PluggySyncStepContext, item: PluggyIte
   const mapped = positions.map((remote) => ({ position: mapPluggyInvestment(remote, today), holding: linked.get(remote.id) }));
   const followed = mapped.flatMap(({ holding }) => holding && !holding.isArchived ? [holding] : []);
   const newPositions = { tracked: followed.length > 0, free: holdings.filter((holding) => !holding.isArchived && !holding.externalAssetId), uniqueCodes: uniqueMatchCodes(mapped.map(({ position }) => position)) };
-  const scope: PositionScope = { context, item, counts: {}, attention: [], yieldCents: 0, newPositions, newPositionsCents: 0 };
+  const scope: PositionScope = { context, item, counts: {}, attention: [], yieldCents: 0, newPositions, newPositionsCents: 0, newPurchaseDates: [] };
   const valuedSince = followed.filter((holding) => holding.currentValueCents > 0).map((holding) => holding.valueAsOf).sort()[0] ?? null;
   for (const { position, holding } of mapped) await syncPosition(scope, position, holding);
-  if (scope.newPositionsCents) await context.write((db) => askDestinationsForNewPosition(db, item.id));
+  if (scope.newPositionsCents) await context.write((db) => askDestinationsForNewPosition(db, item.id, scope.newPurchaseDates));
   // A contribution into an existing position grows it like yield, and its destination already moved the reserve.
   const contributionsCents = valuedSince ? await contributionsSinceCents(context.db, item.id, valuedSince) : 0;
   const yieldCents = yieldWithoutContributions(scope.yieldCents, contributionsCents, scope.newPositionsCents);

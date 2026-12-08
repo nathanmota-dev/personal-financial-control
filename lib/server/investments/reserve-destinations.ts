@@ -1,7 +1,8 @@
 import type { AppDb } from "@/lib/db";
 import { pluggyAccountLinks, transactions } from "@/lib/db/schema";
+import type { BankReserveSplit } from "@/lib/interfaces/bank-reserve";
 import type { ClassifyReserveDestinationInput, ReserveDestinationContribution } from "@/lib/interfaces/reserve-destination";
-import { effectiveReserveShare, isShareAbsorbed, keptReserveShare, NEW_POSITION_LOOKBACK_DAYS, reserveAfterShareChange } from "@/lib/reserve-destination";
+import { effectiveReserveShare, investedOutsideTotal, isShareAbsorbed, keptReserveShare, NEW_POSITION_LOOKBACK_DAYS, PURCHASE_DATE_LAG_DAYS, reserveAfterShareChange } from "@/lib/reserve-destination";
 import { invariant } from "@/lib/server/errors";
 import { currentTimestamp } from "@/lib/server/finance";
 import { getFinanceToday } from "@/lib/server/runtime";
@@ -24,6 +25,14 @@ const isPostedBankContribution = (row: Pick<TransactionRow, "type" | "status" | 
 /** A posted bank contribution nobody gave a destination yet. A pending one waits until the bank posts it. */
 export function needsReserveDestination(row: Pick<TransactionRow, "type" | "status" | "investmentOrigin" | "reserveShareCents" | "importFingerprint">) {
   return isPostedBankContribution(row) && !row.investmentOrigin && row.reserveShareCents === null;
+}
+
+/** The invested total the reserve may reach: the bank's value plus the bank movements it does not include yet. */
+async function readInvestedCeiling(db: InvestmentDb, { totalCents, valueAsOf }: Pick<BankReserveSplit, "totalCents" | "valueAsOf">) {
+  const rows = await db.query.transactions.findMany({ where: inArray(transactions.type, ["investment_contribution", "investment_withdrawal"]) });
+  const purchases = await db.query.investmentHoldings.findMany();
+  const lagSince = addDaysToDate(valueAsOf, -NEW_POSITION_LOOKBACK_DAYS);
+  return totalCents + Math.max(investedOutsideTotal(rows.filter(isBankTracked), purchases, { valueAsOf, lagSince }), 0);
 }
 
 /** The date the reserve was typed, or `null` while it was never set and every contribution is portfolio. */
@@ -52,14 +61,23 @@ export async function markPendingReserveDestination(db: InvestmentDb, row: Marka
   return "pending" as const;
 }
 
+/** Contributions from before the reserve are asked about only when a new position was bought around them. */
+function destinationsSince(configuredOn: string, purchaseDates: (string | null)[]) {
+  const lookback = addDaysToDate(configuredOn, -NEW_POSITION_LOOKBACK_DAYS);
+  const starts = purchaseDates.map((date) => date ? addDaysToDate(date, -PURCHASE_DATE_LAG_DAYS) : lookback);
+  const earliest = [configuredOn, ...starts].sort()[0];
+  return earliest > lookback ? earliest : lookback;
+}
+
 /**
  * A position the app starts following after the reserve was typed was not in the total the person split.
  * Contributions of the connection from the days before the reserve, and after it, are asked about.
+ * `purchaseDates` has one entry per new position, `null` when the bank does not date the purchase.
  */
-export async function askDestinationsForNewPosition(db: InvestmentDb, itemId: string) {
+export async function askDestinationsForNewPosition(db: InvestmentDb, itemId: string, purchaseDates: (string | null)[]) {
   const { configuredOn } = await readConfiguredOn(db);
   if (configuredOn === null) return 0;
-  const since = addDaysToDate(configuredOn, -NEW_POSITION_LOOKBACK_DAYS);
+  const since = destinationsSince(configuredOn, purchaseDates);
   const links = (await db.query.pluggyAccountLinks.findMany({ where: eq(pluggyAccountLinks.itemId, itemId) })).filter((link) => link.kind === "bank");
   if (!links.length) return 0;
   const rows = await db.query.transactions.findMany({ where: inArray(transactions.accountId, links.map((link) => link.accountId)) });
@@ -105,7 +123,7 @@ export async function classifyReserveDestination(input: ClassifyReserveDestinati
     invariant(isOpenForDestination(row, configuredOn), "CONTRIBUTION_BEFORE_RESERVE", "Este aporte já está dentro da reserva que você definiu. Ajuste o valor da reserva se precisar.");
     const deltaCents = reserveCents - effectiveReserveShare(row, configuredOn);
     const nextReserveCents = reserveAfterShareChange(portfolio.reserveAmountCents, deltaCents);
-    invariant(deltaCents <= 0 || nextReserveCents <= split.totalCents, "RESERVE_DESTINATION_ABOVE_TOTAL", "A reserva passaria do total investido que o banco informa. Vincule a posição desta aplicação e tente de novo.");
+    invariant(deltaCents <= 0 || nextReserveCents <= split.totalCents || nextReserveCents <= await readInvestedCeiling(tx, split), "RESERVE_DESTINATION_ABOVE_TOTAL", "A reserva passaria do total investido que o banco informa. Vincule a posição desta aplicação e tente de novo.");
     await tx.update(transactions).set({ reserveShareCents: reserveCents, reserveClassifiedOn: getFinanceToday(), investmentOrigin: null, updatedAt: currentTimestamp() }).where(eq(transactions.id, row.id));
     if (deltaCents) await writeReserveAmount(tx, portfolio, nextReserveCents);
     return { id: row.id, reserveShareCents: reserveCents };

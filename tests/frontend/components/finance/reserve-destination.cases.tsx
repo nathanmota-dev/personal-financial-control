@@ -84,6 +84,16 @@ it("does not refresh when saving fails", async () => {
   expect(navigation.refresh).not.toHaveBeenCalled();
 });
 
+it("shows the reason a save was refused and does not refresh", async () => {
+  vi.mocked(actions.classifyReserveDestinationAction).mockResolvedValueOnce({ ok: false, error: { code: "RESERVE_DESTINATION_ABOVE_TOTAL", message: "A reserva passaria do total investido." } });
+  const { user } = renderUI(<InvestmentOverviewView overview={overview(contributions.slice(0, 1)) as never} />);
+  const dialog = await openDialog(user, "Classificar aportes");
+  await user.click(within(dialog).getByRole("button", { name: "Tudo reserva" }));
+  await user.click(within(dialog).getByRole("button", { name: "Salvar destino" }));
+  expect(await screen.findByText("A reserva passaria do total investido.")).toBeInTheDocument();
+  expect(navigation.refresh).not.toHaveBeenCalled();
+});
+
 it("offers a review without pending contributions and shows nothing outside bank mode", async () => {
   const { user, unmount } = renderUI(<InvestmentOverviewView overview={overview(contributions.slice(1)) as never} />);
   expect(screen.queryByText(/para classificar/)).toBeNull();
