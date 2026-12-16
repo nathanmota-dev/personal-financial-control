@@ -23,10 +23,10 @@ No Docker Compose, a URL remota configurada prevalece sobre o padrão SQLite ind
 
 - Um único cliente e uma inicialização compartilhada por processo atendem páginas, actions e APIs; os objetos Drizzle permanecem em seus respectivos bundles.
 - As consultas não aguardam uma sincronização a cada navegação. Sincronizações periódicas e operações são coordenadas; uma transação mantém a reserva até terminar.
-- O app sincroniza a cada 30 segundos, ao voltar à janela, ao recuperar conexão e pelo botão **Sincronizar agora**. O intervalo é configurável entre 1 e 86400 segundos.
+- O app sincroniza a cada 30 segundos, ao voltar à janela e ao recuperar conexão, sem indicador fixo na tela. O intervalo é configurável entre 1 e 86400 segundos.
 - Mudanças recebidas atualizam a tela e invalidam a memória de geração de recorrências. Atualizações visuais são adiadas enquanto houver um diálogo aberto ou um campo em edição.
 - Se a conexão cair após a inicialização, uma sessão já desbloqueada continua consultando a última réplica disponível. As regras de inatividade e PIN permanecem; um novo login ou desbloqueio exige conexão.
-- Falhas de sincronização mostram **somente consulta**. Gravações ficam bloqueadas até uma sincronização bem-sucedida. O gerador de recorrências aguarda a recuperação.
+- Falhas de sincronização deixam o app em modo somente consulta: gravações ficam bloqueadas até uma sincronização bem-sucedida. O gerador de recorrências aguarda a recuperação.
 - Uma resposta perdida durante a gravação pode ter ocorrido depois do commit remoto. O app informa que a gravação não foi confirmada e não tenta novamente automaticamente. Sincronize e confira os dados antes de repetir.
 - Mudanças de autorização feitas em outro computador chegam na sincronização seguinte; durante a desconexão a sessão continua usando a autorização e os limites de validade locais.
 

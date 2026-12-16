@@ -30,7 +30,6 @@ export interface DatabaseSyncProps {
 export interface DatabaseSyncContextValue {
   status: DatabaseSyncStatus | null;
   canWrite: boolean;
-  synchronize: () => Promise<void>;
 }
 
 export interface ReplicaGlobal {

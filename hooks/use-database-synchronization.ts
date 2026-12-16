@@ -56,5 +56,5 @@ export function useDatabaseSynchronization(initialStatus: DatabaseSyncStatus) {
       document.removeEventListener("visibilitychange", resume);
     };
   }, [initialStatus.mode, initialStatus.intervalSeconds, synchronize]);
-  return { status, canWrite: status.mode !== "replica" || status.state === "ready", synchronize };
+  return { status, canWrite: status.mode !== "replica" || status.state === "ready" };
 }

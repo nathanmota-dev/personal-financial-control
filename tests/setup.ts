@@ -7,3 +7,5 @@ process.env.DATA_ENCRYPTION_KEY ||= Buffer.alloc(32, 7).toString("base64");
 process.env.AI_PROVIDER = "";
 process.env.AI_MODEL = "";
 process.env.AI_API_KEY = "";
+// A developer's .env may enable the local Turso replica; tests must never open it.
+process.env.TURSO_REPLICA_PATH = "";
