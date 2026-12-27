@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 12434,
-          "total": 13706
+          "covered": 12450,
+          "total": 13708
         },
         "statements": {
-          "covered": 14323,
-          "total": 15888
+          "covered": 14339,
+          "total": 15890
         },
         "functions": {
-          "covered": 4625,
+          "covered": 4627,
           "total": 5240
         },
         "branches": {
-          "covered": 9270,
-          "total": 11165
+          "covered": 9286,
+          "total": 11170
         }
       },
-      "coverageFileCount": 1378,
+      "coverageFileCount": 1379,
       "duplication": {
-        "totalLines": 61138,
+        "totalLines": 61154,
         "duplicatedLines": 367,
         "fragments": 41
       },
@@ -75,7 +75,7 @@
         "app/(finance)/predictability/loading.tsx": 1,
         "app/(finance)/predictability/page.tsx": 34,
         "app/(finance)/projected-balance/loading.tsx": 1,
-        "app/(finance)/projected-balance/page.tsx": 137,
+        "app/(finance)/projected-balance/page.tsx": 132,
         "app/(finance)/recurring/loading.tsx": 1,
         "app/(finance)/recurring/page.tsx": 48,
         "app/(finance)/reports/loading.tsx": 1,
@@ -110,7 +110,7 @@
         "app/api/goals/[id]/contributions/route.ts": 54,
         "app/api/goals/[id]/route.ts": 84,
         "app/api/goals/route.ts": 55,
-        "app/api/import/financial-json/route.ts": 73,
+        "app/api/import/financial-json/route.ts": 77,
         "app/api/mcp/route.ts": 10,
         "app/api/onboarding/route.ts": 36,
         "app/api/pin/route.ts": 3,
@@ -334,7 +334,7 @@
         "components/finance/goals/components/select-field.tsx": 50,
         "components/finance/goals/goals-constants.ts": 83,
         "components/finance/goals/goals-types.ts": 180,
-        "components/finance/goals/goals-utils.ts": 98,
+        "components/finance/goals/goals-utils.ts": 96,
         "components/finance/goals-view-goals-view-div2.tsx": 82,
         "components/finance/goals-view-goals-view-section1.tsx": 51,
         "components/finance/goals-view.tsx": 134,
@@ -405,7 +405,7 @@
         "components/finance/investments-view-investments-view-card1.tsx": 79,
         "components/finance/investments-view-investments-view-div2.tsx": 74,
         "components/finance/investments-view-investments-view-section1.tsx": 29,
-        "components/finance/investments-view.tsx": 78,
+        "components/finance/investments-view.tsx": 79,
         "components/finance/loading/account-skeleton.tsx": 10,
         "components/finance/loading/asset-skeleton.tsx": 11,
         "components/finance/loading/budgets-skeleton.tsx": 12,
@@ -655,7 +655,7 @@
         "components/ui/button.tsx": 67,
         "components/ui/calendar-parts.tsx": 22,
         "components/ui/calendar-styles.ts": 98,
-        "components/ui/calendar.tsx": 91,
+        "components/ui/calendar.tsx": 93,
         "components/ui/card.tsx": 97,
         "components/ui/carousel.tsx": 240,
         "components/ui/chart/container.tsx": 39,
@@ -685,7 +685,7 @@
         "components/ui/label.tsx": 24,
         "components/ui/menubar.tsx": 267,
         "components/ui/month-picker-field.tsx": 141,
-        "components/ui/monthpicker.tsx": 160,
+        "components/ui/monthpicker.tsx": 161,
         "components/ui/native-select.tsx": 61,
         "components/ui/navigation-menu.tsx": 156,
         "components/ui/onboarding/carousel.tsx": 106,
@@ -728,7 +728,7 @@
         "components/ui/toggle.tsx": 47,
         "components/ui/tooltip.tsx": 57,
         "components/ui/year-grid.tsx": 74,
-        "components/ui/year-picker-field.tsx": 70,
+        "components/ui/year-picker-field.tsx": 71,
         "hooks/finance/use-finance-command-intent.ts": 48,
         "hooks/finance/use-goals-view.ts": 117,
         "hooks/finance/use-investment-portfolio-view.ts": 132,
@@ -859,7 +859,7 @@
         "lib/finance-command-catalog.ts": 119,
         "lib/finance-navigation.ts": 135,
         "lib/finance-tone.ts": 83,
-        "lib/finance-ui.ts": 250,
+        "lib/finance-ui.ts": 251,
         "lib/financial-privacy.ts": 53,
         "lib/i18n/locale.ts": 38,
         "lib/i18n/messages.ts": 19,
@@ -1095,7 +1095,7 @@
         "lib/mcp/record-filters.ts": 21,
         "lib/mcp/register-tools.ts": 17,
         "lib/mcp/server.ts": 18,
-        "lib/mcp/tool-support.ts": 103,
+        "lib/mcp/tool-support.ts": 99,
         "lib/money-input.ts": 17,
         "lib/monthly-retrospective.ts": 40,
         "lib/net-salary.ts": 36,
@@ -1105,7 +1105,7 @@
         "lib/pending-category.ts": 7,
         "lib/pj-income.ts": 52,
         "lib/pluggy-account-rules.ts": 12,
-        "lib/pluggy-ui.ts": 169,
+        "lib/pluggy-ui.ts": 168,
         "lib/predictability-calendar.ts": 29,
         "lib/predictability-simulation.ts": 64,
         "lib/predictability.ts": 256,
@@ -1126,7 +1126,7 @@
         "lib/reserve-destination.ts": 61,
         "lib/reserve-withdrawal.ts": 26,
         "lib/route-status.ts": 14,
-        "lib/server/accounts.ts": 191,
+        "lib/server/accounts.ts": 196,
         "lib/server/ai/categorize-pending.ts": 44,
         "lib/server/ai/category-prompt.ts": 95,
         "lib/server/ai/category-suggester.ts": 82,
@@ -1185,7 +1185,7 @@
         "lib/server/investment-operations/history.ts": 38,
         "lib/server/investment-operations/mutations.ts": 145,
         "lib/server/investment-operations/position.ts": 128,
-        "lib/server/investment-operations/queries.ts": 127,
+        "lib/server/investment-operations/queries.ts": 128,
         "lib/server/investment-operations/snapshots.ts": 48,
         "lib/server/investment-operations/validation.ts": 84,
         "lib/server/investment-operations.ts": 4,
@@ -1210,7 +1210,7 @@
         "lib/server/investments/projection.ts": 183,
         "lib/server/investments/reserve-contribution.ts": 63,
         "lib/server/investments/reserve-destinations.ts": 147,
-        "lib/server/investments/reserve-withdrawals.ts": 95,
+        "lib/server/investments/reserve-withdrawals.ts": 96,
         "lib/server/investments/reserve-yield.ts": 17,
         "lib/server/investments/settle-destinations.ts": 11,
         "lib/server/investments/validation.ts": 48,
@@ -1282,14 +1282,14 @@
         "lib/server/predictability.ts": 123,
         "lib/server/projected-balance/accounts.ts": 135,
         "lib/server/projected-balance/commitments.ts": 141,
-        "lib/server/projected-balance/filters.ts": 194,
+        "lib/server/projected-balance/filters.ts": 187,
         "lib/server/projected-balance/overview.ts": 156,
         "lib/server/projected-balance/recurring.ts": 110,
         "lib/server/projected-balance/transactions.ts": 138,
         "lib/server/projected-balance.ts": 2,
         "lib/server/recurring/auto-link.ts": 56,
         "lib/server/recurring/candidates.ts": 63,
-        "lib/server/recurring/generation.ts": 127,
+        "lib/server/recurring/generation.ts": 128,
         "lib/server/recurring/links.ts": 94,
         "lib/server/recurring/occurrences.ts": 91,
         "lib/server/recurring/payment.ts": 37,
@@ -1300,7 +1300,7 @@
         "lib/server/report-request.ts": 7,
         "lib/server/reports.ts": 51,
         "lib/server/route-response.ts": 21,
-        "lib/server/runtime.ts": 12,
+        "lib/server/runtime.ts": 13,
         "lib/server/spending-capacity.ts": 59,
         "lib/server/spending-summary.ts": 122,
         "lib/server/stages/build-available-reduction-sources.ts": 75,
@@ -1324,13 +1324,14 @@
         "lib/server/stages/validate-credit-card-payment-accounts.ts": 42,
         "lib/server/stages/validate-investment-reduction-plan.ts": 86,
         "lib/server/stages/validate-purpose-allocation-capacity.ts": 54,
+        "lib/server/transactions/account-rules.ts": 11,
         "lib/server/transactions/creation.ts": 176,
         "lib/server/transactions/mutations.ts": 136,
-        "lib/server/transactions/queries.ts": 185,
+        "lib/server/transactions/queries.ts": 186,
         "lib/server/transactions/settlement-ids.ts": 16,
         "lib/server/transactions/update-funded.ts": 109,
-        "lib/server/transactions/update-single.ts": 122,
-        "lib/server/transactions/validation.ts": 184,
+        "lib/server/transactions/update-single.ts": 123,
+        "lib/server/transactions/validation.ts": 191,
         "lib/server/transactions.ts": 3,
         "lib/server/transfers.ts": 85,
         "lib/settings-cards.ts": 31,
@@ -1407,7 +1408,7 @@
         "lib/utils/components/investment-history.ts": 34,
         "lib/utils/components/investment-movement-list.ts": 6,
         "lib/utils/components/investment-portfolio-settings.ts": 16,
-        "lib/utils/components/investment-portfolio-view.ts": 57,
+        "lib/utils/components/investment-portfolio-view.ts": 46,
         "lib/utils/components/investment-reduction-dialog.ts": 46,
         "lib/utils/components/investments-view.ts": 39,
         "lib/utils/components/projection-simulation-dialog.ts": 14,
@@ -1415,7 +1416,7 @@
         "lib/utils/components/reserve-destination.ts": 26,
         "lib/utils/components/reserve-hero.ts": 45,
         "lib/utils/components/transaction-dialog.ts": 66,
-        "lib/utils/finance-date.ts": 4,
+        "lib/utils/finance-date.ts": 18,
         "lib/utils/finance-month.ts": 23,
         "lib/utils/movement-order.ts": 9,
         "lib/utils.ts": 6,
@@ -1629,56 +1630,56 @@
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "ProjectedBalancePage",
           "startLine": 22,
-          "endLine": 90,
-          "lines": 69
+          "endLine": 85,
+          "lines": 64
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "anonymous",
-          "startLine": 58,
-          "endLine": 63,
+          "startLine": 53,
+          "endLine": 58,
           "lines": 6
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "anonymous",
-          "startLine": 65,
-          "endLine": 65,
+          "startLine": 60,
+          "endLine": 60,
           "lines": 1
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "anonymous",
-          "startLine": 66,
-          "endLine": 70,
+          "startLine": 61,
+          "endLine": 65,
           "lines": 5
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "isProjectableAccount",
-          "startLine": 92,
-          "endLine": 94,
+          "startLine": 87,
+          "endLine": 89,
           "lines": 3
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "toURLSearchParams",
-          "startLine": 96,
-          "endLine": 113,
+          "startLine": 91,
+          "endLine": 108,
           "lines": 18
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "buildFilterState",
-          "startLine": 115,
-          "endLine": 129,
+          "startLine": 110,
+          "endLine": 124,
           "lines": 15
         },
         {
           "file": "app/(finance)/projected-balance/page.tsx",
           "name": "getProjectionErrorMessage",
-          "startLine": 131,
-          "endLine": 137,
+          "startLine": 126,
+          "endLine": 132,
           "lines": 7
         },
         {
@@ -2622,9 +2623,9 @@
         {
           "file": "app/api/import/financial-json/route.ts",
           "name": "handlePOST",
-          "startLine": 13,
-          "endLine": 67,
-          "lines": 55
+          "startLine": 14,
+          "endLine": 71,
+          "lines": 58
         },
         {
           "file": "app/api/mcp/route.ts",
@@ -7207,71 +7208,71 @@
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "buildIsoDate",
-          "startLine": 9,
-          "endLine": 15,
-          "lines": 7
+          "startLine": 11,
+          "endLine": 13,
+          "lines": 3
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "buildMonthValue",
-          "startLine": 17,
-          "endLine": 19,
+          "startLine": 15,
+          "endLine": 17,
           "lines": 3
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "normalizeGoalMonth",
-          "startLine": 21,
-          "endLine": 27,
+          "startLine": 19,
+          "endLine": 25,
           "lines": 7
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "formatGoalTargetMonth",
-          "startLine": 29,
-          "endLine": 35,
+          "startLine": 27,
+          "endLine": 33,
           "lines": 7
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "normalizeGoalPriority",
-          "startLine": 37,
-          "endLine": 41,
+          "startLine": 35,
+          "endLine": 39,
           "lines": 5
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 36,
+          "endLine": 36,
           "lines": 1
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "emptyGoalForm",
-          "startLine": 43,
-          "endLine": 56,
+          "startLine": 41,
+          "endLine": 54,
           "lines": 14
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "goalToForm",
-          "startLine": 58,
-          "endLine": 73,
+          "startLine": 56,
+          "endLine": 71,
           "lines": 16
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "apiRequest",
-          "startLine": 75,
-          "endLine": 98,
+          "startLine": 73,
+          "endLine": 96,
           "lines": 24
         },
         {
           "file": "components/finance/goals/goals-utils.ts",
           "name": "anonymous",
-          "startLine": 87,
-          "endLine": 87,
+          "startLine": 85,
+          "endLine": 85,
           "lines": 1
         },
         {
@@ -7504,13 +7505,6 @@
           "startLine": 3,
           "endLine": 10,
           "lines": 8
-        },
-        {
-          "file": "components/finance/investment-asset-detail-view.tsx",
-          "name": "today",
-          "startLine": 32,
-          "endLine": 32,
-          "lines": 1
         },
         {
           "file": "components/finance/investment-asset-detail-view.tsx",
@@ -9181,22 +9175,22 @@
         {
           "file": "components/finance/investments-view.tsx",
           "name": "InvestmentsView",
-          "startLine": 11,
-          "endLine": 78,
+          "startLine": 12,
+          "endLine": 79,
           "lines": 68
         },
         {
           "file": "components/finance/investments-view.tsx",
           "name": "anonymous",
-          "startLine": 40,
-          "endLine": 43,
+          "startLine": 41,
+          "endLine": 44,
           "lines": 4
         },
         {
           "file": "components/finance/investments-view.tsx",
           "name": "applySimulation",
-          "startLine": 55,
-          "endLine": 73,
+          "startLine": 56,
+          "endLine": 74,
           "lines": 19
         },
         {
@@ -15166,29 +15160,29 @@
         {
           "file": "components/ui/calendar.tsx",
           "name": "Calendar",
-          "startLine": 14,
-          "endLine": 48,
-          "lines": 35
+          "startLine": 15,
+          "endLine": 50,
+          "lines": 36
         },
         {
           "file": "components/ui/calendar.tsx",
           "name": "formatMonthDropdown",
-          "startLine": 38,
-          "endLine": 39,
+          "startLine": 40,
+          "endLine": 41,
           "lines": 2
         },
         {
           "file": "components/ui/calendar.tsx",
           "name": "CalendarDayButton",
-          "startLine": 50,
-          "endLine": 89,
+          "startLine": 52,
+          "endLine": 91,
           "lines": 40
         },
         {
           "file": "components/ui/calendar.tsx",
           "name": "anonymous",
-          "startLine": 62,
-          "endLine": 64,
+          "startLine": 64,
+          "endLine": 66,
           "lines": 3
         },
         {
@@ -16531,64 +16525,64 @@
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "MonthPicker",
-          "startLine": 29,
-          "endLine": 67,
+          "startLine": 30,
+          "endLine": 68,
           "lines": 39
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "MonthCal",
-          "startLine": 69,
-          "endLine": 156,
+          "startLine": 70,
+          "endLine": 157,
           "lines": 88
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 76,
-          "endLine": 78,
+          "startLine": 77,
+          "endLine": 79,
           "lines": 3
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 89,
-          "endLine": 92,
+          "startLine": 90,
+          "endLine": 93,
           "lines": 4
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 102,
-          "endLine": 105,
+          "startLine": 103,
+          "endLine": 106,
           "lines": 4
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 117,
-          "endLine": 151,
+          "startLine": 118,
+          "endLine": 152,
           "lines": 35
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 120,
-          "endLine": 148,
+          "startLine": 121,
+          "endLine": 149,
           "lines": 29
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 129,
-          "endLine": 133,
+          "startLine": 130,
+          "endLine": 134,
           "lines": 5
         },
         {
           "file": "components/ui/monthpicker.tsx",
           "name": "anonymous",
-          "startLine": 137,
-          "endLine": 137,
+          "startLine": 138,
+          "endLine": 138,
           "lines": 1
         },
         {
@@ -17707,22 +17701,22 @@
         {
           "file": "components/ui/year-picker-field.tsx",
           "name": "parseYearValue",
-          "startLine": 13,
-          "endLine": 16,
+          "startLine": 14,
+          "endLine": 17,
           "lines": 4
         },
         {
           "file": "components/ui/year-picker-field.tsx",
           "name": "YearPickerField",
-          "startLine": 18,
-          "endLine": 70,
+          "startLine": 19,
+          "endLine": 71,
           "lines": 53
         },
         {
           "file": "components/ui/year-picker-field.tsx",
           "name": "handleYearSelect",
-          "startLine": 31,
-          "endLine": 34,
+          "startLine": 32,
+          "endLine": 35,
           "lines": 4
         },
         {
@@ -23188,113 +23182,113 @@
         {
           "file": "lib/finance-ui.ts",
           "name": "formatCurrency",
-          "startLine": 103,
-          "endLine": 105,
+          "startLine": 104,
+          "endLine": 106,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "formatWholeAmount",
-          "startLine": 110,
-          "endLine": 112,
+          "startLine": 111,
+          "endLine": 113,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "formatMonthLabel",
-          "startLine": 114,
-          "endLine": 116,
+          "startLine": 115,
+          "endLine": 117,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "formatDateLabel",
-          "startLine": 118,
-          "endLine": 120,
+          "startLine": 119,
+          "endLine": 121,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "formatRateFromBps",
-          "startLine": 122,
-          "endLine": 124,
+          "startLine": 123,
+          "endLine": 125,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "getDefaultMonth",
-          "startLine": 126,
-          "endLine": 128,
+          "startLine": 127,
+          "endLine": 129,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "buildRecentMonths",
-          "startLine": 130,
-          "endLine": 143,
+          "startLine": 131,
+          "endLine": 144,
           "lines": 14
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "moneyInputToCents",
-          "startLine": 145,
-          "endLine": 170,
+          "startLine": 146,
+          "endLine": 171,
           "lines": 26
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "centsToMoneyInput",
-          "startLine": 172,
-          "endLine": 174,
+          "startLine": 173,
+          "endLine": 175,
           "lines": 3
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "formatMoneyInput",
-          "startLine": 176,
-          "endLine": 186,
+          "startLine": 177,
+          "endLine": 187,
           "lines": 11
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "appendDigitToMoneyInput",
-          "startLine": 188,
-          "endLine": 199,
+          "startLine": 189,
+          "endLine": 200,
           "lines": 12
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "removeDigitFromMoneyInput",
-          "startLine": 201,
-          "endLine": 210,
+          "startLine": 202,
+          "endLine": 211,
           "lines": 10
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "extractErrorMessage",
-          "startLine": 212,
-          "endLine": 218,
+          "startLine": 213,
+          "endLine": 219,
           "lines": 7
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "getTransactionTone",
-          "startLine": 220,
-          "endLine": 234,
+          "startLine": 221,
+          "endLine": 235,
           "lines": 15
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "getStatusTone",
-          "startLine": 236,
-          "endLine": 246,
+          "startLine": 237,
+          "endLine": 247,
           "lines": 11
         },
         {
           "file": "lib/finance-ui.ts",
           "name": "isValidMonth",
-          "startLine": 248,
-          "endLine": 250,
+          "startLine": 249,
+          "endLine": 251,
           "lines": 3
         },
         {
@@ -23860,50 +23854,50 @@
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "success",
-          "startLine": 28,
-          "endLine": 34,
+          "startLine": 29,
+          "endLine": 35,
           "lines": 7
         },
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "failure",
-          "startLine": 36,
-          "endLine": 49,
+          "startLine": 37,
+          "endLine": 50,
           "lines": 14
         },
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "handler",
-          "startLine": 51,
-          "endLine": 59,
+          "startLine": 52,
+          "endLine": 60,
           "lines": 9
         },
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "anonymous",
-          "startLine": 52,
-          "endLine": 58,
+          "startLine": 53,
+          "endLine": 59,
           "lines": 7
         },
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "requireNonCreditAccount",
-          "startLine": 61,
-          "endLine": 70,
-          "lines": 10
+          "startLine": 62,
+          "endLine": 66,
+          "lines": 5
         },
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "requireCommonTransaction",
-          "startLine": 72,
-          "endLine": 79,
+          "startLine": 68,
+          "endLine": 75,
           "lines": 8
         },
         {
           "file": "lib/mcp/tool-support.ts",
           "name": "anonymous",
-          "startLine": 98,
-          "endLine": 98,
+          "startLine": 94,
+          "endLine": 94,
           "lines": 1
         },
         {
@@ -24112,71 +24106,78 @@
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyCategoryGroupKey",
-          "startLine": 103,
-          "endLine": 105,
+          "startLine": 104,
+          "endLine": 106,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyRuleCategoryOptions",
-          "startLine": 108,
-          "endLine": 111,
+          "startLine": 109,
+          "endLine": 112,
           "lines": 4
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 110,
-          "endLine": 110,
+          "startLine": 111,
+          "endLine": 111,
           "lines": 1
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "formatPluggyDateTime",
-          "startLine": 113,
-          "endLine": 115,
+          "startLine": 114,
+          "endLine": 116,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyDayOf",
-          "startLine": 120,
-          "endLine": 122,
+          "startLine": 119,
+          "endLine": 121,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyToday",
-          "startLine": 124,
-          "endLine": 126,
+          "startLine": 123,
+          "endLine": 125,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "buildPluggyAccountRows",
-          "startLine": 129,
-          "endLine": 144,
+          "startLine": 128,
+          "endLine": 143,
           "lines": 16
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 130,
-          "endLine": 130,
+          "startLine": 129,
+          "endLine": 129,
           "lines": 1
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 131,
-          "endLine": 134,
+          "startLine": 130,
+          "endLine": 133,
           "lines": 4
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 133,
-          "endLine": 133,
+          "startLine": 132,
+          "endLine": 132,
+          "lines": 1
+        },
+        {
+          "file": "lib/pluggy-ui.ts",
+          "name": "anonymous",
+          "startLine": 134,
+          "endLine": 134,
           "lines": 1
         },
         {
@@ -24189,43 +24190,36 @@
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 136,
-          "endLine": 136,
-          "lines": 1
-        },
-        {
-          "file": "lib/pluggy-ui.ts",
-          "name": "anonymous",
-          "startLine": 136,
-          "endLine": 142,
+          "startLine": 135,
+          "endLine": 141,
           "lines": 7
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyOutdatedBanks",
-          "startLine": 147,
-          "endLine": 150,
+          "startLine": 146,
+          "endLine": 149,
           "lines": 4
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 148,
-          "endLine": 148,
+          "startLine": 147,
+          "endLine": 147,
           "lines": 1
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyRequest",
-          "startLine": 152,
-          "endLine": 169,
+          "startLine": 151,
+          "endLine": 168,
           "lines": 18
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 163,
-          "endLine": 163,
+          "startLine": 162,
+          "endLine": 162,
           "lines": 1
         },
         {
@@ -25471,14 +25465,14 @@
           "file": "lib/server/accounts.ts",
           "name": "updateAccount",
           "startLine": 153,
-          "endLine": 175,
-          "lines": 23
+          "endLine": 180,
+          "lines": 28
         },
         {
           "file": "lib/server/accounts.ts",
           "name": "archiveAccount",
-          "startLine": 177,
-          "endLine": 191,
+          "startLine": 182,
+          "endLine": 196,
           "lines": 15
         },
         {
@@ -27710,16 +27704,9 @@
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "listLongTermInvestmentPositions",
-          "startLine": 25,
-          "endLine": 43,
+          "startLine": 26,
+          "endLine": 44,
           "lines": 19
-        },
-        {
-          "file": "lib/server/investment-operations/queries.ts",
-          "name": "anonymous",
-          "startLine": 33,
-          "endLine": 33,
-          "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
@@ -27731,16 +27718,16 @@
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 34,
-          "endLine": 40,
-          "lines": 7
+          "startLine": 35,
+          "endLine": 35,
+          "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 41,
+          "startLine": 35,
           "endLine": 41,
-          "lines": 1
+          "lines": 7
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
@@ -27751,30 +27738,30 @@
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
+          "name": "anonymous",
+          "startLine": 43,
+          "endLine": 43,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investment-operations/queries.ts",
           "name": "getInvestmentAssetDetails",
-          "startLine": 45,
-          "endLine": 57,
+          "startLine": 46,
+          "endLine": 58,
           "lines": 13
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "getInvestmentOverview",
-          "startLine": 59,
-          "endLine": 78,
+          "startLine": 60,
+          "endLine": 79,
           "lines": 20
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 68,
-          "endLine": 68,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/investment-operations/queries.ts",
-          "name": "anonymous",
-          "startLine": 71,
-          "endLine": 71,
+          "startLine": 69,
+          "endLine": 69,
           "lines": 1
         },
         {
@@ -27794,51 +27781,51 @@
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 73,
-          "endLine": 73,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 73,
-          "endLine": 73,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 73,
-          "endLine": 73,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 77,
-          "endLine": 77,
+          "startLine": 74,
+          "endLine": 74,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investment-operations/queries.ts",
+          "name": "anonymous",
+          "startLine": 78,
+          "endLine": 78,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "getEmergencyReserveComposition",
-          "startLine": 80,
-          "endLine": 96,
+          "startLine": 81,
+          "endLine": 97,
           "lines": 17
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 88,
-          "endLine": 91,
-          "lines": 4
-        },
-        {
-          "file": "lib/server/investment-operations/queries.ts",
-          "name": "anonymous",
-          "startLine": 92,
+          "startLine": 89,
           "endLine": 92,
-          "lines": 1
+          "lines": 4
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
@@ -27849,37 +27836,44 @@
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
+          "name": "anonymous",
+          "startLine": 94,
+          "endLine": 94,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investment-operations/queries.ts",
           "name": "refreshInvestmentQuotes",
-          "startLine": 98,
-          "endLine": 127,
+          "startLine": 99,
+          "endLine": 128,
           "lines": 30
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 126,
-          "endLine": 126,
+          "startLine": 127,
+          "endLine": 127,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 126,
-          "endLine": 126,
+          "startLine": 127,
+          "endLine": 127,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 126,
-          "endLine": 126,
+          "startLine": 127,
+          "endLine": 127,
           "lines": 1
         },
         {
           "file": "lib/server/investment-operations/queries.ts",
           "name": "anonymous",
-          "startLine": 126,
-          "endLine": 126,
+          "startLine": 127,
+          "endLine": 127,
           "lines": 1
         },
         {
@@ -29159,44 +29153,37 @@
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "reserveConfiguredOn",
-          "startLine": 17,
-          "endLine": 19,
+          "startLine": 18,
+          "endLine": 20,
           "lines": 3
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "writeReserveAmount",
-          "startLine": 22,
-          "endLine": 26,
+          "startLine": 23,
+          "endLine": 27,
           "lines": 5
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "readTotalBefore",
-          "startLine": 32,
-          "endLine": 45,
+          "startLine": 33,
+          "endLine": 46,
           "lines": 14
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "anonymous",
-          "startLine": 36,
-          "endLine": 36,
+          "startLine": 37,
+          "endLine": 37,
           "lines": 1
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 44,
+          "startLine": 39,
+          "endLine": 45,
           "lines": 7
-        },
-        {
-          "file": "lib/server/investments/reserve-withdrawals.ts",
-          "name": "anonymous",
-          "startLine": 40,
-          "endLine": 40,
-          "lines": 1
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
@@ -29207,44 +29194,51 @@
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
+          "name": "anonymous",
+          "startLine": 42,
+          "endLine": 42,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "applyReserveWithdrawal",
-          "startLine": 51,
-          "endLine": 66,
+          "startLine": 52,
+          "endLine": 67,
           "lines": 16
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "classifyPendingReserveWithdrawal",
-          "startLine": 69,
-          "endLine": 84,
+          "startLine": 70,
+          "endLine": 85,
           "lines": 16
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "anonymous",
-          "startLine": 72,
-          "endLine": 83,
+          "startLine": 73,
+          "endLine": 84,
           "lines": 12
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "listPendingReserveWithdrawals",
-          "startLine": 86,
-          "endLine": 95,
+          "startLine": 87,
+          "endLine": 96,
           "lines": 10
-        },
-        {
-          "file": "lib/server/investments/reserve-withdrawals.ts",
-          "name": "anonymous",
-          "startLine": 93,
-          "endLine": 93,
-          "lines": 1
         },
         {
           "file": "lib/server/investments/reserve-withdrawals.ts",
           "name": "anonymous",
           "startLine": 94,
           "endLine": 94,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/investments/reserve-withdrawals.ts",
+          "name": "anonymous",
+          "startLine": 95,
+          "endLine": 95,
           "lines": 1
         },
         {
@@ -34696,99 +34690,92 @@
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "resolveDb",
-          "startLine": 20,
-          "endLine": 22,
+          "startLine": 21,
+          "endLine": 23,
           "lines": 3
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
-          "name": "formatLocalDate",
-          "startLine": 24,
-          "endLine": 30,
-          "lines": 7
-        },
-        {
-          "file": "lib/server/projected-balance/filters.ts",
           "name": "parseUtcDate",
-          "startLine": 32,
-          "endLine": 34,
+          "startLine": 25,
+          "endLine": 27,
           "lines": 3
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "formatUtcDate",
-          "startLine": 36,
-          "endLine": 38,
+          "startLine": 29,
+          "endLine": 31,
           "lines": 3
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "addDays",
-          "startLine": 40,
-          "endLine": 44,
+          "startLine": 33,
+          "endLine": 37,
           "lines": 5
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "getMonth",
-          "startLine": 46,
-          "endLine": 48,
+          "startLine": 39,
+          "endLine": 41,
           "lines": 3
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "listMonths",
-          "startLine": 52,
-          "endLine": 63,
+          "startLine": 45,
+          "endLine": 56,
           "lines": 12
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "endOfMonth",
-          "startLine": 65,
-          "endLine": 68,
+          "startLine": 58,
+          "endLine": 61,
           "lines": 4
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "daysBetweenInclusive",
-          "startLine": 70,
-          "endLine": 75,
+          "startLine": 63,
+          "endLine": 68,
           "lines": 6
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "resolvePresetEndDate",
-          "startLine": 77,
-          "endLine": 104,
+          "startLine": 70,
+          "endLine": 97,
           "lines": 28
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "parseBooleanParam",
-          "startLine": 106,
-          "endLine": 126,
+          "startLine": 99,
+          "endLine": 119,
           "lines": 21
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "parseRepeatedUuid",
-          "startLine": 128,
-          "endLine": 139,
+          "startLine": 121,
+          "endLine": 132,
           "lines": 12
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "validateDateRange",
-          "startLine": 141,
-          "endLine": 155,
+          "startLine": 134,
+          "endLine": 148,
           "lines": 15
         },
         {
           "file": "lib/server/projected-balance/filters.ts",
           "name": "parseProjectedBalanceSearchParams",
-          "startLine": 157,
-          "endLine": 194,
+          "startLine": 150,
+          "endLine": 187,
           "lines": 38
         },
         {
@@ -35145,8 +35132,8 @@
           "file": "lib/server/recurring/generation.ts",
           "name": "generateMissingOccurrences",
           "startLine": 73,
-          "endLine": 127,
-          "lines": 55
+          "endLine": 128,
+          "lines": 56
         },
         {
           "file": "lib/server/recurring/generation.ts",
@@ -35697,15 +35684,15 @@
         {
           "file": "lib/server/runtime.ts",
           "name": "getFinanceToday",
-          "startLine": 4,
-          "endLine": 8,
+          "startLine": 5,
+          "endLine": 9,
           "lines": 5
         },
         {
           "file": "lib/server/runtime.ts",
           "name": "getFinanceDefaultMonth",
-          "startLine": 10,
-          "endLine": 12,
+          "startLine": 11,
+          "endLine": 13,
           "lines": 3
         },
         {
@@ -36717,6 +36704,13 @@
           "lines": 1
         },
         {
+          "file": "lib/server/transactions/account-rules.ts",
+          "name": "assertNonCreditAccount",
+          "startLine": 5,
+          "endLine": 11,
+          "lines": 7
+        },
+        {
           "file": "lib/server/transactions/creation.ts",
           "name": "insertTransactionRecord",
           "startLine": 15,
@@ -36797,70 +36791,70 @@
           "file": "lib/server/transactions/queries.ts",
           "name": "createTransaction",
           "startLine": 22,
-          "endLine": 62,
-          "lines": 41
+          "endLine": 63,
+          "lines": 42
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "anonymous",
-          "startLine": 55,
-          "endLine": 61,
+          "startLine": 56,
+          "endLine": 62,
           "lines": 7
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "createIdempotentTransaction",
-          "startLine": 64,
-          "endLine": 75,
+          "startLine": 65,
+          "endLine": 76,
           "lines": 12
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "fundingLinkForTransaction",
-          "startLine": 77,
-          "endLine": 90,
+          "startLine": 78,
+          "endLine": 91,
           "lines": 14
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "serializeFundingLink",
-          "startLine": 92,
-          "endLine": 99,
+          "startLine": 93,
+          "endLine": 100,
           "lines": 8
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "getFundingLinkForTransaction",
-          "startLine": 101,
-          "endLine": 111,
+          "startLine": 102,
+          "endLine": 112,
           "lines": 11
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "listTransactions",
-          "startLine": 113,
-          "endLine": 174,
+          "startLine": 114,
+          "endLine": 175,
           "lines": 62
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "orderBy",
-          "startLine": 147,
-          "endLine": 150,
+          "startLine": 148,
+          "endLine": 151,
           "lines": 4
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "anonymous",
-          "startLine": 161,
-          "endLine": 173,
+          "startLine": 162,
+          "endLine": 174,
           "lines": 13
         },
         {
           "file": "lib/server/transactions/queries.ts",
           "name": "getTransactionById",
-          "startLine": 176,
-          "endLine": 185,
+          "startLine": 177,
+          "endLine": 186,
           "lines": 10
         },
         {
@@ -36930,91 +36924,91 @@
           "file": "lib/server/transactions/update-single.ts",
           "name": "updateSingleTransactionInTransaction",
           "startLine": 76,
-          "endLine": 122,
-          "lines": 47
+          "endLine": 123,
+          "lines": 48
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "resolveDb",
-          "startLine": 45,
-          "endLine": 47,
+          "startLine": 46,
+          "endLine": 48,
           "lines": 3
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "sourceSelectionsFromInput",
-          "startLine": 51,
-          "endLine": 56,
+          "startLine": 52,
+          "endLine": 57,
           "lines": 6
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "isLiquidAccountType",
-          "startLine": 58,
-          "endLine": 60,
+          "startLine": 59,
+          "endLine": 61,
           "lines": 3
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "isInvestmentMovementType",
-          "startLine": 62,
-          "endLine": 64,
+          "startLine": 63,
+          "endLine": 65,
           "lines": 3
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "isImportedInvestmentMovement",
-          "startLine": 66,
-          "endLine": 68,
+          "startLine": 67,
+          "endLine": 69,
           "lines": 3
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "automaticWithdrawalDescription",
-          "startLine": 70,
-          "endLine": 72,
+          "startLine": 71,
+          "endLine": 73,
           "lines": 3
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "findInvestmentFundingCategory",
-          "startLine": 74,
-          "endLine": 90,
+          "startLine": 75,
+          "endLine": 91,
           "lines": 17
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "validateTransactionDependencies",
-          "startLine": 92,
-          "endLine": 154,
-          "lines": 63
+          "startLine": 97,
+          "endLine": 161,
+          "lines": 65
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "where",
-          "startLine": 98,
-          "endLine": 98,
+          "startLine": 104,
+          "endLine": 104,
           "lines": 1
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "where",
-          "startLine": 100,
-          "endLine": 100,
+          "startLine": 106,
+          "endLine": 106,
           "lines": 1
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "shouldCreateInvestmentFundedExpense",
-          "startLine": 156,
-          "endLine": 171,
+          "startLine": 163,
+          "endLine": 178,
           "lines": 16
         },
         {
           "file": "lib/server/transactions/validation.ts",
           "name": "investmentCheckpointFlag",
-          "startLine": 173,
-          "endLine": 184,
+          "startLine": 180,
+          "endLine": 191,
           "lines": 12
         },
         {
@@ -37825,29 +37819,22 @@
         {
           "file": "lib/utils/components/investment-portfolio-view.ts",
           "name": "emptyHoldingForm",
-          "startLine": 11,
-          "endLine": 24,
+          "startLine": 12,
+          "endLine": 25,
           "lines": 14
         },
         {
           "file": "lib/utils/components/investment-portfolio-view.ts",
           "name": "emptyPurposeForm",
-          "startLine": 26,
-          "endLine": 33,
+          "startLine": 27,
+          "endLine": 34,
           "lines": 8
         },
         {
           "file": "lib/utils/components/investment-portfolio-view.ts",
           "name": "emptyAllocationForm",
-          "startLine": 35,
-          "endLine": 45,
-          "lines": 11
-        },
-        {
-          "file": "lib/utils/components/investment-portfolio-view.ts",
-          "name": "todayDate",
-          "startLine": 47,
-          "endLine": 57,
+          "startLine": 36,
+          "endLine": 46,
           "lines": 11
         },
         {
@@ -38048,9 +38035,23 @@
         },
         {
           "file": "lib/utils/finance-date.ts",
+          "name": "financeDayOf",
+          "startLine": 6,
+          "endLine": 8,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/finance-date.ts",
           "name": "todayDate",
-          "startLine": 1,
-          "endLine": 4,
+          "startLine": 10,
+          "endLine": 12,
+          "lines": 3
+        },
+        {
+          "file": "lib/utils/finance-date.ts",
+          "name": "todayCalendarDate",
+          "startLine": 15,
+          "endLine": 18,
           "lines": 4
         },
         {
@@ -38128,33 +38129,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 12434,
-      "total": 13706
+      "covered": 12450,
+      "total": 13708
     },
     "statements": {
-      "covered": 14323,
-      "total": 15888
+      "covered": 14339,
+      "total": 15890
     },
     "functions": {
-      "covered": 4625,
+      "covered": 4627,
       "total": 5240
     },
     "branches": {
-      "covered": 9270,
-      "total": 11165
+      "covered": 9286,
+      "total": 11170
     }
   },
   "duplication": {
-    "totalLines": 61138,
+    "totalLines": 61154,
     "duplicatedLines": 367,
     "fragments": 41
   },
-  "headSha": "12a81847b2722895ed9f222f11f3edc08efab76a",
-  "runId": "52045792619",
+  "headSha": "61023773d96ee1b2d97886c7ade5e853862e0ce0",
+  "runId": "52049770197",
   "runAttempt": "1",
   "source": {
-    "commit": "12a81847b2722895ed9f222f11f3edc08efab76a",
-    "runId": "52045792619",
+    "commit": "61023773d96ee1b2d97886c7ade5e853862e0ce0",
+    "runId": "52049770197",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
