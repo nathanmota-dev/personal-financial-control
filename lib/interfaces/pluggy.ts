@@ -72,9 +72,14 @@ export type PluggySyncFailure = {
   step: string;
   targetId: string;
   label: string;
+  /** Bank connection of a failed account, whose own label is the account name. Absent on older runs. */
+  itemLabel?: string;
   code: string;
   message: string;
 };
+
+/** Banks a partial run could not fully update. `hasUnnamed` marks failures without a bank name to show. */
+export type PluggyOutdatedBanks = { names: string[]; hasUnnamed: boolean };
 
 export type PluggyAttentionReason =
   | "possible_own_transfer"

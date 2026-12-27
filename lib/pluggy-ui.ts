@@ -6,7 +6,9 @@ import type {
   PluggyInvoiceReconciliationStatus,
   PluggyItemView,
   PluggyLinkView,
+  PluggyOutdatedBanks,
   PluggySyncRunStatus,
+  PluggySyncSummary,
 } from "@/lib/interfaces/pluggy";
 import type { CategoryRow } from "@/lib/interfaces/components/settings-view";
 import type { PluggyCategoryRuleDirection, PluggyCategoryRuleTarget } from "@/lib/interfaces/pluggy-category-rules";
@@ -136,6 +138,12 @@ export function buildPluggyAccountRows(item: PluggyItemView, links: PluggyLinkVi
     link,
   }));
   return [...remote, ...orphaned];
+}
+
+/** Reads only the bank labels, so account names and provider errors never reach the message. */
+export function pluggyOutdatedBanks(summary: PluggySyncSummary | null | undefined): PluggyOutdatedBanks {
+  const labels = (summary?.failures ?? []).map((failure) => (failure.scope === "item" ? failure.label : failure.itemLabel)?.trim() ?? "");
+  return { names: [...new Set(labels.filter(Boolean))], hasUnnamed: labels.includes("") };
 }
 
 export async function pluggyRequest<T>(path: string, method = "GET", body?: unknown): Promise<T> {
