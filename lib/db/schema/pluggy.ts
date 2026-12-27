@@ -57,6 +57,11 @@ export const pluggyImportLedger = sqliteTable("pluggy_import_ledger", {
   outcome: encryptedText("outcome", "pluggy_import_ledger.outcome", { enum: pluggyLedgerOutcomes }).notNull(),
   localTable: encryptedText("local_table", "pluggy_import_ledger.local_table"),
   localId: encryptedText("local_id", "pluggy_import_ledger.local_id"),
+  /** What the bank last reported and the app already reflects. Null on card records and until a sync sees the entry. */
+  bankAmountCents: encryptedInteger("bank_amount_cents", "pluggy_import_ledger.bank_amount_cents"),
+  bankTransactionDate: encryptedText("bank_transaction_date", "pluggy_import_ledger.bank_transaction_date"),
+  /** The bank account that reported it, because the local entry can be moved to another account. */
+  externalAccountId: encryptedText("external_account_id", "pluggy_import_ledger.external_account_id"),
   lastSeenAt: encryptedTimestamp("last_seen_at", "pluggy_import_ledger.last_seen_at").notNull(),
   ...timestampColumns("pluggy_import_ledger"),
 }, (table) => [

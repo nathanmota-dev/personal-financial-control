@@ -33,11 +33,18 @@ export type PluggyBankRow = {
 /** Names are normalized and the CPF holds digits only. */
 export type PluggyOwnIdentity = { names: string[]; cpf: string | null };
 
-export type BankImportLedgerEntry = Pick<typeof pluggyImportLedger.$inferSelect, "fingerprint" | "outcome" | "localTable" | "localId">;
+type LedgerRow = typeof pluggyImportLedger.$inferSelect;
+export type BankLedgerBaseline = Pick<LedgerRow, "bankAmountCents" | "bankTransactionDate" | "externalAccountId">;
+export type BankImportLedgerEntry = Pick<LedgerRow, "fingerprint" | "outcome" | "localTable" | "localId"> & Partial<BankLedgerBaseline>;
 export type BankImportLocalRow = typeof transactions.$inferSelect;
 export type BankImportParkedTransfer = Pick<typeof transfers.$inferSelect, "id" | "fromAccountId" | "toAccountId" | "amountCents" | "transferDate">;
 export type BankImportOwnLeg = { accountId: string; row: PluggyBankRow };
-export type BankImportRows = { rows: PluggyBankRow[]; fingerprints: Set<string>; ignored: number };
+/** What the bank reports about a record, including one that cannot be imported. A null value cannot be compared. */
+export type BankReportedState = { amountCents: number | null; transactionDate: string | null; direction: PluggyDirection | null };
+export type BankImportRows = { rows: PluggyBankRow[]; fingerprints: Set<string>; reported: Map<string, BankReportedState>; ignored: number };
+/** The local record behind a ledger entry, whichever table holds it. */
+export type BankCorrectionLocal = { id: string; description: string; amountCents: number; date: string; status: BankImportLocalRow["status"]; isUntouched: boolean };
+export type BankCorrectionCandidate = { entry: BankImportLedgerEntry; state: BankReportedState };
 
 /** Shared by every linked account of a run, so a dry run plans the same outcome as a real one. */
 export type BankImportRunState = {
@@ -51,6 +58,8 @@ export type BankImportRunState = {
   ownLegs: Map<string, Promise<BankImportOwnLeg[]>>;
   /** Per connection: whether it reports investment positions linked to holdings. */
   trackedItems: Map<string, Promise<boolean>>;
+  /** Corrections already listed in this run, because both sides of an own transfer can report the same one. */
+  listedCorrections: Set<string>;
 };
 
 export type BankImportScope = {

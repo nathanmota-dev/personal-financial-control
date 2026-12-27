@@ -180,7 +180,7 @@ const cases = [
     service: service9.createTransfer,
     args: [payload],
     forwarded: [payload],
-    wrapped: false,
+    wrapped: true,
     output: "result",
   },
   {
