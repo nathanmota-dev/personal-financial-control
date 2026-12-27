@@ -7,6 +7,7 @@ HoldingFormState,
 InvestmentPortfolioViewProps,
 PurposeFormState
 } from "@/lib/interfaces/investment-portfolio";
+import { todayDate } from "@/lib/utils/finance-date";
 
 export function emptyHoldingForm(
   dashboard: InvestmentPortfolioViewProps["dashboard"]
@@ -42,16 +43,4 @@ export function emptyAllocationForm(
     allocatedOn: todayDate(),
     notes: "",
   };
-}
-
-export function todayDate() {
-  const date = new Date();
-
-  return (
-    String(date.getFullYear()) +
-    "-" +
-    String(date.getMonth() + 1).padStart(2, "0") +
-    "-" +
-    String(date.getDate()).padStart(2, "0")
-  );
 }

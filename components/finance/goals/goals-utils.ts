@@ -1,21 +1,19 @@
 import {
 centsToMoneyInput,
 formatMonthLabel,
+getDefaultMonth,
 } from "@/lib/finance-ui";
+import { todayDate } from "@/lib/utils/finance-date";
 
 import { GOAL_COLORS,GOAL_PRIORITY_OPTIONS } from "./goals-constants";
 import type { ApiResponse,GoalCard,GoalFormState } from "./goals-types";
 
-export function buildIsoDate(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
+export function buildIsoDate() {
+  return todayDate();
 }
 
-export function buildMonthValue(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+export function buildMonthValue() {
+  return getDefaultMonth();
 }
 
 export function normalizeGoalMonth(value: string | null | undefined) {

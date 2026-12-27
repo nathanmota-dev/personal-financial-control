@@ -7,6 +7,7 @@ RecurringStatus,
 TransactionStatus,
 TransactionType,
 } from "@/lib/db/schema";
+import { todayDate } from "@/lib/utils/finance-date";
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -123,8 +124,8 @@ export function formatRateFromBps(bps: number) {
   return `${(bps / 100).toFixed(2).replace(".", ",")}% a.m.`;
 }
 
-export function getDefaultMonth(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+export function getDefaultMonth() {
+  return todayDate().slice(0, 7);
 }
 
 export function buildRecentMonths(count: number, anchorMonth = getDefaultMonth()) {
@@ -247,8 +248,4 @@ export function getStatusTone(status: TransactionStatus | RecurringStatus) {
 
 export function isValidMonth(value: string | null | undefined): value is string {
   return Boolean(value && /^\d{4}-(0[1-9]|1[0-2])$/.test(value));
-}
-
-export function isValidDate(value: string | null | undefined): value is string {
-  return Boolean(value && /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(value));
 }

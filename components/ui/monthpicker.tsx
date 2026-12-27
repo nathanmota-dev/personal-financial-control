@@ -1,6 +1,7 @@
 "use client";
 import type { Month, MonthCalProps } from "@/lib/interfaces/monthpicker";
 import { cn } from "@/lib/utils";
+import { todayCalendarDate } from "@/lib/utils/finance-date";
 import { ChevronLeft,ChevronRight } from "lucide-react";
 import * as React from "react";
 import { buttonVariants } from "./button";
@@ -67,8 +68,8 @@ function MonthPicker({
 }
 
 function MonthCal({ selectedMonth, onMonthSelect, callbacks, variant, minDate, maxDate, disabledDates, onYearBackward, onYearForward }: MonthCalProps) {
-    const [year, setYear] = React.useState<number>(selectedMonth?.getFullYear() ?? new Date().getFullYear());
-    const [month, setMonth] = React.useState<number>(selectedMonth?.getMonth() ?? new Date().getMonth());
+    const [year, setYear] = React.useState<number>(selectedMonth?.getFullYear() ?? todayCalendarDate().getFullYear());
+    const [month, setMonth] = React.useState<number>(selectedMonth?.getMonth() ?? todayCalendarDate().getMonth());
     const [menuYear, setMenuYear] = React.useState<number>(year);
     const effectiveMinDate =
         minDate && maxDate && minDate > maxDate ? maxDate : minDate;

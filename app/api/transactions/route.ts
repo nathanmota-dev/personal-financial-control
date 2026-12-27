@@ -1,4 +1,6 @@
 import { databaseErrorResponse } from "@/lib/server/database-error-response";
+import { domainErrorResponse } from "@/lib/server/domain-error-response";
+import { DomainError } from "@/lib/server/errors";
 import { apiGuard } from "@/lib/auth/server";
 import { privateRoute,rejectRouteMethod } from "@/lib/server/route-response";
 import { NextResponse } from "next/server";
@@ -9,7 +11,12 @@ async function handleGET(request: Request) {
   const denied = await apiGuard(request);
   if (denied) return denied;
   const month = new URL(request.url).searchParams.get("competenceMonth") ?? undefined;
-  return NextResponse.json({ ok: true, transactions: await listTransactions({ competenceMonth: month }) });
+  try {
+    return NextResponse.json({ ok: true, transactions: await listTransactions({ competenceMonth: month }) });
+  } catch (error) {
+    if (error instanceof DomainError) return domainErrorResponse(error);
+    throw error;
+  }
 }
 
 async function handlePOST(request: Request) {

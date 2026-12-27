@@ -18,6 +18,7 @@ import { getInvestmentProjection,listPendingReserveWithdrawals,listReserveDestin
 import { listStalePositions } from "@/lib/server/investment-portfolio/stale-positions";
 import { isBankReserveMode } from "@/lib/server/investments/bank-reserve";
 import { getFinanceToday } from "@/lib/server/runtime";
+import { financeDayOf } from "@/lib/utils/finance-date";
 import { and,asc,desc,eq } from "drizzle-orm";
 import { calculateInvestmentPosition,recalculateHolding } from "./position";
 import { Db,dbOrDefault } from "./validation";
@@ -113,7 +114,7 @@ export async function refreshInvestmentQuotes(options: { provider?: MarketDataPr
     }
     try {
       const quote = await provider.getQuote(symbol);
-      const quotedOn = quote.quotedAt.toISOString().slice(0, 10);
+      const quotedOn = financeDayOf(quote.quotedAt);
       await db.insert(investmentQuotes).values({ holdingId: holding.id, quotedOn, unitPriceCents: quote.unitPriceCents, source: provider.name, provider: provider.name, symbol: quote.symbol, currency: quote.currency, quotedAt: quote.quotedAt, fetchedAt: now, marketState: quote.marketState, isStale: false })
         .onConflictDoUpdate({ target: [investmentQuotes.holdingId, investmentQuotes.quotedOn], set: { unitPriceCents: quote.unitPriceCents, source: provider.name, provider: provider.name, symbol: quote.symbol, currency: quote.currency, quotedAt: quote.quotedAt, fetchedAt: now, marketState: quote.marketState, isStale: false, updatedAt: currentTimestamp() } });
       await recalculateHolding(db, holding.id);

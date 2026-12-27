@@ -10,6 +10,7 @@ import { calendarClassNames } from "./calendar-styles";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { todayCalendarDate } from "@/lib/utils/finance-date";
 
 function Calendar({
   className,
@@ -25,6 +26,7 @@ function Calendar({
   return (
     <CalendarLocaleContext.Provider value={locale}>
 <DayPicker
+      today={todayCalendarDate()}
       showOutsideDays={showOutsideDays}
       className={cn(
         "group/calendar bg-background p-3 [--cell-radius:var(--radius-md)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",

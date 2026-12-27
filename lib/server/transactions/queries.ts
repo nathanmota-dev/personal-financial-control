@@ -21,7 +21,8 @@ import { resolveDb,shouldCreateInvestmentFundedExpense,TransactionDb,Transaction
 
 export async function createTransaction(
   input: z.input<typeof transactionSchema>,
-  database?: AppDb
+  database?: AppDb,
+  options: { recurringOccurrence?: boolean } = {}
 ) {
   const db = await resolveDb(database);
   const values = transactionSchema.parse(input);
@@ -55,7 +56,7 @@ export async function createTransaction(
   return db.transaction(async (transactionDb) => {
     const created = shouldCreateInvestmentFundedExpense(values)
       ? await createInvestmentFundedExpenseInTransaction(transactionDb, values)
-      : await createSingleTransactionInTransaction(transactionDb, values);
+      : await createSingleTransactionInTransaction(transactionDb, values, options);
 
     return serializeTimestamps(created);
   });

@@ -1,4 +1,4 @@
-import type { PluggyBankRow, PluggyDirection } from "@/lib/interfaces/pluggy-bank-import";
+import type { BankReportedState, PluggyBankRow, PluggyDirection } from "@/lib/interfaces/pluggy-bank-import";
 import type { PluggyRemoteTransaction } from "@/lib/interfaces/pluggy";
 import { pluggyTimeZone } from "@/lib/pluggy-ui";
 
@@ -20,6 +20,14 @@ function direction(value: string | null | undefined): PluggyDirection | null {
   return value === "DEBIT" || value === "CREDIT" ? value : null;
 }
 
+export function bankFingerprint(remote: PluggyRemoteTransaction) {
+  return `pluggy:bank:${remote.providerId || remote.id}`;
+}
+
+export function bankReportedState(remote: PluggyRemoteTransaction): BankReportedState {
+  return { amountCents: toAmountCents(remote.amount), transactionDate: localDay(remote.date), direction: direction(remote.type) };
+}
+
 /** Returns null for a record that cannot become a ledger entry. Direction comes from `type`, never from the sign. */
 export function mapBankTransaction(remote: PluggyRemoteTransaction): PluggyBankRow | null {
   const remoteDirection = direction(remote.type);
@@ -27,7 +35,7 @@ export function mapBankTransaction(remote: PluggyRemoteTransaction): PluggyBankR
   const amountCents = toAmountCents(remote.amount);
   if (!remoteDirection || !transactionDate || amountCents === 0) return null;
   return {
-    fingerprint: `pluggy:bank:${remote.providerId || remote.id}`,
+    fingerprint: bankFingerprint(remote),
     direction: remoteDirection,
     type: remoteDirection === "DEBIT" ? "expense" : "income",
     status: remote.status === "PENDING" ? "pending" : "posted",

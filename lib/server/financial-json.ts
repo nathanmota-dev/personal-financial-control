@@ -1,4 +1,5 @@
 import type { ImportRow } from "@/lib/interfaces/financial-json";
+import { normalizeCompetenceMonth,normalizeDate } from "@/lib/server/finance";
 import { z } from "zod";
 export const moneyItemSchema = z.object({
   name: z.string().trim().min(1),
@@ -16,8 +17,8 @@ export const importPayloadSchema = z.object({
       accountType: z
         .enum(["checking", "savings", "cash", "credit", "investment"])
         .default("checking"),
-      competenceMonth: z.string().default("2026-05"),
-      transactionDate: z.string().default("2026-05-01"),
+      competenceMonth: z.string().default("2026-05").transform(normalizeCompetenceMonth),
+      transactionDate: z.string().default("2026-05-01").transform((value) => normalizeDate(value)),
       status: z.enum(["pending", "posted", "cancelled"]).default("posted"),
     })
     .default({
