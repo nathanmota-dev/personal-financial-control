@@ -9,6 +9,7 @@ projectedBalancePeriods
 } from "@/lib/projected-balance";
 import { DomainError,invariant } from "@/lib/server/errors";
 import { normalizeDate } from "@/lib/server/finance";
+import { getFinanceToday } from "@/lib/server/runtime";
 import { addMonthsToMonth as addMonths } from "@/lib/utils/finance-month";
 import { z } from "zod";
 
@@ -19,14 +20,6 @@ export const projectableAccountTypes = new Set<string>(["checking", "savings", "
 
 export async function resolveDb(database?: AppDb) {
   return database ?? getFinanceDatabase();
-}
-
-export function formatLocalDate(date: Date) {
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
 }
 
 export function parseUtcDate(value: string) {
@@ -173,12 +166,12 @@ export function validateDateRange(startDate: string, endDate: string, period: Pr
 
 export function parseProjectedBalanceSearchParams(
   searchParams: URLSearchParams,
-  now = new Date()
+  today = getFinanceToday()
 ): ProjectedBalanceRequest {
   const rawPeriod = searchParams.get("period") ?? "next_income";
   const period = z.enum(projectedBalancePeriods).parse(rawPeriod);
   const startDate = normalizeStrictDate(
-    searchParams.get("startDate") ?? formatLocalDate(now),
+    searchParams.get("startDate") ?? today,
     "startDate"
   );
   const customEndDate = searchParams.get("endDate")
