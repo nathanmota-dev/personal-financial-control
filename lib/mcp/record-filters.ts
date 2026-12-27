@@ -1,7 +1,8 @@
 import { matchesTextSearch } from "@/lib/text-search";
+import { isCalendarDate } from "@/lib/utils/calendar-date";
 import { z } from "zod";
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.");
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.").refine(isCalendarDate, "Use a valid calendar date.");
 
 /** Filters shared by the listing tools; the description is encrypted at rest, so they run after loading. */
 export const recordFilterFields = {

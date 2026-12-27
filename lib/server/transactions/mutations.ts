@@ -46,7 +46,8 @@ async function applyTransactionUpdate(
     (targetType === "expense" && linkRelation?.isExpense ? "investments" : "account");
   const values = resolvedTransactionValues(existing, rawValues, targetFundingSource);
   values.competenceMonth = normalizeCompetenceMonth(values.competenceMonth);
-  values.transactionDate = normalizeDate(values.transactionDate);
+  // Only a supplied date is checked, so a record stored with an impossible one can still be edited.
+  if (rawValues.transactionDate !== undefined) normalizeDate(rawValues.transactionDate);
 
   const shouldKeepFundingPair = shouldCreateInvestmentFundedExpense(values);
 

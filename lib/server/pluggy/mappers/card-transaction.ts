@@ -1,5 +1,6 @@
 import type { PluggyCardRow, PluggyCardRowKind } from "@/lib/interfaces/pluggy-card-import";
 import type { PluggyRemoteTransaction } from "@/lib/interfaces/pluggy";
+import { isCalendarDate } from "@/lib/utils/calendar-date";
 import { normalizeOwnerName } from "../classify-bank-transaction";
 import { localDay, toAmountCents } from "./bank-transaction";
 
@@ -11,7 +12,9 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}(?:T00:00:00(?:\.0+)?Z)?$/;
 
 /** A value at exactly midnight UTC carries only a date, and converting it would move it to the previous day. */
 function calendarDay(value: string) {
-  return DATE_ONLY.test(value) ? value.slice(0, 10) : localDay(value);
+  if (!DATE_ONLY.test(value)) return localDay(value);
+  const day = value.slice(0, 10);
+  return isCalendarDate(day) ? day : null;
 }
 
 function foreignCurrency(remote: PluggyRemoteTransaction) {
