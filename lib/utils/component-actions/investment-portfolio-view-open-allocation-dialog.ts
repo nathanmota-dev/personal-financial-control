@@ -6,7 +6,7 @@ import type {
 InvestmentHoldingCard,
 InvestmentPurposeCard
 } from "@/lib/interfaces/investment-portfolio";
-import { todayDate } from "@/lib/utils/components/investment-portfolio-view";
+import { todayDate } from "@/lib/utils/finance-date";
 import { toast } from "sonner";
 
 export function InvestmentPortfolioViewOpenAllocationDialog({ dashboard, setAllocationForm, setAllocationDialog, setAllocationAvailableCents }: InvestmentPortfolioViewOpenAllocationDialogContext, holding?: InvestmentHoldingCard, purpose?: InvestmentPurposeCard) {

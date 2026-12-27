@@ -25,13 +25,13 @@ import { Input } from "@/components/ui/input";
 import { Select,SelectContent,SelectItem,SelectTrigger,SelectValue } from "@/components/ui/select";
 import { formatDateLabel, moneyInputToCents } from "@/lib/finance-ui";
 import { INVESTMENT_ASSET_ILLUSTRATIONS } from "@/lib/investment-asset-illustrations";
+import { todayDate } from "@/lib/utils/finance-date";
 import type { InvestmentAssetDetailViewProps,OperationFormState } from "@/lib/interfaces/investment-operations";
 import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 const labels = { buy: "Compra", sell: "Venda", application: "Aplicação", redemption: "Resgate", correction: "Correção" };
-const today = () => new Date().toISOString().slice(0, 10);
 const headerButtonClassName = "h-10 gap-[10px] rounded-[10px] text-[13px] font-medium";
-const emptyForm = (fixed: boolean): OperationFormState => ({ type: fixed ? "application" : "buy", operatedOn: today(), quantity: "", unitPrice: "", grossAmount: "", fees: "", notes: "" });
+const emptyForm = (fixed: boolean): OperationFormState => ({ type: fixed ? "application" : "buy", operatedOn: todayDate(), quantity: "", unitPrice: "", grossAmount: "", fees: "", notes: "" });
 
 export function InvestmentAssetDetailView({ asset }: InvestmentAssetDetailViewProps) {
   
@@ -62,7 +62,7 @@ export function InvestmentAssetDetailView({ asset }: InvestmentAssetDetailViewPr
   function submitValue() {
     startTransition(async () => {
       const cents = moneyInputToCents(currentValue);
-      const result = asset.valuationMode === "market_quote" ? await registerManualInvestmentQuoteAction({ holdingId: asset.id, unitPriceCents: cents, quotedOn: today() }) : await updateManualInvestmentBalanceAction({ holdingId: asset.id, currentValueCents: cents, valueAsOf: today() });
+      const result = asset.valuationMode === "market_quote" ? await registerManualInvestmentQuoteAction({ holdingId: asset.id, unitPriceCents: cents, quotedOn: todayDate() }) : await updateManualInvestmentBalanceAction({ holdingId: asset.id, currentValueCents: cents, valueAsOf: todayDate() });
       if (!result.ok) { toast.error(result.error.message); return; }
       toast.success("Valoração atualizada."); setUpdateOpen(false); router.refresh();
     });
