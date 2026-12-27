@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 12482,
-          "total": 13734
+          "covered": 12496,
+          "total": 13748
         },
         "statements": {
-          "covered": 14378,
-          "total": 15923
+          "covered": 14397,
+          "total": 15942
         },
         "functions": {
-          "covered": 4648,
-          "total": 5260
+          "covered": 4652,
+          "total": 5264
         },
         "branches": {
-          "covered": 9322,
-          "total": 11203
+          "covered": 9332,
+          "total": 11213
         }
       },
-      "coverageFileCount": 1383,
+      "coverageFileCount": 1384,
       "duplication": {
-        "totalLines": 61291,
+        "totalLines": 61329,
         "duplicatedLines": 367,
         "fragments": 41
       },
@@ -119,8 +119,8 @@
         "app/api/pluggy/investments/route.ts": 45,
         "app/api/pluggy/items/route.ts": 43,
         "app/api/pluggy/links/route.ts": 42,
-        "app/api/pluggy/sync/daily/route.ts": 23,
-        "app/api/pluggy/sync/route.ts": 34,
+        "app/api/pluggy/sync/daily/route.ts": 24,
+        "app/api/pluggy/sync/route.ts": 36,
         "app/api/profile/route.ts": 31,
         "app/api/projected-balance/route.ts": 64,
         "app/api/reports/export/route.ts": 30,
@@ -1220,7 +1220,7 @@
         "lib/server/investments.ts": 7,
         "lib/server/onboarding.ts": 28,
         "lib/server/pending-category.ts": 27,
-        "lib/server/pluggy/bank-import/corrections.ts": 142,
+        "lib/server/pluggy/bank-import/corrections.ts": 148,
         "lib/server/pluggy/bank-import/create-record.ts": 57,
         "lib/server/pluggy/bank-import/own-transfer.ts": 96,
         "lib/server/pluggy/bank-import/reserve-withdrawal.ts": 44,
@@ -1273,6 +1273,7 @@
         "lib/server/pluggy/remote.ts": 48,
         "lib/server/pluggy/route.ts": 10,
         "lib/server/pluggy/schemas.ts": 94,
+        "lib/server/pluggy/source-database.ts": 29,
         "lib/server/pluggy/steps/account-check.ts": 13,
         "lib/server/pluggy/steps/card-limit.ts": 17,
         "lib/server/pluggy/steps/import-bank-transactions.ts": 54,
@@ -2879,16 +2880,16 @@
         {
           "file": "app/api/pluggy/sync/daily/route.ts",
           "name": "handlePOST",
-          "startLine": 10,
-          "endLine": 17,
-          "lines": 8
+          "startLine": 9,
+          "endLine": 18,
+          "lines": 10
         },
         {
           "file": "app/api/pluggy/sync/daily/route.ts",
           "name": "anonymous",
-          "startLine": 13,
-          "endLine": 16,
-          "lines": 4
+          "startLine": 12,
+          "endLine": 17,
+          "lines": 6
         },
         {
           "file": "app/api/pluggy/sync/route.ts",
@@ -2908,15 +2909,15 @@
           "file": "app/api/pluggy/sync/route.ts",
           "name": "handlePOST",
           "startLine": 18,
-          "endLine": 26,
-          "lines": 9
+          "endLine": 28,
+          "lines": 11
         },
         {
           "file": "app/api/pluggy/sync/route.ts",
           "name": "anonymous",
           "startLine": 21,
-          "endLine": 25,
-          "lines": 5
+          "endLine": 27,
+          "lines": 7
         },
         {
           "file": "app/api/profile/route.ts",
@@ -29395,176 +29396,183 @@
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "transactionLocal",
-          "startLine": 11,
-          "endLine": 14,
+          "startLine": 12,
+          "endLine": 15,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "loadLocals",
-          "startLine": 17,
-          "endLine": 34,
+          "startLine": 18,
+          "endLine": 35,
           "lines": 18
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "idsOf",
-          "startLine": 18,
-          "endLine": 18,
+          "startLine": 19,
+          "endLine": 19,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 18,
-          "endLine": 18,
+          "startLine": 19,
+          "endLine": 19,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 20,
-          "endLine": 20,
+          "startLine": 21,
+          "endLine": 21,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 27,
-          "endLine": 27,
+          "startLine": 28,
+          "endLine": 28,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 29,
-          "endLine": 29,
+          "startLine": 30,
+          "endLine": 30,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 31,
-          "endLine": 31,
+          "startLine": 32,
+          "endLine": 32,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 33,
-          "endLine": 33,
+          "startLine": 34,
+          "endLine": 34,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "hasBaseline",
-          "startLine": 36,
-          "endLine": 38,
+          "startLine": 37,
+          "endLine": 39,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "matchesBaseline",
-          "startLine": 40,
-          "endLine": 44,
+          "startLine": 41,
+          "endLine": 45,
           "lines": 5
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "startingBaseline",
-          "startLine": 50,
-          "endLine": 54,
+          "startLine": 51,
+          "endLine": 55,
           "lines": 5
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "pairedTransferIds",
-          "startLine": 57,
-          "endLine": 65,
+          "startLine": 58,
+          "endLine": 66,
           "lines": 9
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "claim",
-          "startLine": 67,
-          "endLine": 71,
+          "startLine": 68,
+          "endLine": 72,
           "lines": 5
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "flagCorrection",
-          "startLine": 73,
-          "endLine": 76,
+          "startLine": 74,
+          "endLine": 77,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "compareEntry",
-          "startLine": 79,
-          "endLine": 94,
+          "startLine": 80,
+          "endLine": 95,
           "lines": 16
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "missingEntries",
-          "startLine": 100,
-          "endLine": 108,
+          "startLine": 101,
+          "endLine": 109,
           "lines": 9
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 101,
-          "endLine": 103,
+          "startLine": 102,
+          "endLine": 104,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "saveBaselines",
-          "startLine": 110,
-          "endLine": 115,
-          "lines": 6
+          "startLine": 111,
+          "endLine": 121,
+          "lines": 11
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 112,
-          "endLine": 114,
-          "lines": 3
+          "startLine": 114,
+          "endLine": 120,
+          "lines": 7
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 112,
-          "endLine": 114,
-          "lines": 3
+          "startLine": 114,
+          "endLine": 120,
+          "lines": 7
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 117,
+          "endLine": 118,
+          "lines": 2
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "reportBankCorrections",
-          "startLine": 118,
-          "endLine": 142,
+          "startLine": 124,
+          "endLine": 148,
           "lines": 25
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 120,
-          "endLine": 123,
+          "startLine": 126,
+          "endLine": 129,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 125,
-          "endLine": 125,
+          "startLine": 131,
+          "endLine": 131,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/corrections.ts",
           "name": "anonymous",
-          "startLine": 140,
-          "endLine": 140,
+          "startLine": 146,
+          "endLine": 146,
           "lines": 1
         },
         {
@@ -33922,6 +33930,27 @@
           "lines": 3
         },
         {
+          "file": "lib/server/pluggy/source-database.ts",
+          "name": "getPluggySyncDatabase",
+          "startLine": 17,
+          "endLine": 23,
+          "lines": 7
+        },
+        {
+          "file": "lib/server/pluggy/source-database.ts",
+          "name": "deferPluggyTask",
+          "startLine": 26,
+          "endLine": 29,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/pluggy/source-database.ts",
+          "name": "anonymous",
+          "startLine": 26,
+          "endLine": 29,
+          "lines": 4
+        },
+        {
           "file": "lib/server/pluggy/steps/account-check.ts",
           "name": "run",
           "startLine": 8,
@@ -38273,33 +38302,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 12482,
-      "total": 13734
+      "covered": 12496,
+      "total": 13748
     },
     "statements": {
-      "covered": 14378,
-      "total": 15923
+      "covered": 14397,
+      "total": 15942
     },
     "functions": {
-      "covered": 4648,
-      "total": 5260
+      "covered": 4652,
+      "total": 5264
     },
     "branches": {
-      "covered": 9322,
-      "total": 11203
+      "covered": 9332,
+      "total": 11213
     }
   },
   "duplication": {
-    "totalLines": 61291,
+    "totalLines": 61329,
     "duplicatedLines": 367,
     "fragments": 41
   },
-  "headSha": "5f5c4e34ba843cd5ef0df3d63d2776d3f44213b1",
-  "runId": "52119680014",
+  "headSha": "df54132bcc53d771b19601f79e1e595f7911fd68",
+  "runId": "52156207690",
   "runAttempt": "1",
   "source": {
-    "commit": "5f5c4e34ba843cd5ef0df3d63d2776d3f44213b1",
-    "runId": "52119680014",
+    "commit": "df54132bcc53d771b19601f79e1e595f7911fd68",
+    "runId": "52156207690",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
