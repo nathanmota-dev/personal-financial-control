@@ -31,6 +31,7 @@ export const pluggyBankCountLabels: readonly (readonly [string, string])[] = [
   ["bankInvestmentWithdrawal", "resgates"],
   ["bankUpdated", "atualizados"],
   ["bankCancelled", "cancelados"],
+  ["bankCorrections", "correções do banco a conferir"],
   ["bankIgnored", "ignorados"],
 ];
 
@@ -79,6 +80,8 @@ export const pluggyAttentionLabels: Record<PluggyAttentionReason, string> = {
   possible_own_transfer: "Pode ser transferência própria; foi importado como lançamento comum.",
   missing_other_own_account: "Transferência própria sem a outra conta. Escolha uma conta em Outras contas próprias.",
   missing_investment_category: "Crie uma categoria do grupo investimento para importar este movimento.",
+  bank_entry_changed: "O banco alterou este lançamento depois da importação. Nada foi mudado no app; confira e ajuste, se for o caso.",
+  bank_entry_removed: "O banco não informa mais este lançamento. Nada foi apagado no app; confira e exclua, se for o caso.",
   card_total_residual: "Nem todas as parcelas foram recebidas. O total da compra pode diferir do banco em até o valor indicado.",
   card_locked_by_paid_bill: "O banco alterou esta compra, mas uma fatura paga impede a mudança. Valor indicado: total informado pelo banco.",
   card_missing_account_currency: "Compra em moeda estrangeira sem o valor em reais. Não foi importada, e o valor indicado está na moeda original.",

@@ -1,4 +1,5 @@
 import { DomainError } from "@/lib/server/errors";
+import { hasDateFormat,isCalendarDate } from "@/lib/utils/calendar-date";
 
 export function parseMoneyToCents(value: number | string) {
   if (typeof value === "number") {
@@ -28,9 +29,13 @@ export function normalizeCompetenceMonth(value: string) {
   return value;
 }
 
-export function normalizeDate(value: string) {
-  if (!/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(value)) {
-    throw new DomainError("INVALID_DATE", "Date must use YYYY-MM-DD format.");
+export function normalizeDate(value: string, fieldName = "Date") {
+  if (!hasDateFormat(value)) {
+    throw new DomainError("INVALID_DATE", `${fieldName} must use YYYY-MM-DD format.`);
+  }
+
+  if (!isCalendarDate(value)) {
+    throw new DomainError("INVALID_DATE", `${fieldName} must be a valid calendar date.`);
   }
 
   return value;

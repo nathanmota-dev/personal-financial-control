@@ -260,6 +260,13 @@
       "when": 1794800000000,
       "tag": "0036_holding_bank_principal",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1794900000000,
+      "tag": "0037_ledger_bank_values",
+      "breakpoints": true
     }
   ]
 }

@@ -42,7 +42,7 @@ export function TransferDialog({ accounts, month, commandId }: TransferDialogPro
 
   async function onSubmit(formData: FormData) {
     try {
-      await createTransferAction({
+      const result = await createTransferAction({
         fromAccountId: String(formData.get("fromAccountId")),
         toAccountId: String(formData.get("toAccountId")),
         amountCents: moneyInputToCents(String(formData.get("amount"))),
@@ -50,6 +50,10 @@ export function TransferDialog({ accounts, month, commandId }: TransferDialogPro
         competenceMonth: String(formData.get("competenceMonth")),
         description: String(formData.get("description")),
       });
+      if (!result.ok) {
+        toast.error(result.error.message);
+        return;
+      }
       toast.success("Transferência criada.");
       setOpen(false);
       router.refresh();

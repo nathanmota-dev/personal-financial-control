@@ -51,6 +51,18 @@ A categoria é aprendida com as suas escolhas, sem usar o campo `category` da Pl
 - Se a Pluggy recriar um pendente com outro `id`, o lançamento confirmado assume a linha local com mesma conta, tipo e valor, em uma janela de 3 dias.
 - Um pendente que some da Pluggy é cancelado e volta se reaparecer.
 
+### Correções do banco em lançamentos confirmados
+
+O app guarda, no histórico de importação, o valor, a data e a conta que o banco informou para cada lançamento. Se o banco mudar o valor ou a data depois, ou deixar de informar o lançamento, a diferença aparece em **Itens que precisam de atenção**. Nada é alterado nem apagado automaticamente, porque você pode ter editado o lançamento e não há como desfazer.
+
+- A comparação é com o que o banco informou antes, então uma edição sua não aparece como correção do banco.
+- O aviso se repete a cada sincronização até o lançamento ficar com o valor e a data do banco, ser excluído ou cancelado, ou o banco voltar atrás.
+- Um lançamento só é dado como não informado quando a conta foi lida por inteiro, a conexão está com status `UPDATED` e a data que o banco informou não é anterior à data de corte. Uma correção que leva a data para antes do corte também aparece assim, porque o lançamento sai do período lido.
+- Uma transferência entre contas vinculadas gera um único aviso por diferença. A data comparada é a do débito, que é a gravada no app. Como o app não edita transferências, esse aviso continua até o banco voltar atrás.
+- As correções ocupam só o espaço que os outros itens deixam na lista de 50. A contagem no resumo é sempre completa.
+- Lançamentos importados antes deste controle passam a ser acompanhados na primeira sincronização. Nela, uma diferença só é informada em lançamentos comuns que nunca foram editados; nos demais, não há como separar a correção do banco de uma edição sua.
+- Compras no cartão seguem as regras próprias, abaixo.
+
 ## Compras no cartão
 
 Um cartão precisa estar vinculado a uma conta local de crédito com dia de fechamento. Caso contrário, o vínculo é ignorado e o motivo aparece nas falhas da sincronização.

@@ -80,6 +80,8 @@ export type PluggyAttentionReason =
   | "possible_own_transfer"
   | "missing_other_own_account"
   | "missing_investment_category"
+  | "bank_entry_changed"
+  | "bank_entry_removed"
   | "card_total_residual"
   | "card_locked_by_paid_bill"
   | "card_missing_account_currency"
@@ -99,6 +101,8 @@ export type PluggyAttentionItem = {
   description: string;
   date: string;
   amountCents: number;
+  /** Only on a corrected entry: the values the bank reports now, when they differ from the entry's own date and amount above. */
+  bank?: { amountCents?: number; date?: string };
 };
 
 export type PluggyInvoiceReconciliationStatus = "matched" | "difference" | "unlinked_payment";
