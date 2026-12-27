@@ -86,7 +86,8 @@ export async function updateSingleTransactionInTransaction(
     values.transactionDate
   );
 
-  await validateTransactionDependencies(values, database);
+  // A row already on a card stays editable there; only moving one into a card is refused.
+  await validateTransactionDependencies(values, database, { allowCreditAccount: values.accountId === existing.accountId });
   if (isEffectiveInvestmentWithdrawal(existing)) {
     await reverseInvestmentReductionForTransaction(id, database);
   }

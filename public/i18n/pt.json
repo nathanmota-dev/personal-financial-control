@@ -2566,6 +2566,8 @@
         "Caixinhas arquivadas não podem receber alocações.",
         "Uma caixinha só pode ser arquivada quando não tiver saldo alocado.",
         "Altere pelo menos um campo da meta.",
+        "Uma conta com lançamentos não pode virar cartão de crédito.",
+        "Lançamentos comuns não podem usar uma conta de cartão de crédito. Registre uma compra no cartão.",
         "Não é possível usar uma conta arquivada.",
         "Não é possível usar um cartão arquivado.",
         "Não é possível usar uma categoria arquivada.",

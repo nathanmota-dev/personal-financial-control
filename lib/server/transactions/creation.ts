@@ -71,9 +71,9 @@ export async function applyReductionIfEffective(
 export async function createSingleTransactionInTransaction(
   database: TransactionDbTransaction,
   values: TransactionValues,
-  options: { externallyTracked?: boolean } = {}
+  options: { externallyTracked?: boolean; recurringOccurrence?: boolean } = {}
 ) {
-  await validateTransactionDependencies(values, database);
+  await validateTransactionDependencies(values, database, { allowCreditAccount: options.recurringOccurrence });
   // An externally tracked movement is already reflected in the positions the provider reports,
   // so marking it as part of the checkpoint keeps it from reducing a holding a second time.
   const isIncludedInInvestmentCheckpoint = options.externallyTracked || await investmentCheckpointFlag(

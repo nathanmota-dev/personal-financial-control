@@ -9,6 +9,7 @@ import { NextResponse } from "next/server";
 import { getFinanceDatabase } from "@/lib/db";
 import { accounts } from "@/lib/db/schema";
 import { createAccount } from "@/lib/server/accounts";
+import { assertNonCreditAccount } from "@/lib/server/transactions/account-rules";
 
 async function handlePOST(request: Request) {
   const denied = await apiGuard(request);
@@ -21,6 +22,9 @@ async function handlePOST(request: Request) {
     let account = await db.query.accounts.findFirst({
       where: eq(accounts.name, payload.context.accountName),
     });
+
+    // Checked before any write, so a refused import leaves no account or category behind.
+    assertNonCreditAccount({ type: account?.type ?? payload.context.accountType });
 
     if (!account) {
       account = await createAccount(

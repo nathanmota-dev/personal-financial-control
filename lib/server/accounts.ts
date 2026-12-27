@@ -162,6 +162,11 @@ export async function updateAccount(input: z.input<typeof updateAccountSchema>, 
     creditDueDay: values.creditDueDay ?? existing.creditDueDay ?? undefined,
   });
 
+  if (normalized.type === "credit" && existing.type !== "credit") {
+    const transaction = await db.query.transactions.findFirst({ where: eq(transactions.accountId, id), columns: { id: true } });
+    invariant(!transaction, "ACCOUNT_HAS_TRANSACTIONS", "An account with transactions cannot become a credit card.");
+  }
+
   const [account] = await db
     .update(accounts)
     .set({

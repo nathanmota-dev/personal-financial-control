@@ -2566,6 +2566,8 @@
         "Archived purposes cannot receive allocations.",
         "A purpose can only be archived when it has no allocated balance.",
         "At least one goal field must be updated.",
+        "An account with transactions cannot become a credit card.",
+        "Common transactions cannot use a credit card account. Record a card purchase instead.",
         "Cannot use an archived account.",
         "Cannot use an archived card account.",
         "Cannot use an archived category.",
