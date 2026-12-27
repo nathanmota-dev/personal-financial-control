@@ -13,7 +13,7 @@ import { calculatePredictability, resolveCycle } from "@/lib/predictability";
 import { buildDateInMonth } from "@/lib/utils/finance-month";
 import { and, gte, inArray, lte } from "drizzle-orm";
 import { resolveProjectionAccounts } from "./projected-balance/accounts";
-import { listCreditCardEvents } from "./projected-balance/commitments";
+import { listCreditCardEvents } from "./projected-balance/card-invoices";
 import { resolveDb } from "./projected-balance/filters";
 import { listRecurringEvents } from "./projected-balance/recurring";
 import { listSettlementTransactionIds } from "./transactions/settlement-ids";
@@ -112,7 +112,8 @@ export async function getPredictability(
   const cycle = resolveCycle(anchorDay, reference);
   const [recurringEvents, creditCardEvents, expenses] = await Promise.all([
     listRecurringEvents(db, cycle.start, cycle.end, selectedAccounts, true, { includeMaterialized: true }),
-    listCreditCardEvents(db, cycle.start, cycle.end, selectedCreditAccounts),
+    // Bill payments are not daily expenses, so a paid invoice must stay in the budget or its money would look available.
+    listCreditCardEvents(db, cycle.start, cycle.end, selectedCreditAccounts, { fullCost: true }),
     listPredictabilityExpenses(db, cycle, selectedAccounts),
   ]);
   const budgetItems = [...recurringEvents, ...creditCardEvents]

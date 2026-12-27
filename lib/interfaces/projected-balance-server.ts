@@ -1,5 +1,7 @@
 import type {
 accounts,
+creditCardBillPayments,
+creditCardBills,
 recurringTemplates,
 transactions,
 transfers,
@@ -25,6 +27,21 @@ export type ProjectedBalanceRecurringTemplateRow =
 export type ProjectedBalanceTransferRow = typeof transfers.$inferSelect & {
   fromAccount: ProjectedBalanceAccountRow | null;
   toAccount: ProjectedBalanceAccountRow | null;
+};
+
+export type ProjectedBalanceCardBillRow = typeof creditCardBills.$inferSelect & {
+  payments: Array<
+    typeof creditCardBillPayments.$inferSelect & { transaction: typeof transactions.$inferSelect }
+  >;
+};
+
+export type ProjectedInvoice = {
+  accountId: string;
+  month: string;
+  dueDate: string;
+  amountCents: number;
+  /** Purchases behind an estimate; a stored bill has none. */
+  entryCount?: number;
 };
 
 export type ProjectedBalanceRequest = {
