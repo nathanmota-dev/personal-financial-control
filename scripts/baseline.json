@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 12496,
-          "total": 13748
+          "covered": 12516,
+          "total": 13768
         },
         "statements": {
-          "covered": 14397,
-          "total": 15942
+          "covered": 14427,
+          "total": 15972
         },
         "functions": {
-          "covered": 4652,
-          "total": 5264
+          "covered": 4661,
+          "total": 5273
         },
         "branches": {
-          "covered": 9332,
-          "total": 11213
+          "covered": 9346,
+          "total": 11227
         }
       },
       "coverageFileCount": 1384,
       "duplication": {
-        "totalLines": 61329,
+        "totalLines": 61372,
         "duplicatedLines": 367,
         "fragments": 41
       },
@@ -802,7 +802,7 @@
         "lib/database-sync-context.ts": 6,
         "lib/day-of-month.ts": 20,
         "lib/db/content-indexes.ts": 24,
-        "lib/db/content-persistence.ts": 97,
+        "lib/db/content-persistence.ts": 100,
         "lib/db/content-query.ts": 114,
         "lib/db/encrypted-content.ts": 18,
         "lib/db/encrypted-money.ts": 2,
@@ -810,10 +810,10 @@
         "lib/db/index.ts": 136,
         "lib/db/keep-alive-fetch.ts": 22,
         "lib/db/migrate.ts": 61,
-        "lib/db/replica-client.ts": 87,
+        "lib/db/replica-client.ts": 111,
         "lib/db/replica-errors.ts": 23,
         "lib/db/replica-lock.ts": 29,
-        "lib/db/replica.ts": 102,
+        "lib/db/replica.ts": 118,
         "lib/db/schema/accounts.ts": 52,
         "lib/db/schema/ai.ts": 19,
         "lib/db/schema/budgets.ts": 17,
@@ -951,7 +951,7 @@
         "lib/interfaces/dashboard-housing.ts": 35,
         "lib/interfaces/dashboard-investments.ts": 26,
         "lib/interfaces/dashboard.ts": 116,
-        "lib/interfaces/database-replica.ts": 38,
+        "lib/interfaces/database-replica.ts": 40,
         "lib/interfaces/database.ts": 9,
         "lib/interfaces/date-pickers.ts": 53,
         "lib/interfaces/day-detail.ts": 32,
@@ -20926,162 +20926,155 @@
         {
           "file": "lib/db/content-persistence.ts",
           "name": "stripContentIndexes",
-          "startLine": 8,
-          "endLine": 12,
+          "startLine": 9,
+          "endLine": 13,
           "lines": 5
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 11,
-          "endLine": 11,
+          "startLine": 12,
+          "endLine": 12,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 11,
-          "endLine": 11,
+          "startLine": 12,
+          "endLine": 12,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "protectContentPersistence",
-          "startLine": 13,
-          "endLine": 97,
-          "lines": 85
+          "startLine": 14,
+          "endLine": 100,
+          "lines": 87
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "ready",
-          "startLine": 18,
-          "endLine": 23,
+          "startLine": 19,
+          "endLine": 24,
           "lines": 6
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "get",
-          "startLine": 25,
-          "endLine": 31,
+          "startLine": 26,
+          "endLine": 32,
           "lines": 7
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "findMany",
-          "startLine": 28,
-          "endLine": 28,
-          "lines": 1
-        },
-        {
-          "file": "lib/db/content-persistence.ts",
-          "name": "findFirst",
           "startLine": 29,
           "endLine": 29,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "mutation",
-          "startLine": 32,
-          "endLine": 88,
-          "lines": 57
-        },
-        {
-          "file": "lib/db/content-persistence.ts",
-          "name": "values",
-          "startLine": 35,
-          "endLine": 35,
+          "name": "findFirst",
+          "startLine": 30,
+          "endLine": 30,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "set",
+          "name": "mutation",
+          "startLine": 33,
+          "endLine": 91,
+          "lines": 59
+        },
+        {
+          "file": "lib/db/content-persistence.ts",
+          "name": "values",
           "startLine": 36,
           "endLine": 36,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "where",
+          "name": "set",
           "startLine": 37,
           "endLine": 37,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "returning",
+          "name": "where",
           "startLine": 38,
           "endLine": 38,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "onConflictDoNothing",
+          "name": "returning",
           "startLine": 39,
           "endLine": 39,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "onConflictDoUpdate",
+          "name": "onConflictDoNothing",
           "startLine": 40,
           "endLine": 40,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "then",
+          "name": "onConflictDoUpdate",
           "startLine": 41,
           "endLine": 41,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
+          "name": "then",
+          "startLine": 42,
+          "endLine": 42,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/content-persistence.ts",
           "name": "targetColumn",
-          "startLine": 43,
-          "endLine": 43,
+          "startLine": 44,
+          "endLine": 44,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 43,
-          "endLine": 43,
+          "startLine": 44,
+          "endLine": 44,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "execute",
-          "startLine": 44,
-          "endLine": 86,
-          "lines": 43
+          "startLine": 45,
+          "endLine": 89,
+          "lines": 45
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 46,
-          "endLine": 46,
+          "startLine": 47,
+          "endLine": 47,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "run",
-          "startLine": 48,
+          "startLine": 49,
           "endLine": 84,
-          "lines": 37
+          "lines": 36
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 50,
-          "endLine": 50,
-          "lines": 1
-        },
-        {
-          "file": "lib/db/content-persistence.ts",
-          "name": "anonymous",
-          "startLine": 62,
-          "endLine": 62,
+          "startLine": 51,
+          "endLine": 51,
           "lines": 1
         },
         {
@@ -21094,50 +21087,64 @@
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 72,
-          "endLine": 72,
+          "startLine": 64,
+          "endLine": 64,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 76,
-          "endLine": 76,
+          "startLine": 73,
+          "endLine": 73,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "get",
-          "startLine": 89,
-          "endLine": 96,
+          "name": "anonymous",
+          "startLine": 75,
+          "endLine": 82,
           "lines": 8
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 91,
-          "endLine": 91,
+          "startLine": 77,
+          "endLine": 77,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
-          "name": "anonymous",
+          "name": "get",
           "startLine": 92,
-          "endLine": 92,
+          "endLine": 99,
+          "lines": 8
+        },
+        {
+          "file": "lib/db/content-persistence.ts",
+          "name": "anonymous",
+          "startLine": 94,
+          "endLine": 94,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 93,
-          "endLine": 93,
+          "startLine": 95,
+          "endLine": 95,
           "lines": 1
         },
         {
           "file": "lib/db/content-persistence.ts",
           "name": "anonymous",
-          "startLine": 93,
-          "endLine": 93,
+          "startLine": 96,
+          "endLine": 96,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/content-persistence.ts",
+          "name": "anonymous",
+          "startLine": 96,
+          "endLine": 96,
           "lines": 1
         },
         {
@@ -21520,247 +21527,289 @@
         },
         {
           "file": "lib/db/replica-client.ts",
-          "name": "serializeReplicaClient",
+          "name": "changed",
           "startLine": 10,
-          "endLine": 52,
-          "lines": 43
+          "endLine": 12,
+          "lines": 3
+        },
+        {
+          "file": "lib/db/replica-client.ts",
+          "name": "anonymous",
+          "startLine": 11,
+          "endLine": 11,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/replica-client.ts",
+          "name": "serializeReplicaClient",
+          "startLine": 18,
+          "endLine": 68,
+          "lines": 51
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "acquire",
-          "startLine": 12,
-          "endLine": 18,
+          "startLine": 20,
+          "endLine": 26,
           "lines": 7
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 15,
-          "endLine": 15,
+          "startLine": 23,
+          "endLine": 23,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "exclusive",
-          "startLine": 19,
-          "endLine": 22,
+          "startLine": 27,
+          "endLine": 30,
           "lines": 4
         },
         {
           "file": "lib/db/replica-client.ts",
-          "name": "perform",
-          "startLine": 23,
-          "endLine": 29,
-          "lines": 7
+          "name": "write",
+          "startLine": 31,
+          "endLine": 39,
+          "lines": 9
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 25,
-          "endLine": 28,
-          "lines": 4
+          "startLine": 33,
+          "endLine": 38,
+          "lines": 6
+        },
+        {
+          "file": "lib/db/replica-client.ts",
+          "name": "execute",
+          "startLine": 40,
+          "endLine": 42,
+          "lines": 3
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "closed",
-          "startLine": 31,
-          "endLine": 31,
+          "startLine": 44,
+          "endLine": 44,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "execute",
-          "startLine": 33,
-          "endLine": 33,
+          "startLine": 47,
+          "endLine": 49,
+          "lines": 3
+        },
+        {
+          "file": "lib/db/replica-client.ts",
+          "name": "anonymous",
+          "startLine": 48,
+          "endLine": 48,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 33,
-          "endLine": 33,
+          "startLine": 49,
+          "endLine": 49,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/replica-client.ts",
+          "name": "anonymous",
+          "startLine": 49,
+          "endLine": 49,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "batch",
-          "startLine": 34,
-          "endLine": 34,
+          "startLine": 50,
+          "endLine": 50,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 34,
-          "endLine": 34,
+          "startLine": 50,
+          "endLine": 50,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "executeMultiple",
-          "startLine": 35,
-          "endLine": 35,
+          "startLine": 51,
+          "endLine": 51,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 35,
-          "endLine": 35,
+          "startLine": 51,
+          "endLine": 51,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/replica-client.ts",
+          "name": "anonymous",
+          "startLine": 51,
+          "endLine": 51,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "migrate",
-          "startLine": 37,
-          "endLine": 37,
+          "startLine": 53,
+          "endLine": 53,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "sync",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 54,
+          "endLine": 54,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 54,
+          "endLine": 54,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "reconnect",
-          "startLine": 39,
-          "endLine": 39,
+          "startLine": 55,
+          "endLine": 55,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 39,
-          "endLine": 39,
+          "startLine": 55,
+          "endLine": 55,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "close",
-          "startLine": 40,
-          "endLine": 40,
+          "startLine": 56,
+          "endLine": 56,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "transaction",
-          "startLine": 41,
-          "endLine": 49,
+          "startLine": 57,
+          "endLine": 65,
           "lines": 9
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 46,
-          "endLine": 46,
+          "startLine": 62,
+          "endLine": 62,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "translateFailure",
-          "startLine": 54,
-          "endLine": 61,
+          "startLine": 70,
+          "endLine": 77,
           "lines": 8
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "serializedTransaction",
-          "startLine": 63,
-          "endLine": 87,
-          "lines": 25
+          "startLine": 79,
+          "endLine": 111,
+          "lines": 33
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "end",
-          "startLine": 65,
-          "endLine": 73,
-          "lines": 9
+          "startLine": 82,
+          "endLine": 89,
+          "lines": 8
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 69,
-          "endLine": 69,
+          "startLine": 86,
+          "endLine": 86,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "closed",
-          "startLine": 75,
-          "endLine": 75,
+          "startLine": 91,
+          "endLine": 91,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "execute",
-          "startLine": 76,
-          "endLine": 76,
-          "lines": 1
+          "startLine": 92,
+          "endLine": 96,
+          "lines": 5
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 76,
-          "endLine": 76,
+          "startLine": 93,
+          "endLine": 93,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "batch",
-          "startLine": 77,
-          "endLine": 77,
-          "lines": 1
+          "startLine": 97,
+          "endLine": 101,
+          "lines": 5
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 77,
-          "endLine": 77,
+          "startLine": 98,
+          "endLine": 98,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "executeMultiple",
-          "startLine": 78,
-          "endLine": 78,
+          "startLine": 102,
+          "endLine": 102,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "anonymous",
-          "startLine": 78,
-          "endLine": 78,
+          "startLine": 102,
+          "endLine": 102,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "commit",
-          "startLine": 79,
-          "endLine": 79,
+          "startLine": 103,
+          "endLine": 103,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "rollback",
-          "startLine": 80,
-          "endLine": 80,
+          "startLine": 104,
+          "endLine": 104,
           "lines": 1
         },
         {
           "file": "lib/db/replica-client.ts",
           "name": "close",
-          "startLine": 81,
-          "endLine": 85,
+          "startLine": 105,
+          "endLine": 109,
           "lines": 5
         },
         {
@@ -21801,113 +21850,127 @@
         {
           "file": "lib/db/replica.ts",
           "name": "verifySchema",
-          "startLine": 14,
-          "endLine": 20,
+          "startLine": 18,
+          "endLine": 24,
           "lines": 7
         },
         {
           "file": "lib/db/replica.ts",
           "name": "openReplica",
-          "startLine": 22,
-          "endLine": 74,
-          "lines": 53
+          "startLine": 26,
+          "endLine": 90,
+          "lines": 65
         },
         {
           "file": "lib/db/replica.ts",
           "name": "failed",
-          "startLine": 34,
-          "endLine": 34,
+          "startLine": 40,
+          "endLine": 40,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "assertWritable",
-          "startLine": 35,
-          "endLine": 35,
+          "startLine": 41,
+          "endLine": 41,
+          "lines": 1
+        },
+        {
+          "file": "lib/db/replica.ts",
+          "name": "afterWrite",
+          "startLine": 43,
+          "endLine": 51,
+          "lines": 9
+        },
+        {
+          "file": "lib/db/replica.ts",
+          "name": "anonymous",
+          "startLine": 48,
+          "endLine": 48,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "beforeWrite",
-          "startLine": 38,
-          "endLine": 42,
+          "startLine": 54,
+          "endLine": 58,
           "lines": 5
         },
         {
           "file": "lib/db/replica.ts",
           "name": "snapshot",
-          "startLine": 44,
-          "endLine": 44,
+          "startLine": 60,
+          "endLine": 60,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "sync",
-          "startLine": 45,
-          "endLine": 60,
+          "startLine": 61,
+          "endLine": 76,
           "lines": 16
         },
         {
           "file": "lib/db/replica.ts",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 58,
+          "startLine": 65,
+          "endLine": 74,
           "lines": 10
         },
         {
           "file": "lib/db/replica.ts",
           "name": "anonymous",
-          "startLine": 58,
-          "endLine": 58,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "anonymous",
-          "startLine": 63,
-          "endLine": 63,
+          "startLine": 79,
+          "endLine": 79,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "anonymous",
-          "startLine": 63,
-          "endLine": 63,
+          "startLine": 79,
+          "endLine": 79,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "close",
-          "startLine": 65,
-          "endLine": 71,
+          "startLine": 81,
+          "endLine": 87,
           "lines": 7
         },
         {
           "file": "lib/db/replica.ts",
           "name": "getReplicaRuntime",
-          "startLine": 76,
-          "endLine": 88,
+          "startLine": 92,
+          "endLine": 104,
           "lines": 13
         },
         {
           "file": "lib/db/replica.ts",
           "name": "anonymous",
-          "startLine": 84,
-          "endLine": 84,
+          "startLine": 100,
+          "endLine": 100,
           "lines": 1
         },
         {
           "file": "lib/db/replica.ts",
           "name": "getDatabaseSyncStatus",
-          "startLine": 90,
-          "endLine": 95,
+          "startLine": 106,
+          "endLine": 111,
           "lines": 6
         },
         {
           "file": "lib/db/replica.ts",
           "name": "synchronizeDatabase",
-          "startLine": 97,
-          "endLine": 102,
+          "startLine": 113,
+          "endLine": 118,
           "lines": 6
         },
         {
@@ -38302,33 +38365,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 12496,
-      "total": 13748
+      "covered": 12516,
+      "total": 13768
     },
     "statements": {
-      "covered": 14397,
-      "total": 15942
+      "covered": 14427,
+      "total": 15972
     },
     "functions": {
-      "covered": 4652,
-      "total": 5264
+      "covered": 4661,
+      "total": 5273
     },
     "branches": {
-      "covered": 9332,
-      "total": 11213
+      "covered": 9346,
+      "total": 11227
     }
   },
   "duplication": {
-    "totalLines": 61329,
+    "totalLines": 61372,
     "duplicatedLines": 367,
     "fragments": 41
   },
-  "headSha": "df54132bcc53d771b19601f79e1e595f7911fd68",
-  "runId": "52156207690",
+  "headSha": "78cbd28fbb4827e74f6cc5e5f3f40fb7bdd6a295",
+  "runId": "52164751532",
   "runAttempt": "1",
   "source": {
-    "commit": "df54132bcc53d771b19601f79e1e595f7911fd68",
-    "runId": "52156207690",
+    "commit": "78cbd28fbb4827e74f6cc5e5f3f40fb7bdd6a295",
+    "runId": "52164751532",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
