@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 12450,
-          "total": 13708
+          "covered": 12482,
+          "total": 13734
         },
         "statements": {
-          "covered": 14339,
-          "total": 15890
+          "covered": 14378,
+          "total": 15923
         },
         "functions": {
-          "covered": 4627,
-          "total": 5240
+          "covered": 4648,
+          "total": 5260
         },
         "branches": {
-          "covered": 9286,
-          "total": 11170
+          "covered": 9322,
+          "total": 11203
         }
       },
-      "coverageFileCount": 1379,
+      "coverageFileCount": 1383,
       "duplication": {
-        "totalLines": 61154,
+        "totalLines": 61291,
         "duplicatedLines": 367,
         "fragments": 41
       },
@@ -86,7 +86,7 @@
         "app/(finance)/settings/page.tsx": 41,
         "app/(finance)/transactions/loading.tsx": 1,
         "app/(finance)/transactions/page.tsx": 93,
-        "app/actions/finance/accounts-transactions.ts": 78,
+        "app/actions/finance/accounts-transactions.ts": 76,
         "app/actions/finance/action-runtime.ts": 82,
         "app/actions/finance/budgets.ts": 18,
         "app/actions/finance/credit-recurring.ts": 90,
@@ -218,6 +218,7 @@
         "components/finance/category-markers/option-label.tsx": 18,
         "components/finance/category-markers/provider.tsx": 13,
         "components/finance/category-spending-charts.tsx": 8,
+        "components/finance/category-split-notice.tsx": 18,
         "components/finance/chat/chat-composer.tsx": 44,
         "components/finance/chat/chat-context.ts": 13,
         "components/finance/chat/chat-dock.tsx": 32,
@@ -608,8 +609,8 @@
         "components/finance/settings/settings-reserve-panel.tsx": 26,
         "components/finance/settings-view.tsx": 112,
         "components/finance/setup-dialogs-account-setup-dialog-dialog-content1.tsx": 118,
-        "components/finance/setup-dialogs-category-setup-dialog-content.tsx": 65,
-        "components/finance/setup-dialogs.tsx": 211,
+        "components/finance/setup-dialogs-category-setup-dialog-content.tsx": 75,
+        "components/finance/setup-dialogs.tsx": 215,
         "components/finance/sidebar-footer.tsx": 43,
         "components/finance/sidebar-navigation-links.tsx": 102,
         "components/finance/sidebar-navigation.tsx": 57,
@@ -776,6 +777,7 @@
         "lib/calculators-catalog.ts": 29,
         "lib/category-catalog.ts": 138,
         "lib/category-defaults.ts": 81,
+        "lib/category-groups.ts": 16,
         "lib/category-markers.ts": 63,
         "lib/category-spending.ts": 34,
         "lib/chat/capture-mcp-tools.ts": 26,
@@ -989,7 +991,7 @@
         "lib/interfaces/pluggy.ts": 242,
         "lib/interfaces/predictability.ts": 137,
         "lib/interfaces/profile.ts": 10,
-        "lib/interfaces/projected-balance-server.ts": 54,
+        "lib/interfaces/projected-balance-server.ts": 71,
         "lib/interfaces/projected-balance.ts": 113,
         "lib/interfaces/recurring-occurrences.ts": 79,
         "lib/interfaces/recurring.ts": 152,
@@ -1152,7 +1154,8 @@
         "lib/server/benchmarks.ts": 86,
         "lib/server/brapi.ts": 83,
         "lib/server/budgets.ts": 79,
-        "lib/server/categories.ts": 137,
+        "lib/server/categories.ts": 128,
+        "lib/server/category-usage.ts": 41,
         "lib/server/credit-card/expenses.ts": 85,
         "lib/server/credit-card/invoice-digest.ts": 32,
         "lib/server/credit-card/limits.ts": 37,
@@ -1279,11 +1282,12 @@
         "lib/server/pluggy/steps/sync-investment-positions.ts": 142,
         "lib/server/pluggy/sync-runs.ts": 55,
         "lib/server/pluggy/sync.ts": 229,
-        "lib/server/predictability.ts": 123,
+        "lib/server/predictability.ts": 124,
         "lib/server/projected-balance/accounts.ts": 135,
-        "lib/server/projected-balance/commitments.ts": 141,
+        "lib/server/projected-balance/card-invoices.ts": 129,
+        "lib/server/projected-balance/commitments.ts": 69,
         "lib/server/projected-balance/filters.ts": 187,
-        "lib/server/projected-balance/overview.ts": 156,
+        "lib/server/projected-balance/overview.ts": 157,
         "lib/server/projected-balance/recurring.ts": 110,
         "lib/server/projected-balance/transactions.ts": 138,
         "lib/server/projected-balance.ts": 2,
@@ -1791,63 +1795,70 @@
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "updateCategoryAction",
           "startLine": 42,
-          "endLine": 47,
-          "lines": 6
+          "endLine": 45,
+          "lines": 4
+        },
+        {
+          "file": "app/actions/finance/accounts-transactions.ts",
+          "name": "anonymous",
+          "startLine": 44,
+          "endLine": 44,
+          "lines": 1
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "archiveCategoryAction",
-          "startLine": 49,
-          "endLine": 54,
+          "startLine": 47,
+          "endLine": 52,
           "lines": 6
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "deleteCategoryAction",
-          "startLine": 56,
-          "endLine": 60,
+          "startLine": 54,
+          "endLine": 58,
           "lines": 5
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "createTransactionAction",
-          "startLine": 62,
-          "endLine": 65,
+          "startLine": 60,
+          "endLine": 63,
           "lines": 4
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "anonymous",
-          "startLine": 64,
-          "endLine": 64,
+          "startLine": 62,
+          "endLine": 62,
           "lines": 1
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "updateTransactionAction",
-          "startLine": 67,
-          "endLine": 70,
+          "startLine": 65,
+          "endLine": 68,
           "lines": 4
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "anonymous",
-          "startLine": 69,
-          "endLine": 69,
+          "startLine": 67,
+          "endLine": 67,
           "lines": 1
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "deleteTransactionAction",
-          "startLine": 72,
-          "endLine": 78,
+          "startLine": 70,
+          "endLine": 76,
           "lines": 7
         },
         {
           "file": "app/actions/finance/accounts-transactions.ts",
           "name": "anonymous",
-          "startLine": 74,
-          "endLine": 77,
+          "startLine": 72,
+          "endLine": 75,
           "lines": 4
         },
         {
@@ -4760,6 +4771,20 @@
           "name": "CategorySpendingCharts",
           "startLine": 6,
           "endLine": 8,
+          "lines": 3
+        },
+        {
+          "file": "components/finance/category-split-notice.tsx",
+          "name": "CategorySplitNotice",
+          "startLine": 6,
+          "endLine": 18,
+          "lines": 13
+        },
+        {
+          "file": "components/finance/category-split-notice.tsx",
+          "name": "anonymous",
+          "startLine": 9,
+          "endLine": 11,
           "lines": 3
         },
         {
@@ -13851,22 +13876,29 @@
         {
           "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
           "name": "CategorySetupDialogContent",
-          "startLine": 17,
-          "endLine": 65,
-          "lines": 49
+          "startLine": 19,
+          "endLine": 75,
+          "lines": 57
         },
         {
           "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
           "name": "anonymous",
-          "startLine": 36,
-          "endLine": 36,
+          "startLine": 31,
+          "endLine": 34,
+          "lines": 4
+        },
+        {
+          "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
+          "name": "anonymous",
+          "startLine": 45,
+          "endLine": 45,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs-category-setup-dialog-content.tsx",
           "name": "anonymous",
-          "startLine": 40,
-          "endLine": 40,
+          "startLine": 49,
+          "endLine": 49,
           "lines": 1
         },
         {
@@ -13894,8 +13926,8 @@
           "file": "components/finance/setup-dialogs.tsx",
           "name": "CategorySetupDialog",
           "startLine": 112,
-          "endLine": 184,
-          "lines": 73
+          "endLine": 188,
+          "lines": 77
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
@@ -13915,28 +13947,28 @@
           "file": "components/finance/setup-dialogs.tsx",
           "name": "onSubmit",
           "startLine": 140,
-          "endLine": 161,
-          "lines": 22
+          "endLine": 165,
+          "lines": 26
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "anonymous",
-          "startLine": 180,
-          "endLine": 180,
+          "startLine": 184,
+          "endLine": 184,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "anonymous",
-          "startLine": 180,
-          "endLine": 180,
+          "startLine": 184,
+          "endLine": 184,
           "lines": 1
         },
         {
           "file": "components/finance/setup-dialogs.tsx",
           "name": "SetupCallout",
-          "startLine": 186,
-          "endLine": 211,
+          "startLine": 190,
+          "endLine": 215,
           "lines": 26
         },
         {
@@ -19741,6 +19773,27 @@
           "startLine": 68,
           "endLine": 81,
           "lines": 14
+        },
+        {
+          "file": "lib/category-groups.ts",
+          "name": "categoryKind",
+          "startLine": 4,
+          "endLine": 6,
+          "lines": 3
+        },
+        {
+          "file": "lib/category-groups.ts",
+          "name": "changesCategoryKind",
+          "startLine": 9,
+          "endLine": 11,
+          "lines": 3
+        },
+        {
+          "file": "lib/category-groups.ts",
+          "name": "changesExpenseSplit",
+          "startLine": 14,
+          "endLine": 16,
+          "lines": 3
         },
         {
           "file": "lib/category-markers.ts",
@@ -26150,72 +26203,93 @@
         {
           "file": "lib/server/categories.ts",
           "name": "anonymous",
-          "startLine": 15,
-          "endLine": 15,
+          "startLine": 17,
+          "endLine": 17,
           "lines": 1
         },
         {
           "file": "lib/server/categories.ts",
           "name": "resolveDb",
-          "startLine": 22,
-          "endLine": 24,
+          "startLine": 24,
+          "endLine": 26,
           "lines": 3
         },
         {
           "file": "lib/server/categories.ts",
           "name": "createCategory",
-          "startLine": 26,
-          "endLine": 52,
+          "startLine": 28,
+          "endLine": 54,
           "lines": 27
         },
         {
           "file": "lib/server/categories.ts",
           "name": "anonymous",
-          "startLine": 37,
-          "endLine": 37,
+          "startLine": 39,
+          "endLine": 39,
           "lines": 1
         },
         {
           "file": "lib/server/categories.ts",
           "name": "listCategories",
-          "startLine": 54,
-          "endLine": 65,
+          "startLine": 56,
+          "endLine": 67,
           "lines": 12
         },
         {
           "file": "lib/server/categories.ts",
           "name": "orderBy",
-          "startLine": 61,
-          "endLine": 61,
+          "startLine": 63,
+          "endLine": 63,
           "lines": 1
         },
         {
           "file": "lib/server/categories.ts",
           "name": "getCategoryById",
-          "startLine": 67,
-          "endLine": 76,
+          "startLine": 69,
+          "endLine": 78,
           "lines": 10
         },
         {
           "file": "lib/server/categories.ts",
           "name": "updateCategory",
-          "startLine": 78,
-          "endLine": 93,
-          "lines": 16
+          "startLine": 80,
+          "endLine": 98,
+          "lines": 19
+        },
+        {
+          "file": "lib/server/categories.ts",
+          "name": "anonymous",
+          "startLine": 84,
+          "endLine": 97,
+          "lines": 14
         },
         {
           "file": "lib/server/categories.ts",
           "name": "archiveCategory",
-          "startLine": 95,
-          "endLine": 109,
+          "startLine": 100,
+          "endLine": 114,
           "lines": 15
         },
         {
           "file": "lib/server/categories.ts",
           "name": "deleteCategory",
-          "startLine": 111,
-          "endLine": 137,
-          "lines": 27
+          "startLine": 116,
+          "endLine": 128,
+          "lines": 13
+        },
+        {
+          "file": "lib/server/category-usage.ts",
+          "name": "isCategoryInUse",
+          "startLine": 13,
+          "endLine": 23,
+          "lines": 11
+        },
+        {
+          "file": "lib/server/category-usage.ts",
+          "name": "assertCategoryGroupChange",
+          "startLine": 28,
+          "endLine": 41,
+          "lines": 14
         },
         {
           "file": "lib/server/credit-card/expenses.ts",
@@ -34544,14 +34618,14 @@
           "file": "lib/server/predictability.ts",
           "name": "getPredictability",
           "startLine": 104,
-          "endLine": 123,
-          "lines": 20
+          "endLine": 124,
+          "lines": 21
         },
         {
           "file": "lib/server/predictability.ts",
           "name": "anonymous",
-          "startLine": 120,
-          "endLine": 120,
+          "startLine": 121,
+          "endLine": 121,
           "lines": 1
         },
         {
@@ -34653,38 +34727,108 @@
           "lines": 18
         },
         {
-          "file": "lib/server/projected-balance/commitments.ts",
-          "name": "listCreditCardEvents",
-          "startLine": 16,
-          "endLine": 83,
-          "lines": 68
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "invoiceKey",
+          "startLine": 14,
+          "endLine": 14,
+          "lines": 1
         },
         {
-          "file": "lib/server/projected-balance/commitments.ts",
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "outstandingCents",
+          "startLine": 21,
+          "endLine": 36,
+          "lines": 16
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
           "name": "anonymous",
-          "startLine": 26,
+          "startLine": 22,
+          "endLine": 22,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "anonymous",
+          "startLine": 24,
           "endLine": 26,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "total",
+          "startLine": 28,
+          "endLine": 29,
+          "lines": 2
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "anonymous",
+          "startLine": 29,
+          "endLine": 29,
           "lines": 1
         },
         {
-          "file": "lib/server/projected-balance/commitments.ts",
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "estimateInvoices",
+          "startLine": 38,
+          "endLine": 68,
+          "lines": 31
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "listCreditCardEvents",
+          "startLine": 76,
+          "endLine": 129,
+          "lines": 54
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
           "name": "anonymous",
-          "startLine": 28,
-          "endLine": 28,
+          "startLine": 87,
+          "endLine": 87,
           "lines": 1
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "anonymous",
+          "startLine": 93,
+          "endLine": 93,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "anonymous",
+          "startLine": 95,
+          "endLine": 102,
+          "lines": 8
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "anonymous",
+          "startLine": 108,
+          "endLine": 108,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/projected-balance/card-invoices.ts",
+          "name": "anonymous",
+          "startLine": 109,
+          "endLine": 128,
+          "lines": 20
         },
         {
           "file": "lib/server/projected-balance/commitments.ts",
           "name": "listTransferEvents",
-          "startLine": 85,
-          "endLine": 141,
+          "startLine": 13,
+          "endLine": 69,
           "lines": 57
         },
         {
           "file": "lib/server/projected-balance/commitments.ts",
           "name": "anonymous",
-          "startLine": 91,
-          "endLine": 91,
+          "startLine": 19,
+          "endLine": 19,
           "lines": 1
         },
         {
@@ -34781,43 +34925,36 @@
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "findNextTransactionIncomeDate",
-          "startLine": 20,
-          "endLine": 42,
+          "startLine": 21,
+          "endLine": 43,
           "lines": 23
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "anonymous",
-          "startLine": 25,
-          "endLine": 25,
+          "startLine": 26,
+          "endLine": 26,
           "lines": 1
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "orderBy",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 39,
+          "endLine": 39,
           "lines": 1
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "findNextRecurringIncomeDate",
-          "startLine": 44,
-          "endLine": 69,
+          "startLine": 45,
+          "endLine": 70,
           "lines": 26
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "anonymous",
-          "startLine": 49,
-          "endLine": 49,
-          "lines": 1
-        },
-        {
-          "file": "lib/server/projected-balance/overview.ts",
-          "name": "anonymous",
-          "startLine": 66,
-          "endLine": 66,
+          "startLine": 50,
+          "endLine": 50,
           "lines": 1
         },
         {
@@ -34829,37 +34966,44 @@
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
+          "name": "anonymous",
+          "startLine": 68,
+          "endLine": 68,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/projected-balance/overview.ts",
           "name": "resolveEndDate",
-          "startLine": 71,
-          "endLine": 89,
+          "startLine": 72,
+          "endLine": 90,
           "lines": 19
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "anonymous",
-          "startLine": 85,
-          "endLine": 85,
+          "startLine": 86,
+          "endLine": 86,
           "lines": 1
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "getProjectedBalance",
-          "startLine": 91,
-          "endLine": 156,
+          "startLine": 92,
+          "endLine": 157,
           "lines": 66
-        },
-        {
-          "file": "lib/server/projected-balance/overview.ts",
-          "name": "anonymous",
-          "startLine": 147,
-          "endLine": 147,
-          "lines": 1
         },
         {
           "file": "lib/server/projected-balance/overview.ts",
           "name": "anonymous",
           "startLine": 148,
           "endLine": 148,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/projected-balance/overview.ts",
+          "name": "anonymous",
+          "startLine": 149,
+          "endLine": 149,
           "lines": 1
         },
         {
@@ -38129,33 +38273,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 12450,
-      "total": 13708
+      "covered": 12482,
+      "total": 13734
     },
     "statements": {
-      "covered": 14339,
-      "total": 15890
+      "covered": 14378,
+      "total": 15923
     },
     "functions": {
-      "covered": 4627,
-      "total": 5240
+      "covered": 4648,
+      "total": 5260
     },
     "branches": {
-      "covered": 9286,
-      "total": 11170
+      "covered": 9322,
+      "total": 11203
     }
   },
   "duplication": {
-    "totalLines": 61154,
+    "totalLines": 61291,
     "duplicatedLines": 367,
     "fragments": 41
   },
-  "headSha": "61023773d96ee1b2d97886c7ade5e853862e0ce0",
-  "runId": "52049770197",
+  "headSha": "5f5c4e34ba843cd5ef0df3d63d2776d3f44213b1",
+  "runId": "52119680014",
   "runAttempt": "1",
   "source": {
-    "commit": "61023773d96ee1b2d97886c7ade5e853862e0ce0",
-    "runId": "52049770197",
+    "commit": "5f5c4e34ba843cd5ef0df3d63d2776d3f44213b1",
+    "runId": "52119680014",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
