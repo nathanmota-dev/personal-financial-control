@@ -1,3 +1,4 @@
+import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { aggregateDashboardCategories } from "@/lib/dashboard-aggregation";
@@ -5,7 +6,7 @@ import { categories, pluggyAccountLinks, pluggyCategoryRules, pluggyItems } from
 import type { PluggyApi, PluggyRemoteTransaction } from "@/lib/interfaces/pluggy";
 import { PENDING_CATEGORY_NAME } from "@/lib/pending-category";
 import { createAccount } from "@/lib/server/accounts";
-import { archiveCategory, createCategory, deleteCategory, updateCategory } from "@/lib/server/categories";
+import { archiveCategory, createCategory, deleteCategory } from "@/lib/server/categories";
 import { createCreditCardCharge, getCreditCardCharge, updateCreditCardCharge } from "@/lib/server/credit-card";
 import { getMonthlyDashboard } from "@/lib/server/dashboard";
 import { findPendingCategory, getOrCreatePendingCategory } from "@/lib/server/pending-category";
@@ -101,7 +102,8 @@ describe("category rules", () => {
     await upsertCategoryRule(db(), { normalizedDescription: "ARQUIVADA", direction: "expense", categoryId: food });
     await upsertCategoryRule(db(), { normalizedDescription: "REGRUPADA", direction: "expense", categoryId: rent });
     await archiveCategory(food, db());
-    await updateCategory({ id: rent, group: "income" }, db());
+    // The service blocks this change now; databases changed before that can still hold it.
+    await db().update(categories).set({ group: "income" }).where(eq(categories.id, rent));
     expect((await loadCategoryRuleIndex(db())).size).toBe(0);
   });
 

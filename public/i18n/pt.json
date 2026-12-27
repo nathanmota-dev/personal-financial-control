@@ -143,7 +143,10 @@
       "title": "Contas e categorias",
       "description": "Gerencie suas contas, organize categorias e mantenha sua base financeira atualizada.",
       "accountsTab": "Contas",
-      "categoriesTab": "Categorias"
+      "categoriesTab": "Categorias",
+      "categoryGroupInUse": "Esta categoria já está em uso, então não pode mudar entre receita, gasto e investimento. Crie outra categoria para o novo tipo.",
+      "pendingCategoryGroup": "A categoria \"{name}\" guarda lançamentos ainda sem classificação e precisa continuar em Gastos variáveis.",
+      "categorySplitWarning": "Os lançamentos já feitos nesta categoria acompanham a mudança: a divisão entre gastos fixos e variáveis dos meses anteriores também muda."
     },
     "dashboard": {
       "title": "Dashboard",

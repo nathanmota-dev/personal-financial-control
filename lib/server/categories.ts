@@ -4,9 +4,11 @@ import { z } from "zod";
 import { defaultCategories } from "@/lib/category-defaults";
 import type { AppDb } from "@/lib/db";
 import { getFinanceDatabase } from "@/lib/db";
-import { categories,monthlyBudgets,creditCardCharges,pluggyCategoryRules,recurringTemplates,transactions } from "@/lib/db/schema";
+import { categories } from "@/lib/db/schema";
+import { assertCategoryGroupChange,isCategoryInUse } from "@/lib/server/category-usage";
 import { DomainError,invariant } from "@/lib/server/errors";
 import { currentTimestamp,serializeTimestamps } from "@/lib/server/finance";
+import type { TransactionDb } from "@/lib/server/transactions/validation";
 
 const categorySchema = z.object({
   name: z.string().trim().min(1),
@@ -64,8 +66,8 @@ export async function listCategories(
   return rows.map(serializeTimestamps);
 }
 
-export async function getCategoryById(id: string, database?: AppDb) {
-  const db = await resolveDb(database);
+export async function getCategoryById(id: string, database?: TransactionDb) {
+  const db = database ?? await getFinanceDatabase();
   const category = await db.query.categories.findFirst({
     where: eq(categories.id, id),
   });
@@ -78,18 +80,21 @@ export async function getCategoryById(id: string, database?: AppDb) {
 export async function updateCategory(input: z.input<typeof updateCategorySchema>, database?: AppDb) {
   const db = await resolveDb(database);
   const { id, ...values } = updateCategorySchema.parse(input);
-  await getCategoryById(id, db);
 
-  const [category] = await db
-    .update(categories)
-    .set({
-      ...values,
-      updatedAt: currentTimestamp(),
-    })
-    .where(eq(categories.id, id))
-    .returning();
+  return db.transaction(async (tx) => {
+    await assertCategoryGroupChange(tx, await getCategoryById(id, tx), values);
 
-  return serializeTimestamps(category);
+    const [category] = await tx
+      .update(categories)
+      .set({
+        ...values,
+        updatedAt: currentTimestamp(),
+      })
+      .where(eq(categories.id, id))
+      .returning();
+
+    return serializeTimestamps(category);
+  });
 }
 
 export async function archiveCategory(id: string, database?: AppDb) {
@@ -112,21 +117,7 @@ export async function deleteCategory(id: string, database?: AppDb) {
   const db = await resolveDb(database);
   await getCategoryById(id, db);
 
-  const usage = await db.query.transactions.findFirst({
-    where: eq(transactions.categoryId, id),
-  });
-  const recurringUsage = await db.query.recurringTemplates.findFirst({
-    where: eq(recurringTemplates.categoryId, id),
-  });
-  const creditCardUsage = await db.query.creditCardCharges.findFirst({
-    where: eq(creditCardCharges.categoryId, id),
-  });
-
-  const budgetUsage = await db.query.monthlyBudgets.findFirst({ where: eq(monthlyBudgets.categoryId, id) });
-
-  const ruleUsage = await db.query.pluggyCategoryRules.findFirst({ where: eq(pluggyCategoryRules.categoryId, id) });
-
-  if (usage || recurringUsage || creditCardUsage || budgetUsage || ruleUsage) {
+  if (await isCategoryInUse(db, id)) {
     throw new DomainError(
       "CATEGORY_IN_USE",
       "Category cannot be deleted because it is already used in transactions, recurring templates, credit card charges, or import rules."

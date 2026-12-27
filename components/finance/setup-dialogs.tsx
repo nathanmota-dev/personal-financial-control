@@ -146,7 +146,11 @@ export function CategorySetupDialog({
 
     try {
       if (category) {
-        await updateCategoryAction({ id: category.id, ...payload });
+        const result = await updateCategoryAction({ id: category.id, ...payload });
+        if (!result.ok) {
+          toast.error(result.error.message);
+          return;
+        }
         toast.success("Categoria atualizada.");
       } else {
         await createCategoryAction(payload);

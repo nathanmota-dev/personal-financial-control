@@ -143,7 +143,10 @@
       "title": "Accounts and categories",
       "description": "Manage your accounts, organize categories, and keep your financial records up to date.",
       "accountsTab": "Accounts",
-      "categoriesTab": "Categories"
+      "categoriesTab": "Categories",
+      "categoryGroupInUse": "This category is already in use, so it cannot change between income, expense, and investment. Create another category for the new type.",
+      "pendingCategoryGroup": "The \"{name}\" category holds records not categorized yet and must stay in Variable expenses.",
+      "categorySplitWarning": "Records already in this category follow the change: the split between fixed and variable expenses in previous months also changes."
     },
     "dashboard": {
       "title": "Dashboard",
