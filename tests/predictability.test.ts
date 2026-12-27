@@ -135,9 +135,9 @@ describe("predictability data", () => {
       "Tênis",
       "Agendado",
     ]);
-    // The old card purchase reaches the budget through its invoice, never as a daily expense.
-    expect(result.summary).toMatchObject({ creditCardCents: 9000, budgetCents: 301000, spentCents: 35000, remainingCents: 266000 });
-    expect(result.days[0].allowanceCents).toBe(9710);
+    // The card reaches the budget through the statement total of its paid bill, never as a daily expense.
+    expect(result.summary).toMatchObject({ creditCardCents: 12000, budgetCents: 298000, spentCents: 35000, remainingCents: 263000 });
+    expect(result.days[0].allowanceCents).toBe(9613);
     expect(result.days.slice(0, 5).map((day) => day.status)).toEqual(["consumed", "consumed", "consumed", "partial", "free"]);
     expect(result.days[0].expenses[0]).toMatchObject({ accountName: "Main", categoryName: "Groceries" });
   });
