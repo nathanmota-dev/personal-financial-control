@@ -11,8 +11,9 @@ import type {
 import type { CategoryRow } from "@/lib/interfaces/components/settings-view";
 import type { PluggyCategoryRuleDirection, PluggyCategoryRuleTarget } from "@/lib/interfaces/pluggy-category-rules";
 import { isPendingCategory } from "@/lib/pending-category";
+import { FINANCE_TIME_ZONE, financeDayOf, todayDate } from "@/lib/utils/finance-date";
 
-export const pluggyTimeZone = "America/Sao_Paulo";
+export const pluggyTimeZone = FINANCE_TIME_ZONE;
 
 export const pluggyAccountKindLabels: Record<PluggyAccountKind, string> = { bank: "Conta bancária", credit: "Cartão de crédito" };
 export const pluggyRunStatusLabels: Record<PluggySyncRunStatus, string> = {
@@ -109,15 +110,13 @@ export function formatPluggyDateTime(value: string | null) {
   return value ? new Date(value).toLocaleString("pt-BR", { timeZone: pluggyTimeZone }) : "Não informado";
 }
 
-const pluggyDayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: pluggyTimeZone });
-
 /** Calendar day (YYYY-MM-DD) of an instant in Pluggy's time zone. */
 export function pluggyDayOf(date: Date) {
-  return pluggyDayFormat.format(date);
+  return financeDayOf(date);
 }
 
 export function pluggyToday() {
-  return pluggyDayOf(new Date());
+  return todayDate();
 }
 
 /** Keeps saved links visible when Pluggy cannot list the accounts of a connection. */

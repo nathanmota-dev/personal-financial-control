@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import type { YearPickerFieldProps } from "@/lib/interfaces/date-pickers";
 import { cn } from "@/lib/utils";
+import { todayCalendarDate } from "@/lib/utils/finance-date";
 
 import { Button } from "./button";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
@@ -59,7 +60,7 @@ export function YearPickerField({
       >
         <YearGrid
           selectedYear={selectedYear}
-          minYear={minYear ?? new Date().getFullYear()}
+          minYear={minYear ?? todayCalendarDate().getFullYear()}
           maxYear={maxYear}
           onYearSelect={handleYearSelect}
           className="text-content-strong"

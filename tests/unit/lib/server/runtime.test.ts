@@ -13,6 +13,9 @@ it("uses the fixed demo reference and the real clock outside demo", () => {
   vi.stubEnv("DATABASE_URL", "file:test.db");
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2027-01-01T00:00:00Z"));
+  expect(getFinanceToday()).toBe("2026-12-31");
+  expect(getFinanceDefaultMonth()).toBe("2026-12");
+  vi.setSystemTime(new Date("2027-01-01T03:00:00Z"));
   expect(getFinanceToday()).toBe("2027-01-01");
   expect(getFinanceDefaultMonth()).toBe("2027-01");
 });
