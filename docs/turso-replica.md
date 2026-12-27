@@ -22,9 +22,11 @@ No Docker Compose, a URL remota configurada prevalece sobre o padrão SQLite ind
 ## Funcionamento
 
 - Um único cliente e uma inicialização compartilhada por processo atendem páginas, actions e APIs; os objetos Drizzle permanecem em seus respectivos bundles.
-- As consultas não aguardam uma sincronização a cada navegação. Sincronizações periódicas e operações são coordenadas; uma transação mantém a reserva até terminar.
+- As consultas não aguardam uma sincronização a cada navegação. Sincronizações periódicas e gravações são coordenadas; uma transação mantém a reserva até terminar.
 - O app sincroniza a cada 30 segundos, ao voltar à janela e ao recuperar conexão, sem indicador fixo na tela. O intervalo é configurável entre 1 e 86400 segundos.
-- A sincronização com os bancos (Pluggy) usa a conexão remota direta, porque cada gravação pela réplica bloqueia o servidor enquanto espera o Turso. As telas continuam lendo a réplica, que é atualizada quando a sincronização termina.
+- A sincronização com os bancos (Pluggy) usa a conexão remota direta, porque atualizar a réplica a cada gravação bloquearia o servidor várias vezes seguidas. As telas continuam lendo a réplica, que é atualizada quando a sincronização termina.
+- As gravações vão ao Turso por HTTP, com uma requisição por comando ou por grupo de comandos simultâneos. Depois de cada gravação confirmada, a réplica busca a mudança antes de o app responder. As leituras não esperam uma gravação em andamento.
+- Se a busca falhar depois da confirmação, a gravação continua válida e o app fica em modo somente consulta até a próxima sincronização.
 - Mudanças recebidas atualizam a tela e invalidam a memória de geração de recorrências. Atualizações visuais são adiadas enquanto houver um diálogo aberto ou um campo em edição.
 - Se a conexão cair após a inicialização, uma sessão já desbloqueada continua consultando a última réplica disponível. As regras de inatividade e PIN permanecem; um novo login ou desbloqueio exige conexão.
 - Falhas de sincronização deixam o app em modo somente consulta: gravações ficam bloqueadas até uma sincronização bem-sucedida. O gerador de recorrências aguarda a recuperação.

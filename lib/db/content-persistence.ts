@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Adapter preserves Drizzle's public generic API; runtime dispatch uses its table metadata. */
 import { withContentIndexes } from "@/lib/db/content-indexes";
 import { indexedPredicate,matches,parsePredicate } from "@/lib/db/content-query";
+import { replicaError } from "@/lib/db/replica-errors";
 import { createContentQueryProcessors } from "@/lib/server/stages/create-content-query-processors";
 import { eq,getTableColumns,getTableName } from "drizzle-orm";
 import type { SQLiteTable } from "drizzle-orm/sqlite-core";
@@ -70,19 +71,21 @@ export function protectContentPersistence<T extends object>(database: T, insideT
         }
         const predicate = parsePredicate(where);
         const rows = (await db.query[name].findMany({ where: indexedPredicate(predicate, table) })).filter((row: any) => matches(predicate, row));
-        const result = [];
-        for (const row of rows) {
+        // Started together: the remote client sends them in a single request, in this order.
+        const changes = await Promise.all(rows.map(async (row: any) => {
           let statement = operation === "delete" ? db.delete(table) : db.update(table).set(withContentIndexes(table, { ...row, ...values }));
           const primaryKey = Object.entries(columns).find(([, column]) => column.primary);
           if (!primaryKey) throw new Error("Content mutations require a primary key.");
           statement = statement.where(eq(primaryKey[1], row[primaryKey[0]]));
           if (returning) statement = returning === true ? statement.returning() : statement.returning(returning);
-          const changed = await statement;
-          if (returning) result.push(...changed);
-        }
-        return stripContentIndexes(result);
+          return await statement;
+        }));
+        return stripContentIndexes(returning ? changes.flat() : []);
       };
-      return insideTransaction ? run(raw) : raw.transaction(run);
+      if (insideTransaction) return run(raw);
+      if (operation !== "insert") return raw.transaction(run);
+      // An insert is a single statement, already atomic without the extra requests of a transaction.
+      try { return await run(raw); } catch (error) { throw replicaError(error) ?? error; }
     }
     return chain;
   }

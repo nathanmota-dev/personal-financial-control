@@ -19,6 +19,8 @@ export interface ReplicaRuntime {
 export interface ReplicaClientHooks {
   beforeWrite: () => Promise<void>;
   assertWritable: () => void;
+  /** Runs before the next write starts, so whoever saved reads the result from the replica. */
+  afterWrite: () => Promise<void>;
   failed: () => void;
 }
 
