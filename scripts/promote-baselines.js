@@ -9,7 +9,7 @@ const NO_IMPROVEMENT = /^No protected (?:quality metric|performance scenario) im
 function qualityEligibility(baseline, candidate, config) {
   Q.validateBaseline(baseline, config); Q.validateBaseline(candidate, config);
   const current = { ...candidate, coverage: Q.aggregate(candidate.projects) };
-  const comparison = Q.compare(baseline, current, config.qualityMode);
+  const comparison = Q.compare(baseline, current, config.qualityMode, { exactPercentages: true });
   // Size limits are enforced by compare(); growth within them must not freeze the reference.
   const reasons = [...comparison.failures];
   let improved = false;

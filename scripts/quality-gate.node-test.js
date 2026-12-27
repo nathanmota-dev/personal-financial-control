@@ -67,6 +67,29 @@ test("package and cross-package duplication/fragments cannot grow; empty old sca
   const failures = []; Q.compareDuplication(H.duplication(0, 0, 0), H.duplication(0, 100, 0), "all", failures);
   assert.ok(failures.length);
 });
+test("percentage regressions only block when visible at report precision", (t) => {
+  const root = H.temporary(t), baseline = H.metrics(root);
+  baseline.projects.app.coverage = H.coverage(12335, 13616);
+  baseline.duplication = baseline.projects.app.duplication = H.duplication(367, 60925, 41);
+  const current = structuredClone(baseline);
+  current.projects.app.coverage = H.coverage(12334, 13615);
+  current.coverage = Q.aggregate(current.projects);
+  current.duplication = current.projects.app.duplication = H.duplication(367, 60913, 41);
+
+  assert.deepEqual(Q.compare(baseline, current, "no-regression").failures, []);
+  const exact = Q.compare(baseline, current, "no-regression", { exactPercentages: true });
+  assert.ok(exact.failures.includes("app: lines coverage decreased."));
+  assert.ok(exact.failures.includes("All projects: duplication increased or the scan became empty."));
+
+  current.projects.app.coverage = H.coverage(12333, 13615);
+  current.coverage = Q.aggregate(current.projects);
+  current.duplication = current.projects.app.duplication = H.duplication(367, 60660, 41);
+  const visible = Q.compare(baseline, current, "no-regression").failures;
+  assert.ok(visible.includes("app: lines coverage decreased."));
+  assert.ok(visible.includes("Total lines coverage decreased."));
+  assert.ok(visible.includes("app: duplication increased or the scan became empty."));
+  assert.ok(visible.includes("All projects: duplication increased or the scan became empty."));
+});
 test("nonzero lint debt cannot be grandfathered", (t) => {
   const root = H.temporary(t), m = H.metrics(root); m.projects.app.lintViolations = 1;
   assert.equal(Q.compare(m, m).passed, false);
