@@ -3,6 +3,7 @@ import { guardCases, request, routeDatabase } from "../../../../../helpers/route
 import { pluggyApi, pluggyGuardCases } from "../../helpers";
 import * as route from "@/app/api/pluggy/sync/daily/route";
 import { getFinanceDatabase } from "@/lib/db";
+import { synchronizeDatabase } from "@/lib/db/replica";
 import { getPluggyClient, isPluggyConfigured } from "@/lib/server/pluggy/config";
 
 vi.mock("@/lib/server/pluggy/config", async (original) => ({
@@ -10,6 +11,11 @@ vi.mock("@/lib/server/pluggy/config", async (original) => ({
   getPluggyClient: vi.fn(),
   isPluggyConfigured: vi.fn(),
 }));
+
+vi.mock("@/lib/db/replica", async (original) => {
+  const replica = await original<typeof import("@/lib/db/replica")>();
+  return { ...replica, synchronizeDatabase: vi.fn(replica.synchronizeDatabase) };
+});
 
 routeDatabase();
 guardCases(route);
@@ -31,6 +37,7 @@ it("syncs on the first visit of the day and skips the next ones", async () => {
   await expect(daily()).resolves.toMatchObject({ ok: true, ran: true, run: { status: "success" } });
   await expect(daily()).resolves.toEqual({ ok: true, ran: false, reason: "already-synced" });
   expect(getPluggyClient).toHaveBeenCalledTimes(1);
+  expect(synchronizeDatabase).toHaveBeenCalledTimes(1);
 });
 
 it("skips without touching Pluggy when it is not configured or has no connection", async () => {
