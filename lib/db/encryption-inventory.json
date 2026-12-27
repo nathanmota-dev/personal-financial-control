@@ -348,6 +348,9 @@
     "outcome": "text",
     "local_table": "text",
     "local_id": "text",
+    "bank_amount_cents": "integer",
+    "bank_transaction_date": "text",
+    "external_account_id": "text",
     "last_seen_at": "timestamp",
     "created_at": "timestamp",
     "updated_at": "timestamp"

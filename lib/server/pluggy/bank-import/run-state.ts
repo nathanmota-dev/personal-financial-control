@@ -1,9 +1,9 @@
 import type { AppDb } from "@/lib/db";
-import type { BankImportOwnLeg, BankImportParkedTransfer, BankImportRows, BankImportRunState, BankImportScope } from "@/lib/interfaces/pluggy-bank-import";
+import type { BankImportOwnLeg, BankImportParkedTransfer, BankImportRows, BankImportRunState, BankImportScope, BankReportedState } from "@/lib/interfaces/pluggy-bank-import";
 import type { PluggyLinkRecord, PluggySyncStepContext } from "@/lib/interfaces/pluggy";
 import { loadCategoryRuleIndex } from "../category-rules";
 import { classifyBankTransaction } from "../classify-bank-transaction";
-import { mapBankTransaction } from "../mappers/bank-transaction";
+import { bankFingerprint, bankReportedState, mapBankTransaction } from "../mappers/bank-transaction";
 import { loadOwnIdentityForImport } from "../own-identity";
 
 const runs = new WeakMap<PluggySyncStepContext, Promise<BankImportRunState>>();
@@ -38,6 +38,7 @@ async function loadRunState({ db }: PluggySyncStepContext): Promise<BankImportRu
     parkedTransfers: await parkedTransfers(db, transferIds, own.otherOwnAccountId),
     ownLegs: new Map(),
     trackedItems: new Map(),
+    listedCorrections: new Set(),
   };
 }
 
@@ -46,19 +47,32 @@ export function bankImportRunState(context: PluggySyncStepContext) {
   return runs.get(context)!;
 }
 
+/** A record listed twice with different values has no single value to compare. */
+function mergeReported(previous: BankReportedState | undefined, next: BankReportedState): BankReportedState {
+  if (!previous) return next;
+  return {
+    amountCents: previous.amountCents === next.amountCents ? next.amountCents : null,
+    transactionDate: previous.transactionDate === next.transactionDate ? next.transactionDate : null,
+    direction: next.direction,
+  };
+}
+
 /** `fingerprints` includes rows before the cutoff, because those still exist at the bank. */
 export async function readBankRows(context: PluggySyncStepContext, link: PluggyLinkRecord): Promise<BankImportRows> {
   const rows = [];
   const fingerprints = new Set<string>();
+  const reported = new Map<string, BankReportedState>();
   let ignored = 0;
   for (const remote of await context.remoteTransactions(link)) {
     const row = mapBankTransaction(remote);
+    const fingerprint = bankFingerprint(remote);
+    reported.set(fingerprint, mergeReported(reported.get(fingerprint), bankReportedState(remote)));
     if (row) fingerprints.add(row.fingerprint);
     if (row && row.transactionDate >= link.cutoffDate) rows.push(row);
     else ignored++;
   }
   rows.sort((left, right) => left.transactionDate.localeCompare(right.transactionDate) || left.fingerprint.localeCompare(right.fingerprint));
-  return { rows, fingerprints, ignored };
+  return { rows, fingerprints, reported, ignored };
 }
 
 /** An account that cannot be read offers no partner here; its own step reports that failure. */

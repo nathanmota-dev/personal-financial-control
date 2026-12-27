@@ -28,7 +28,7 @@ export const createCreditCardChargeSchema = z.object({
   firstInvoiceMonth: z.string().optional(),
   importFingerprint: z.string().trim().min(1).max(255).optional(),
   /** Amounts and invoice months stated by the bank, one per installment. Without it, the amount is split evenly and billed monthly. */
-  installmentPlan: z.array(z.object({ amountCents: z.number().int(), invoiceMonth: z.string() })).optional(),
+  installmentPlan: z.array(z.object({ amountCents: z.number().int(), invoiceMonth: z.string().transform(normalizeCompetenceMonth) })).optional(),
 });
 
 export const updateCreditCardChargeSchema = createCreditCardChargeSchema.omit({ installmentPlan: true }).partial().extend({

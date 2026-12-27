@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 12335,
-          "total": 13616
+          "covered": 12405,
+          "total": 13686
         },
         "statements": {
-          "covered": 14190,
-          "total": 15766
+          "covered": 14284,
+          "total": 15860
         },
         "functions": {
-          "covered": 4585,
-          "total": 5205
+          "covered": 4614,
+          "total": 5233
         },
         "branches": {
-          "covered": 9132,
-          "total": 11033
+          "covered": 9231,
+          "total": 11137
         }
       },
       "coverageFileCount": 1376,
       "duplication": {
-        "totalLines": 60925,
+        "totalLines": 61083,
         "duplicatedLines": 367,
         "fragments": 41
       },
@@ -169,7 +169,7 @@
         "components/auth/session-activity.tsx": 40,
         "components/auth/user-controls.tsx": 88,
         "components/finance/app-brand.tsx": 11,
-        "components/finance/app-shell.tsx": 93,
+        "components/finance/app-shell.tsx": 91,
         "components/finance/archive-account-button.tsx": 40,
         "components/finance/archive-category-button.tsx": 40,
         "components/finance/bank-reserve-control.tsx": 21,
@@ -284,7 +284,6 @@
         "components/finance/dashboard-investments-split.tsx": 27,
         "components/finance/dashboard-investments.tsx": 55,
         "components/finance/dashboard-portfolio.tsx": 29,
-        "components/finance/database-sync-indicator.tsx": 18,
         "components/finance/database-sync-provider.tsx": 9,
         "components/finance/day-of-month-adjustments.tsx": 25,
         "components/finance/day-of-month-grid.tsx": 36,
@@ -458,7 +457,7 @@
         "components/finance/open-finance/open-finance-item-form.tsx": 44,
         "components/finance/open-finance/open-finance-link-row.tsx": 54,
         "components/finance/open-finance/open-finance-remove-item.tsx": 36,
-        "components/finance/open-finance/open-finance-run-attention.tsx": 23,
+        "components/finance/open-finance/open-finance-run-attention.tsx": 25,
         "components/finance/open-finance/open-finance-run-invoices.tsx": 26,
         "components/finance/open-finance/open-finance-run-summary.tsx": 37,
         "components/finance/open-finance/open-finance-settings.tsx": 9,
@@ -797,7 +796,7 @@
         "lib/dashboard-comparisons.ts": 50,
         "lib/dashboard-housing.ts": 67,
         "lib/dashboard-investments.ts": 28,
-        "lib/database-sync-context.ts": 8,
+        "lib/database-sync-context.ts": 6,
         "lib/day-of-month.ts": 20,
         "lib/db/content-indexes.ts": 24,
         "lib/db/content-persistence.ts": 97,
@@ -822,7 +821,7 @@
         "lib/db/schema/investment-assets.ts": 82,
         "lib/db/schema/investment-operations.ts": 117,
         "lib/db/schema/investment-reductions.ts": 73,
-        "lib/db/schema/pluggy.ts": 109,
+        "lib/db/schema/pluggy.ts": 114,
         "lib/db/schema/recurring-links.ts": 33,
         "lib/db/schema/relations-core.ts": 114,
         "lib/db/schema/relations-finance.ts": 143,
@@ -853,7 +852,7 @@
         "lib/demo/fixture.ts": 37,
         "lib/demo/mode.ts": 6,
         "lib/dialog-illustrations.ts": 24,
-        "lib/env.ts": 103,
+        "lib/env.ts": 104,
         "lib/expense-groups-presentation.ts": 9,
         "lib/expense-groups.ts": 55,
         "lib/finance-command-catalog.ts": 119,
@@ -949,7 +948,7 @@
         "lib/interfaces/dashboard-housing.ts": 35,
         "lib/interfaces/dashboard-investments.ts": 26,
         "lib/interfaces/dashboard.ts": 116,
-        "lib/interfaces/database-replica.ts": 39,
+        "lib/interfaces/database-replica.ts": 38,
         "lib/interfaces/database.ts": 9,
         "lib/interfaces/date-pickers.ts": 53,
         "lib/interfaces/day-detail.ts": 32,
@@ -980,13 +979,13 @@
         "lib/interfaces/monthly-retrospective.ts": 21,
         "lib/interfaces/monthpicker.ts": 27,
         "lib/interfaces/onboarding.ts": 98,
-        "lib/interfaces/pluggy-bank-import.ts": 67,
+        "lib/interfaces/pluggy-bank-import.ts": 76,
         "lib/interfaces/pluggy-card-bills.ts": 72,
         "lib/interfaces/pluggy-card-import.ts": 72,
         "lib/interfaces/pluggy-category-rules.ts": 29,
         "lib/interfaces/pluggy-cutover.ts": 149,
         "lib/interfaces/pluggy-investments.ts": 51,
-        "lib/interfaces/pluggy.ts": 233,
+        "lib/interfaces/pluggy.ts": 237,
         "lib/interfaces/predictability.ts": 137,
         "lib/interfaces/profile.ts": 10,
         "lib/interfaces/projected-balance-server.ts": 54,
@@ -1105,7 +1104,7 @@
         "lib/pending-category.ts": 7,
         "lib/pj-income.ts": 52,
         "lib/pluggy-account-rules.ts": 12,
-        "lib/pluggy-ui.ts": 158,
+        "lib/pluggy-ui.ts": 161,
         "lib/predictability-calendar.ts": 29,
         "lib/predictability-simulation.ts": 64,
         "lib/predictability.ts": 256,
@@ -1217,11 +1216,12 @@
         "lib/server/investments.ts": 7,
         "lib/server/onboarding.ts": 28,
         "lib/server/pending-category.ts": 27,
+        "lib/server/pluggy/bank-import/corrections.ts": 142,
         "lib/server/pluggy/bank-import/create-record.ts": 57,
         "lib/server/pluggy/bank-import/own-transfer.ts": 96,
         "lib/server/pluggy/bank-import/reserve-withdrawal.ts": 44,
         "lib/server/pluggy/bank-import/resync.ts": 103,
-        "lib/server/pluggy/bank-import/run-state.ts": 75,
+        "lib/server/pluggy/bank-import/run-state.ts": 89,
         "lib/server/pluggy/bank-import/scope.ts": 35,
         "lib/server/pluggy/card-bill-reconciliation.ts": 15,
         "lib/server/pluggy/card-bills/import-bills.ts": 109,
@@ -1259,7 +1259,7 @@
         "lib/server/pluggy/investments/read-positions.ts": 13,
         "lib/server/pluggy/items.ts": 60,
         "lib/server/pluggy/links.ts": 61,
-        "lib/server/pluggy/mappers/bank-transaction.ts": 41,
+        "lib/server/pluggy/mappers/bank-transaction.ts": 49,
         "lib/server/pluggy/mappers/card-bill.ts": 80,
         "lib/server/pluggy/mappers/card-transaction.ts": 58,
         "lib/server/pluggy/mappers/investment.ts": 63,
@@ -1271,13 +1271,13 @@
         "lib/server/pluggy/schemas.ts": 94,
         "lib/server/pluggy/steps/account-check.ts": 13,
         "lib/server/pluggy/steps/card-limit.ts": 17,
-        "lib/server/pluggy/steps/import-bank-transactions.ts": 52,
+        "lib/server/pluggy/steps/import-bank-transactions.ts": 54,
         "lib/server/pluggy/steps/import-card-bills.ts": 30,
         "lib/server/pluggy/steps/import-card-purchases.ts": 72,
         "lib/server/pluggy/steps/item-status.ts": 18,
         "lib/server/pluggy/steps/sync-investment-positions.ts": 142,
         "lib/server/pluggy/sync-runs.ts": 55,
-        "lib/server/pluggy/sync.ts": 222,
+        "lib/server/pluggy/sync.ts": 228,
         "lib/server/predictability.ts": 123,
         "lib/server/projected-balance/accounts.ts": 135,
         "lib/server/projected-balance/commitments.ts": 141,
@@ -3691,29 +3691,29 @@
         {
           "file": "components/finance/app-shell.tsx",
           "name": "AppShell",
-          "startLine": 19,
-          "endLine": 93,
-          "lines": 75
+          "startLine": 18,
+          "endLine": 91,
+          "lines": 74
         },
         {
           "file": "components/finance/app-shell.tsx",
           "name": "openCommandPalette",
-          "startLine": 22,
-          "endLine": 22,
+          "startLine": 21,
+          "endLine": 21,
           "lines": 1
         },
         {
           "file": "components/finance/app-shell.tsx",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 37,
+          "endLine": 37,
           "lines": 1
         },
         {
           "file": "components/finance/app-shell.tsx",
           "name": "anonymous",
-          "startLine": 38,
-          "endLine": 38,
+          "startLine": 37,
+          "endLine": 37,
           "lines": 1
         },
         {
@@ -6193,20 +6193,6 @@
           "startLine": 6,
           "endLine": 29,
           "lines": 24
-        },
-        {
-          "file": "components/finance/database-sync-indicator.tsx",
-          "name": "DatabaseSyncIndicator",
-          "startLine": 5,
-          "endLine": 18,
-          "lines": 14
-        },
-        {
-          "file": "components/finance/database-sync-indicator.tsx",
-          "name": "anonymous",
-          "startLine": 15,
-          "endLine": 15,
-          "lines": 1
         },
         {
           "file": "components/finance/database-sync-provider.tsx",
@@ -10342,15 +10328,15 @@
           "file": "components/finance/open-finance/open-finance-run-attention.tsx",
           "name": "OpenFinanceRunAttention",
           "startLine": 7,
-          "endLine": 23,
-          "lines": 17
+          "endLine": 25,
+          "lines": 19
         },
         {
           "file": "components/finance/open-finance/open-finance-run-attention.tsx",
           "name": "anonymous",
           "startLine": 13,
-          "endLine": 19,
-          "lines": 7
+          "endLine": 21,
+          "lines": 9
         },
         {
           "file": "components/finance/open-finance/open-finance-run-invoices.tsx",
@@ -20791,16 +20777,9 @@
         },
         {
           "file": "lib/database-sync-context.ts",
-          "name": "synchronize",
+          "name": "useDatabaseSync",
           "startLine": 6,
           "endLine": 6,
-          "lines": 1
-        },
-        {
-          "file": "lib/database-sync-context.ts",
-          "name": "useDatabaseSync",
-          "startLine": 8,
-          "endLine": 8,
           "lines": 1
         },
         {
@@ -22402,50 +22381,50 @@
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 62,
-          "endLine": 65,
+          "startLine": 67,
+          "endLine": 70,
           "lines": 4
         },
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 72,
-          "endLine": 72,
+          "startLine": 77,
+          "endLine": 77,
           "lines": 1
         },
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 74,
-          "endLine": 74,
+          "startLine": 79,
+          "endLine": 79,
           "lines": 1
         },
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 83,
-          "endLine": 83,
+          "startLine": 88,
+          "endLine": 88,
           "lines": 1
         },
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 85,
-          "endLine": 89,
+          "startLine": 90,
+          "endLine": 94,
           "lines": 5
         },
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 101,
-          "endLine": 101,
+          "startLine": 106,
+          "endLine": 106,
           "lines": 1
         },
         {
           "file": "lib/db/schema/pluggy.ts",
           "name": "anonymous",
-          "startLine": 105,
-          "endLine": 109,
+          "startLine": 110,
+          "endLine": 114,
           "lines": 5
         },
         {
@@ -22962,15 +22941,15 @@
         {
           "file": "lib/env.ts",
           "name": "getServerEnv",
-          "startLine": 62,
-          "endLine": 103,
+          "startLine": 63,
+          "endLine": 104,
           "lines": 42
         },
         {
           "file": "lib/env.ts",
           "name": "anonymous",
-          "startLine": 68,
-          "endLine": 68,
+          "startLine": 69,
+          "endLine": 69,
           "lines": 1
         },
         {
@@ -24110,65 +24089,51 @@
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyCategoryGroupKey",
-          "startLine": 98,
-          "endLine": 100,
+          "startLine": 101,
+          "endLine": 103,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyRuleCategoryOptions",
-          "startLine": 103,
-          "endLine": 106,
+          "startLine": 106,
+          "endLine": 109,
           "lines": 4
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 105,
-          "endLine": 105,
+          "startLine": 108,
+          "endLine": 108,
           "lines": 1
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "formatPluggyDateTime",
-          "startLine": 108,
-          "endLine": 110,
+          "startLine": 111,
+          "endLine": 113,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyDayOf",
-          "startLine": 115,
-          "endLine": 117,
+          "startLine": 118,
+          "endLine": 120,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyToday",
-          "startLine": 119,
-          "endLine": 121,
+          "startLine": 122,
+          "endLine": 124,
           "lines": 3
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "buildPluggyAccountRows",
-          "startLine": 124,
-          "endLine": 139,
+          "startLine": 127,
+          "endLine": 142,
           "lines": 16
-        },
-        {
-          "file": "lib/pluggy-ui.ts",
-          "name": "anonymous",
-          "startLine": 125,
-          "endLine": 125,
-          "lines": 1
-        },
-        {
-          "file": "lib/pluggy-ui.ts",
-          "name": "anonymous",
-          "startLine": 126,
-          "endLine": 129,
-          "lines": 4
         },
         {
           "file": "lib/pluggy-ui.ts",
@@ -24180,9 +24145,9 @@
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 130,
-          "endLine": 130,
-          "lines": 1
+          "startLine": 129,
+          "endLine": 132,
+          "lines": 4
         },
         {
           "file": "lib/pluggy-ui.ts",
@@ -24194,22 +24159,36 @@
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 131,
-          "endLine": 137,
+          "startLine": 133,
+          "endLine": 133,
+          "lines": 1
+        },
+        {
+          "file": "lib/pluggy-ui.ts",
+          "name": "anonymous",
+          "startLine": 134,
+          "endLine": 134,
+          "lines": 1
+        },
+        {
+          "file": "lib/pluggy-ui.ts",
+          "name": "anonymous",
+          "startLine": 134,
+          "endLine": 140,
           "lines": 7
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "pluggyRequest",
-          "startLine": 141,
-          "endLine": 158,
+          "startLine": 144,
+          "endLine": 161,
           "lines": 18
         },
         {
           "file": "lib/pluggy-ui.ts",
           "name": "anonymous",
-          "startLine": 152,
-          "endLine": 152,
+          "startLine": 155,
+          "endLine": 155,
           "lines": 1
         },
         {
@@ -29302,6 +29281,181 @@
           "lines": 11
         },
         {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "transactionLocal",
+          "startLine": 11,
+          "endLine": 14,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "loadLocals",
+          "startLine": 17,
+          "endLine": 34,
+          "lines": 18
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "idsOf",
+          "startLine": 18,
+          "endLine": 18,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 18,
+          "endLine": 18,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 20,
+          "endLine": 20,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 27,
+          "endLine": 27,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 29,
+          "endLine": 29,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 31,
+          "endLine": 31,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 33,
+          "endLine": 33,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "hasBaseline",
+          "startLine": 36,
+          "endLine": 38,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "matchesBaseline",
+          "startLine": 40,
+          "endLine": 44,
+          "lines": 5
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "startingBaseline",
+          "startLine": 50,
+          "endLine": 54,
+          "lines": 5
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "pairedTransferIds",
+          "startLine": 57,
+          "endLine": 65,
+          "lines": 9
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "claim",
+          "startLine": 67,
+          "endLine": 71,
+          "lines": 5
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "flagCorrection",
+          "startLine": 73,
+          "endLine": 76,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "compareEntry",
+          "startLine": 79,
+          "endLine": 94,
+          "lines": 16
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "missingEntries",
+          "startLine": 100,
+          "endLine": 108,
+          "lines": 9
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 101,
+          "endLine": 103,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "saveBaselines",
+          "startLine": 110,
+          "endLine": 115,
+          "lines": 6
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 112,
+          "endLine": 114,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 112,
+          "endLine": 114,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "reportBankCorrections",
+          "startLine": 118,
+          "endLine": 142,
+          "lines": 25
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 120,
+          "endLine": 123,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 125,
+          "endLine": 125,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/corrections.ts",
+          "name": "anonymous",
+          "startLine": 140,
+          "endLine": 140,
+          "lines": 1
+        },
+        {
           "file": "lib/server/pluggy/bank-import/create-record.ts",
           "name": "createBankRecord",
           "startLine": 16,
@@ -29669,8 +29823,8 @@
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "loadRunState",
           "startLine": 23,
-          "endLine": 42,
-          "lines": 20
+          "endLine": 43,
+          "lines": 21
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
@@ -29696,57 +29850,64 @@
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "bankImportRunState",
-          "startLine": 44,
-          "endLine": 47,
+          "startLine": 45,
+          "endLine": 48,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
+          "name": "mergeReported",
+          "startLine": 51,
+          "endLine": 58,
+          "lines": 8
+        },
+        {
+          "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "readBankRows",
-          "startLine": 50,
-          "endLine": 62,
-          "lines": 13
+          "startLine": 61,
+          "endLine": 76,
+          "lines": 16
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "anonymous",
-          "startLine": 60,
-          "endLine": 60,
+          "startLine": 74,
+          "endLine": 74,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "ownTransferLegs",
-          "startLine": 65,
-          "endLine": 75,
+          "startLine": 79,
+          "endLine": 89,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "anonymous",
-          "startLine": 69,
-          "endLine": 71,
+          "startLine": 83,
+          "endLine": 85,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "anonymous",
-          "startLine": 70,
-          "endLine": 70,
+          "startLine": 84,
+          "endLine": 84,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "anonymous",
-          "startLine": 71,
-          "endLine": 71,
+          "startLine": 85,
+          "endLine": 85,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/bank-import/run-state.ts",
           "name": "anonymous",
-          "startLine": 72,
-          "endLine": 72,
+          "startLine": 86,
+          "endLine": 86,
           "lines": 1
         },
         {
@@ -33209,9 +33370,23 @@
         },
         {
           "file": "lib/server/pluggy/mappers/bank-transaction.ts",
+          "name": "bankFingerprint",
+          "startLine": 23,
+          "endLine": 25,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/mappers/bank-transaction.ts",
+          "name": "bankReportedState",
+          "startLine": 27,
+          "endLine": 29,
+          "lines": 3
+        },
+        {
+          "file": "lib/server/pluggy/mappers/bank-transaction.ts",
           "name": "mapBankTransaction",
-          "startLine": 24,
-          "endLine": 41,
+          "startLine": 32,
+          "endLine": 49,
           "lines": 18
         },
         {
@@ -33672,36 +33847,36 @@
         {
           "file": "lib/server/pluggy/steps/import-bank-transactions.ts",
           "name": "createScope",
-          "startLine": 13,
-          "endLine": 17,
+          "startLine": 14,
+          "endLine": 18,
           "lines": 5
         },
         {
           "file": "lib/server/pluggy/steps/import-bank-transactions.ts",
           "name": "anonymous",
-          "startLine": 15,
-          "endLine": 15,
+          "startLine": 16,
+          "endLine": 16,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/steps/import-bank-transactions.ts",
           "name": "importNewRow",
-          "startLine": 19,
-          "endLine": 28,
+          "startLine": 20,
+          "endLine": 29,
           "lines": 10
         },
         {
           "file": "lib/server/pluggy/steps/import-bank-transactions.ts",
           "name": "run",
-          "startLine": 33,
-          "endLine": 51,
-          "lines": 19
+          "startLine": 34,
+          "endLine": 53,
+          "lines": 20
         },
         {
           "file": "lib/server/pluggy/steps/import-bank-transactions.ts",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 48,
+          "startLine": 50,
+          "endLine": 50,
           "lines": 1
         },
         {
@@ -34036,183 +34211,204 @@
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "emptySummary",
-          "startLine": 49,
-          "endLine": 51,
+          "startLine": 50,
+          "endLine": 52,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "describeFailure",
-          "startLine": 53,
-          "endLine": 59,
+          "startLine": 54,
+          "endLine": 60,
           "lines": 7
         },
         {
           "file": "lib/server/pluggy/sync.ts",
+          "name": "limitAttention",
+          "startLine": 63,
+          "endLine": 66,
+          "lines": 4
+        },
+        {
+          "file": "lib/server/pluggy/sync.ts",
+          "name": "isCorrection",
+          "startLine": 64,
+          "endLine": 64,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/sync.ts",
+          "name": "anonymous",
+          "startLine": 65,
+          "endLine": 65,
+          "lines": 1
+        },
+        {
+          "file": "lib/server/pluggy/sync.ts",
           "name": "addResult",
-          "startLine": 61,
-          "endLine": 69,
-          "lines": 9
+          "startLine": 68,
+          "endLine": 75,
+          "lines": 8
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "recordFailure",
-          "startLine": 71,
-          "endLine": 73,
+          "startLine": 77,
+          "endLine": 79,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "runItemStep",
-          "startLine": 75,
-          "endLine": 85,
+          "startLine": 81,
+          "endLine": 91,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "runAccountStep",
-          "startLine": 87,
-          "endLine": 98,
+          "startLine": 93,
+          "endLine": 104,
           "lines": 12
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 88,
-          "endLine": 88,
+          "startLine": 94,
+          "endLine": 94,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "resolveStatus",
-          "startLine": 100,
-          "endLine": 106,
+          "startLine": 106,
+          "endLine": 112,
           "lines": 7
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "createContext",
-          "startLine": 108,
-          "endLine": 131,
+          "startLine": 114,
+          "endLine": 137,
           "lines": 24
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "write",
-          "startLine": 117,
-          "endLine": 117,
+          "startLine": 123,
+          "endLine": 123,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "remoteAccounts",
-          "startLine": 118,
-          "endLine": 121,
+          "startLine": 124,
+          "endLine": 127,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "remoteTransactions",
-          "startLine": 122,
-          "endLine": 125,
+          "startLine": 128,
+          "endLine": 131,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "remoteBills",
-          "startLine": 126,
-          "endLine": 129,
+          "startLine": 132,
+          "endLine": 135,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "recordItemOutcomes",
-          "startLine": 133,
-          "endLine": 140,
+          "startLine": 139,
+          "endLine": 146,
           "lines": 8
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 135,
-          "endLine": 135,
+          "startLine": 141,
+          "endLine": 141,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "loadTargets",
-          "startLine": 142,
-          "endLine": 145,
+          "startLine": 148,
+          "endLine": 151,
           "lines": 4
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 144,
-          "endLine": 144,
+          "startLine": 150,
+          "endLine": 150,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "logAiFailure",
-          "startLine": 148,
-          "endLine": 150,
+          "startLine": 154,
+          "endLine": 156,
           "lines": 3
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "linkRecurringSafely",
-          "startLine": 153,
-          "endLine": 160,
+          "startLine": 159,
+          "endLine": 166,
           "lines": 8
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "suggestCategoriesSafely",
-          "startLine": 166,
-          "endLine": 176,
+          "startLine": 172,
+          "endLine": 182,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "executeSteps",
-          "startLine": 178,
-          "endLine": 199,
+          "startLine": 184,
+          "endLine": 205,
           "lines": 22
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 192,
-          "endLine": 192,
+          "startLine": 198,
+          "endLine": 198,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 194,
-          "endLine": 194,
+          "startLine": 200,
+          "endLine": 200,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "executeRun",
-          "startLine": 201,
-          "endLine": 211,
+          "startLine": 207,
+          "endLine": 217,
           "lines": 11
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "anonymous",
-          "startLine": 208,
-          "endLine": 208,
+          "startLine": 214,
+          "endLine": 214,
           "lines": 1
         },
         {
           "file": "lib/server/pluggy/sync.ts",
           "name": "runPluggySync",
-          "startLine": 213,
-          "endLine": 222,
+          "startLine": 219,
+          "endLine": 228,
           "lines": 10
         },
         {
@@ -37881,33 +38077,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 12335,
-      "total": 13616
+      "covered": 12405,
+      "total": 13686
     },
     "statements": {
-      "covered": 14190,
-      "total": 15766
+      "covered": 14284,
+      "total": 15860
     },
     "functions": {
-      "covered": 4585,
-      "total": 5205
+      "covered": 4614,
+      "total": 5233
     },
     "branches": {
-      "covered": 9132,
-      "total": 11033
+      "covered": 9231,
+      "total": 11137
     }
   },
   "duplication": {
-    "totalLines": 60925,
+    "totalLines": 61083,
     "duplicatedLines": 367,
     "fragments": 41
   },
-  "headSha": "9572c0028afd4fc18e322ada2b8972d7509ebbb0",
-  "runId": "48134887338",
+  "headSha": "4ae578c6177a09d8a6e8ad2b60f5637db98f72fa",
+  "runId": "52042063576",
   "runAttempt": "1",
   "source": {
-    "commit": "9572c0028afd4fc18e322ada2b8972d7509ebbb0",
-    "runId": "48134887338",
+    "commit": "4ae578c6177a09d8a6e8ad2b60f5637db98f72fa",
+    "runId": "52042063576",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }

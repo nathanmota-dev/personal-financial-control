@@ -137,6 +137,7 @@ export async function convertLegacyInvestmentAsset(id: string, input: { type: ke
   await assertOperationalHolding(db, id);
   const existing = await db.query.investmentOperations.findFirst({ where: eq(investmentOperations.holdingId, id) });
   invariant(!existing, "ALREADY_OPERATIONAL", "Este ativo já possui histórico operacional.");
+  normalizeDate(input.operatedOn);
   const derived = supportedTypes[input.type];
   await db.update(investmentHoldings).set({ ...derived, updatedAt: currentTimestamp() }).where(eq(investmentHoldings.id, id));
   const quantity = derived.assetClass === "fixed_income" ? "0" : input.initialQuantity ?? "0";

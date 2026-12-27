@@ -40,13 +40,16 @@ function parseEslint(report) {
   if (!Array.isArray(report)) throw new C.InputError("ESLint report must be an array.");
   return report.reduce((sum, item) => sum + C.count(item.errorCount, "ESLint errors") + C.count(item.warningCount, "ESLint warnings"), 0);
 }
+function duplicationPercentage({ duplicatedLines, totalLines }) {
+  return totalLines ? duplicatedLines / totalLines * 100 : 0;
+}
 function parseDuplication(report) {
   const stats = report?.statistics?.total ?? report?.statistic?.total;
   if (!stats) throw new C.InputError("Missing JSCPD totals.");
   const totalLines = C.count(stats.lines, "JSCPD lines"), duplicatedLines = C.count(stats.duplicatedLines, "JSCPD duplicates");
   const fragments = C.count(stats.clones ?? report.duplicates?.length, "JSCPD fragments");
   if (duplicatedLines > totalLines) throw new C.InputError("Duplicated lines exceed scanned lines.");
-  const percentage = totalLines ? duplicatedLines / totalLines * 100 : 0;
+  const percentage = duplicationPercentage({ duplicatedLines, totalLines });
   if (Math.abs(C.finite(stats.percentage, "JSCPD percentage") - percentage) > 0.02) throw new C.InputError("Inconsistent JSCPD percentage.");
   return { totalLines, duplicatedLines, fragments };
 }
@@ -109,9 +112,12 @@ function validateDuplication(value) {
   for (const key of ["totalLines", "duplicatedLines", "fragments"]) C.count(value[key], key);
   if (value.duplicatedLines > value.totalLines) throw new C.InputError("Invalid duplication ratio.");
 }
-function compareDuplication(current, baseline, label, failures) {
+function compareDuplication(current, baseline, label, failures, exactPercentages = false) {
+  const increased = exactPercentages
+    ? current.duplicatedLines * baseline.totalLines > baseline.duplicatedLines * current.totalLines
+    : reportPrecision(duplicationPercentage(current)) > reportPrecision(duplicationPercentage(baseline));
   if ((baseline.totalLines > 0 && current.totalLines === 0) ||
-    current.duplicatedLines * baseline.totalLines > baseline.duplicatedLines * current.totalLines ||
+    increased ||
     (baseline.totalLines === 0 && current.duplicatedLines > 0)) failures.push(`${label}: duplication increased or the scan became empty.`);
   if (current.fragments > baseline.fragments) failures.push(`${label}: duplicate fragments increased.`);
 }
@@ -123,15 +129,21 @@ function functionSizes(project) {
     return [`${prefix}\0${ordinal}`, fn];
   }));
 }
-function compare(baseline, current, qualityMode = "strict") {
+function reportPrecision(percentage) {
+  return Number(percentage.toFixed(2));
+}
+function compare(baseline, current, qualityMode = "strict", { exactPercentages = false } = {}) {
   const failures = [], warnings = [];
   const grandfather = qualityMode === "no-regression";
+  const lowerCoverage = (value, previous) => exactPercentages || !value.total || !previous.total
+    ? C.lower(value, previous)
+    : reportPrecision(C.percentage(value)) < reportPrecision(C.percentage(previous));
   for (const [name, project] of Object.entries(current.projects)) {
     const previous = baseline?.projects[name];
     for (const metric of C.METRICS) {
       const value = project.coverage[metric];
       if (value.covered * 100 < C.POLICY.minimumCoverage * value.total) (grandfather ? warnings : failures).push(`${name}: ${metric} coverage below 80% target.`);
-      if (baseline && C.lower(value, baseline.projects[name].coverage[metric])) failures.push(`${name}: ${metric} coverage decreased.`);
+      if (baseline && lowerCoverage(value, previous.coverage[metric])) failures.push(`${name}: ${metric} coverage decreased.`);
     }
     if (project.lintViolations) failures.push(`${name}: ${project.lintViolations} lint error(s)/warning(s).`);
     for (const [file, lines] of Object.entries(project.files)) if (lines > 350) {
@@ -145,12 +157,12 @@ function compare(baseline, current, qualityMode = "strict") {
       if (grandfather && (!baseline || fn.lines <= limit)) warnings.push(`${fn.file}:${fn.startLine} ${fn.name}: existing ${fn.lines}-line function; target 100.`);
       else failures.push(`${fn.file}:${fn.startLine} ${fn.name}: ${fn.lines} lines exceeds ${limit}.`);
     }
-    if (baseline) compareDuplication(project.duplication, baseline.projects[name].duplication, name, failures);
+    if (baseline) compareDuplication(project.duplication, previous.duplication, name, failures, exactPercentages);
   }
   if (baseline) {
     const total = aggregate(baseline.projects);
-    for (const metric of C.METRICS) if (C.lower(current.coverage[metric], total[metric])) failures.push(`Total ${metric} coverage decreased.`);
-    compareDuplication(current.duplication, baseline.duplication, "All projects", failures);
+    for (const metric of C.METRICS) if (lowerCoverage(current.coverage[metric], total[metric])) failures.push(`Total ${metric} coverage decreased.`);
+    compareDuplication(current.duplication, baseline.duplication, "All projects", failures, exactPercentages);
   }
   return { passed: failures.length === 0, failures, warnings };
 }
@@ -171,7 +183,7 @@ function render({ metrics, baseline, comparison, label, bootstrap, qualityMode =
     const prefix = Object.keys(metrics.projects).length === 1 ? "" : `${name} `;
     lines.push("", ...coverageTable(`${prefix}Coverage`, project.coverage, old?.coverage), "", `## ${C.escape(prefix)}Maintainability`, "",
       "| Metric | Baseline | Current | Change |", "|---|---:|---:|---:|");
-    const values = (p) => p && ({ Duplication: p.duplication.totalLines ? p.duplication.duplicatedLines / p.duplication.totalLines * 100 : 0,
+    const values = (p) => p && ({ Duplication: duplicationPercentage(p.duplication),
       "Duplicate fragments": p.duplication.fragments, "ESLint violations": p.lintViolations,
       "Oversized files (> 350 lines)": Object.values(p.files).filter((v) => v > 350).length,
       "Large functions (> 100 lines)": p.functions.filter((f) => f.lines > 100).length });
@@ -183,7 +195,7 @@ function render({ metrics, baseline, comparison, label, bootstrap, qualityMode =
     lines.push("", `- Production files: ${Object.keys(project.files).length}; coverage files: ${project.coverageFileCount}.`,
       `- JSCPD: ${project.duplication.duplicatedLines} duplicated / ${project.duplication.totalLines} scanned lines.`);
   }
-  const duplicateValues = (value) => ({ "Percentage (%)": value.totalLines ? value.duplicatedLines / value.totalLines * 100 : 0, Fragments: value.fragments });
+  const duplicateValues = (value) => ({ "Percentage (%)": duplicationPercentage(value), Fragments: value.fragments });
   lines.push("", "## Combined duplication", "", "| Metric | Baseline | Current | Change |", "|---|---:|---:|---:|");
   for (const [key, value] of Object.entries(duplicateValues(metrics.duplication))) {
     const old = baseline ? duplicateValues(baseline.duplication)[key] : undefined;
@@ -204,7 +216,8 @@ function runCli(args = process.argv.slice(2)) {
     const baseline = !bootstrap && fs.existsSync(absolute) ? validateBaseline(C.readJson(absolute), config) : null;
     if (!baseline && !bootstrap && !options["update-baseline"]) throw new C.InputError("Quality baseline missing. Use bootstrap for the initial measurement.");
     const qualityMode = config.qualityMode || "strict";
-    const metrics = collect(root, config, !options["no-collect"]), comparison = compare(baseline, metrics, qualityMode);
+    const metrics = collect(root, config, !options["no-collect"]);
+    const comparison = compare(baseline, metrics, qualityMode, { exactPercentages: Boolean(options["update-baseline"]) });
     const candidate = { schemaVersion: 1, policy: C.POLICY, qualityMode, ...metrics, ...C.provenance() };
     C.writeJson(C.inside(root, "reports/candidate-baseline.json"), candidate);
     if (options["update-baseline"]) {
