@@ -31,6 +31,8 @@ afterEach(async () => {
 });
 
 const expense = (date: string, description: string, accountId = seed.checking.id, extra: Record<string, unknown> = {}) => createTransaction({ accountId, categoryId: seed.category.id, type: "expense", status: "posted", amountCents: 1000, transactionDate: date, competenceMonth: date.slice(0, 7), description, ...extra }, seed.db);
+/** A common transaction stored on the card before the service refused it. */
+const legacyCardExpense = (date: string, description: string) => seed.db.insert(transactions).values({ accountId: seed.card.id, categoryId: seed.category.id, type: "expense", status: "posted", amountCents: 1000, transactionDate: date, competenceMonth: date.slice(0, 7), description });
 const charge = (firstInvoiceMonth: string, installmentCount: number, description: string, extra: Record<string, unknown> = {}) => createCreditCardCharge({ accountId: seed.card.id, categoryId: seed.category.id, description, purchaseDate: `${firstInvoiceMonth}-02`, totalAmountCents: 4000, installmentCount, kind: "purchase", firstInvoiceMonth, ...extra }, seed.db);
 const bill = (invoiceMonth: string, statementTotalCents = 1000) => upsertCreditCardBill({ accountId: seed.card.id, invoiceMonth, dueDate: `${invoiceMonth}-12`, statementTotalCents, currentChargesTotalCents: statementTotalCents }, seed.db);
 const payBill = (invoiceMonth: string, paymentDate: string, key: string, amountCents = 1000) => createCreditCardBillPayment({ accountId: seed.card.id, invoiceMonth, paymentAccountId: seed.checking.id, amountCents, paymentDate, kind: "settlement", idempotencyKey: key }, seed.db);
@@ -57,8 +59,8 @@ describe("cutover windows", () => {
     await expense("2026-02-28", "antes da conta");
     await expense("2026-03-01", "no corte");
     await expense("2026-03-20", "depois do corte", seed.wallet.id);
-    await expense("2026-03-20", "no cartao antes do corte", seed.card.id);
-    await expense("2026-04-01", "no cartao no corte", seed.card.id);
+    await legacyCardExpense("2026-03-20", "no cartao antes do corte");
+    await legacyCardExpense("2026-04-01", "no cartao no corte");
     await apply();
     expect(await descriptions()).toEqual(["antes da conta", "depois do corte", "no cartao antes do corte"]);
   });

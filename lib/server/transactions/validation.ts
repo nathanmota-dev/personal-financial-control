@@ -8,6 +8,7 @@ import { invariant } from "@/lib/server/errors";
 import { investmentReductionSelectionSchema } from "@/lib/server/investment-reconciliation";
 import { and,eq } from "drizzle-orm";
 import { z } from "zod";
+import { assertNonCreditAccount } from "./account-rules";
 
 
 export const transactionSchema = z.object({
@@ -89,9 +90,14 @@ export async function findInvestmentFundingCategory(database: TransactionDb) {
   return category;
 }
 
+/**
+ * `allowCreditAccount` is only for rows that already belong to a card: an occurrence of a recurring rule
+ * on that card, or an older transaction whose account is not changing.
+ */
 export async function validateTransactionDependencies(
   input: TransactionValues,
-  database: TransactionDb
+  database: TransactionDb,
+  options: { allowCreditAccount?: boolean } = {}
 ) {
   const categoryId = input.categoryId;
   const [account, category] = await Promise.all([
@@ -104,6 +110,7 @@ export async function validateTransactionDependencies(
   invariant(account, "ACCOUNT_NOT_FOUND", "Account does not exist.", 404);
 
   invariant(!account.isArchived, "ACCOUNT_ARCHIVED", "Cannot use an archived account.");
+  if (!options.allowCreditAccount) assertNonCreditAccount(account);
   if (input.type === "expense" && input.fundingSource === "investments") {
     invariant(
       isLiquidAccountType(account.type),
