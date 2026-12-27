@@ -43,23 +43,6 @@ export function addDays(value: string, amount: number) {
   return formatUtcDate(date);
 }
 
-export function normalizeStrictDate(value: string, fieldName: string) {
-  try {
-    normalizeDate(value);
-  } catch {
-    throw new DomainError(
-      "INVALID_DATE",
-      `${fieldName} must use YYYY-MM-DD format.`
-    );
-  }
-
-  if (formatUtcDate(parseUtcDate(value)) !== value) {
-    throw new DomainError("INVALID_DATE", `${fieldName} must be a valid calendar date.`);
-  }
-
-  return value;
-}
-
 export function getMonth(value: string) {
   return value.slice(0, 7);
 }
@@ -177,12 +160,12 @@ export function parseProjectedBalanceSearchParams(
 ): ProjectedBalanceRequest {
   const rawPeriod = searchParams.get("period") ?? "next_income";
   const period = z.enum(projectedBalancePeriods).parse(rawPeriod);
-  const startDate = normalizeStrictDate(
+  const startDate = normalizeDate(
     searchParams.get("startDate") ?? formatLocalDate(now),
     "startDate"
   );
   const customEndDate = searchParams.get("endDate")
-    ? normalizeStrictDate(searchParams.get("endDate") as string, "endDate")
+    ? normalizeDate(searchParams.get("endDate") as string, "endDate")
     : undefined;
   const endDate = resolvePresetEndDate(period, startDate, customEndDate);
   const minimumReserveCents = Number(searchParams.get("minimumReserveCents") ?? 0);

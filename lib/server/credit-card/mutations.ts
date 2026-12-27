@@ -150,7 +150,8 @@ export async function updateCreditCardCharge(
         ? existing.importFingerprint ?? undefined
         : parsedInput.importFingerprint,
   });
-  values.purchaseDate = normalizeDate(values.purchaseDate);
+  // Only a supplied date is checked, so a purchase stored with an impossible one can still be edited.
+  if (parsedInput.purchaseDate !== undefined) normalizeDate(parsedInput.purchaseDate);
 
   const duplicate = values.importFingerprint
     ? await db.query.creditCardCharges.findFirst({

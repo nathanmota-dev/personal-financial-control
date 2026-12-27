@@ -85,16 +85,7 @@ export function normalizeNullableText(value: string | null | undefined) {
 }
 
 export function normalizePortfolioDate(value: string) {
-  const normalized = normalizeDate(value.trim());
-  const parsed = new Date(`${normalized}T00:00:00.000Z`);
-
-  invariant(
-    !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === normalized,
-    "INVALID_DATE",
-    "Date must be a valid calendar date."
-  );
-
-  return normalized;
+  return normalizeDate(value.trim());
 }
 
 export function serializeHolding(row: HoldingRow) {
