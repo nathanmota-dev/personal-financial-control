@@ -29,18 +29,13 @@ export default async function ProjectedBalancePage({
 
   const params = await searchParams;
   const urlSearchParams = toURLSearchParams(params);
-  const defaultRequest = parseProjectedBalanceSearchParams(
-    new URLSearchParams(),
-    new Date(`${getFinanceToday()}T00:00:00.000Z`)
-  );
+  const today = getFinanceToday();
+  const defaultRequest = parseProjectedBalanceSearchParams(new URLSearchParams(), today);
   let request: ProjectedBalanceRequest = defaultRequest;
   let loadError: string | undefined;
 
   try {
-    request = parseProjectedBalanceSearchParams(
-      urlSearchParams,
-      new Date(`${getFinanceToday()}T00:00:00.000Z`)
-    );
+    request = parseProjectedBalanceSearchParams(urlSearchParams, today);
   } catch (error) {
     loadError = getProjectionErrorMessage(error);
   }
