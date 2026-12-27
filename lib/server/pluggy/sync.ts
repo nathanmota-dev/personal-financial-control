@@ -5,6 +5,7 @@ import { pluggyItems } from "@/lib/db/schema";
 import { replicaError } from "@/lib/db/replica-errors";
 import type { AiCategorizationCounts, AiConfig } from "@/lib/interfaces/ai-categorization";
 import type {
+  PluggyAttentionItem,
   PluggyItemRecord,
   PluggyLinkRecord,
   PluggyRemoteAccount,
@@ -58,10 +59,15 @@ function describeFailure(error: unknown) {
     : { code: "PLUGGY_STEP_FAILED", message: "Não foi possível concluir esta etapa." };
 }
 
+/** Corrections go last: a bank that rewrites many entries must not hide what blocks an import. Their count is always complete. */
+function limitAttention(items: PluggyAttentionItem[]) {
+  const isCorrection = ({ reason }: PluggyAttentionItem) => reason === "bank_entry_changed" || reason === "bank_entry_removed";
+  return [...items.filter((item) => !isCorrection(item)), ...items.filter(isCorrection)].slice(0, MAX_ATTENTION_ITEMS);
+}
+
 function addResult(summary: PluggySyncSummary, result: PluggySyncStepResult) {
   for (const [name, value] of Object.entries(result?.counts ?? {})) summary.counts[name] = (summary.counts[name] ?? 0) + value;
-  const attention = (summary.attention ??= []);
-  attention.push(...(result?.attention ?? []).slice(0, Math.max(0, MAX_ATTENTION_ITEMS - attention.length)));
+  summary.attention = limitAttention([...(summary.attention ?? []), ...(result?.attention ?? [])]);
   if (result?.invoices?.length) {
     const invoices = (summary.invoices ??= []);
     invoices.push(...result.invoices.slice(0, Math.max(0, MAX_INVOICE_ROWS - invoices.length)));
