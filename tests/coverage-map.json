@@ -618,6 +618,12 @@
   ],
   "components/finance/open-finance/pluggy-daily-sync.tsx": [
     "tests/frontend/components/finance/app-shell.cases.tsx",
+    "tests/frontend/components/finance/pluggy-daily-sync-partial.cases.tsx",
+    "tests/frontend/components/finance/pluggy-daily-sync.cases.tsx"
+  ],
+  "components/finance/open-finance/pluggy-partial-sync-details.tsx": [
+    "tests/frontend/components/finance/app-shell.cases.tsx",
+    "tests/frontend/components/finance/pluggy-daily-sync-partial.cases.tsx",
     "tests/frontend/components/finance/pluggy-daily-sync.cases.tsx"
   ],
   "components/finance/operational-portfolio-view.tsx": [

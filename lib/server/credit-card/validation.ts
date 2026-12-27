@@ -28,7 +28,7 @@ export const createCreditCardChargeSchema = z.object({
   firstInvoiceMonth: z.string().optional(),
   importFingerprint: z.string().trim().min(1).max(255).optional(),
   /** Amounts and invoice months stated by the bank, one per installment. Without it, the amount is split evenly and billed monthly. */
-  installmentPlan: z.array(z.object({ amountCents: z.number().int(), invoiceMonth: z.string() })).optional(),
+  installmentPlan: z.array(z.object({ amountCents: z.number().int(), invoiceMonth: z.string().transform(normalizeCompetenceMonth) })).optional(),
 });
 
 export const updateCreditCardChargeSchema = createCreditCardChargeSchema.omit({ installmentPlan: true }).partial().extend({
@@ -88,12 +88,14 @@ export function resolveFirstInvoiceMonth(purchaseDate: string, creditClosingDay:
   return purchaseDay <= creditClosingDay ? purchaseMonth : shiftMonth(purchaseMonth, 1);
 }
 
+/** The first installments take the leftover cents, so the parts add up exactly to the total. A refund mirrors a purchase of the same amount. */
 export function splitInstallmentAmounts(totalAmountCents: number, installmentCount: number) {
-  const baseAmountCents = Math.floor(totalAmountCents / installmentCount);
   const remainderCents = totalAmountCents % installmentCount;
+  const baseAmountCents = (totalAmountCents - remainderCents) / installmentCount;
+  const extraCent = Math.sign(totalAmountCents);
 
   return Array.from({ length: installmentCount }, (_, index) =>
-    baseAmountCents + (index < remainderCents ? 1 : 0)
+    baseAmountCents + (index < Math.abs(remainderCents) ? extraCent : 0)
   );
 }
 

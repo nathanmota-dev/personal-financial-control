@@ -70,3 +70,22 @@ it("reports database failures without returning a success summary", async () => 
     error: "Banco indisponível",
   });
 });
+it.each([
+  { accountName: "Cartão" },
+  { accountName: "Cartão novo", accountType: "credit" },
+])("refuses card account %j without leaving partial data", async (context) => {
+  const db = await getFinanceDatabase();
+  const accountsBefore = await db.query.accounts.findMany();
+  const response = await route.POST(
+    request("POST", {
+      "Gastos variáveis": [{ name: "Compra importada", value: 10 }],
+      context,
+    }),
+  );
+  expect(response.status).toBe(400);
+  expect((await response.json()).error).toContain("credit card account");
+  expect(await db.query.accounts.findMany()).toEqual(accountsBefore);
+  expect(
+    (await db.query.categories.findMany()).map((category) => category.name),
+  ).not.toContain("Compra importada");
+});

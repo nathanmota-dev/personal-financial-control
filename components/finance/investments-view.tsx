@@ -7,13 +7,14 @@ import { InvestmentsViewDiv2 } from "./investments-view-investments-view-div2";
 
 import type { InvestmentsViewProps } from "@/lib/interfaces/investments";
 import { projectCompoundBalance } from "@/lib/investment-projection";
+import { todayCalendarDate } from "@/lib/utils/finance-date";
 
 export function InvestmentsView({
   projection,
   contributionHistory,
   reserveDestinations = [],
 }: InvestmentsViewProps) {
-  const today = new Date();
+  const today = todayCalendarDate();
   const currentMonth = startOfMonth(today);
   const referenceDate = projection ? parseDate(projection.asOfDate) : today;
   const referenceMonth = startOfMonth(referenceDate);

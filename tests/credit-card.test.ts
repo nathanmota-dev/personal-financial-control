@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
+import { transactions } from "@/lib/db/schema";
 import { createAccount, getAccountDetails } from "@/lib/server/accounts";
 import { createCategory } from "@/lib/server/categories";
 import {
@@ -150,19 +151,17 @@ describe("credit card", () => {
       },
       db
     );
-    await createTransaction(
-      {
-        accountId: card.id,
-        categoryId: transport.id,
-        type: "expense",
-        amountCents: 45000,
-        status: "posted",
-        competenceMonth: "2026-05",
-        transactionDate: "2026-05-02",
-        description: "Legacy fuel",
-      },
-      db
-    );
+    // Rows like this one were stored before the service refused common transactions on a card.
+    await db.insert(transactions).values({
+      accountId: card.id,
+      categoryId: transport.id,
+      type: "expense",
+      amountCents: 45000,
+      status: "posted",
+      competenceMonth: "2026-05",
+      transactionDate: "2026-05-02",
+      description: "Legacy fuel",
+    });
 
     const overview = await getCreditCardOverview("2026-05", db);
 

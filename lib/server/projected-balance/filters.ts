@@ -9,6 +9,7 @@ projectedBalancePeriods
 } from "@/lib/projected-balance";
 import { DomainError,invariant } from "@/lib/server/errors";
 import { normalizeDate } from "@/lib/server/finance";
+import { getFinanceToday } from "@/lib/server/runtime";
 import { addMonthsToMonth as addMonths } from "@/lib/utils/finance-month";
 import { z } from "zod";
 
@@ -19,14 +20,6 @@ export const projectableAccountTypes = new Set<string>(["checking", "savings", "
 
 export async function resolveDb(database?: AppDb) {
   return database ?? getFinanceDatabase();
-}
-
-export function formatLocalDate(date: Date) {
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
 }
 
 export function parseUtcDate(value: string) {
@@ -41,23 +34,6 @@ export function addDays(value: string, amount: number) {
   const date = parseUtcDate(value);
   date.setUTCDate(date.getUTCDate() + amount);
   return formatUtcDate(date);
-}
-
-export function normalizeStrictDate(value: string, fieldName: string) {
-  try {
-    normalizeDate(value);
-  } catch {
-    throw new DomainError(
-      "INVALID_DATE",
-      `${fieldName} must use YYYY-MM-DD format.`
-    );
-  }
-
-  if (formatUtcDate(parseUtcDate(value)) !== value) {
-    throw new DomainError("INVALID_DATE", `${fieldName} must be a valid calendar date.`);
-  }
-
-  return value;
 }
 
 export function getMonth(value: string) {
@@ -173,16 +149,16 @@ export function validateDateRange(startDate: string, endDate: string, period: Pr
 
 export function parseProjectedBalanceSearchParams(
   searchParams: URLSearchParams,
-  now = new Date()
+  today = getFinanceToday()
 ): ProjectedBalanceRequest {
   const rawPeriod = searchParams.get("period") ?? "next_income";
   const period = z.enum(projectedBalancePeriods).parse(rawPeriod);
-  const startDate = normalizeStrictDate(
-    searchParams.get("startDate") ?? formatLocalDate(now),
+  const startDate = normalizeDate(
+    searchParams.get("startDate") ?? today,
     "startDate"
   );
   const customEndDate = searchParams.get("endDate")
-    ? normalizeStrictDate(searchParams.get("endDate") as string, "endDate")
+    ? normalizeDate(searchParams.get("endDate") as string, "endDate")
     : undefined;
   const endDate = resolvePresetEndDate(period, startDate, customEndDate);
   const minimumReserveCents = Number(searchParams.get("minimumReserveCents") ?? 0);

@@ -1,5 +1,5 @@
 import type { AccountRow, CategoryRow } from "@/lib/interfaces/components/settings-view";
-import type { PluggyAccountRow, PluggyAttentionItem, PluggyIdentityDraft, PluggyIdentityView, PluggyInvoiceReconciliation, PluggyItemView, PluggyLinkDraft, PluggySyncRunView } from "@/lib/interfaces/pluggy";
+import type { PluggyAccountRow, PluggyAttentionItem, PluggyIdentityDraft, PluggyIdentityView, PluggyInvoiceReconciliation, PluggyItemView, PluggyLinkDraft, PluggyOutdatedBanks, PluggySyncRunView } from "@/lib/interfaces/pluggy";
 import type { PluggyPendingCategoryGroup } from "@/lib/interfaces/pluggy-category-rules";
 import type { PluggyInvestmentHoldingOption, PluggyInvestmentView } from "@/lib/interfaces/pluggy-investments";
 
@@ -49,3 +49,4 @@ export type OpenFinanceLinkRowProps = {
 };
 
 export type PluggyDailySyncProps = { demoMode: boolean };
+export type PluggyPartialSyncDetailsProps = { banks: PluggyOutdatedBanks };

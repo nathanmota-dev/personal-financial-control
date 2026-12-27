@@ -6,13 +6,16 @@ import type {
   PluggyInvoiceReconciliationStatus,
   PluggyItemView,
   PluggyLinkView,
+  PluggyOutdatedBanks,
   PluggySyncRunStatus,
+  PluggySyncSummary,
 } from "@/lib/interfaces/pluggy";
 import type { CategoryRow } from "@/lib/interfaces/components/settings-view";
 import type { PluggyCategoryRuleDirection, PluggyCategoryRuleTarget } from "@/lib/interfaces/pluggy-category-rules";
 import { isPendingCategory } from "@/lib/pending-category";
+import { FINANCE_TIME_ZONE, financeDayOf, todayDate } from "@/lib/utils/finance-date";
 
-export const pluggyTimeZone = "America/Sao_Paulo";
+export const pluggyTimeZone = FINANCE_TIME_ZONE;
 
 export const pluggyAccountKindLabels: Record<PluggyAccountKind, string> = { bank: "Conta bancária", credit: "Cartão de crédito" };
 export const pluggyRunStatusLabels: Record<PluggySyncRunStatus, string> = {
@@ -31,6 +34,7 @@ export const pluggyBankCountLabels: readonly (readonly [string, string])[] = [
   ["bankInvestmentWithdrawal", "resgates"],
   ["bankUpdated", "atualizados"],
   ["bankCancelled", "cancelados"],
+  ["bankCorrections", "correções do banco a conferir"],
   ["bankIgnored", "ignorados"],
 ];
 
@@ -79,6 +83,8 @@ export const pluggyAttentionLabels: Record<PluggyAttentionReason, string> = {
   possible_own_transfer: "Pode ser transferência própria; foi importado como lançamento comum.",
   missing_other_own_account: "Transferência própria sem a outra conta. Escolha uma conta em Outras contas próprias.",
   missing_investment_category: "Crie uma categoria do grupo investimento para importar este movimento.",
+  bank_entry_changed: "O banco alterou este lançamento depois da importação. Nada foi mudado no app; confira e ajuste, se for o caso.",
+  bank_entry_removed: "O banco não informa mais este lançamento. Nada foi apagado no app; confira e exclua, se for o caso.",
   card_total_residual: "Nem todas as parcelas foram recebidas. O total da compra pode diferir do banco em até o valor indicado.",
   card_locked_by_paid_bill: "O banco alterou esta compra, mas uma fatura paga impede a mudança. Valor indicado: total informado pelo banco.",
   card_missing_account_currency: "Compra em moeda estrangeira sem o valor em reais. Não foi importada, e o valor indicado está na moeda original.",
@@ -109,15 +115,13 @@ export function formatPluggyDateTime(value: string | null) {
   return value ? new Date(value).toLocaleString("pt-BR", { timeZone: pluggyTimeZone }) : "Não informado";
 }
 
-const pluggyDayFormat = new Intl.DateTimeFormat("en-CA", { timeZone: pluggyTimeZone });
-
 /** Calendar day (YYYY-MM-DD) of an instant in Pluggy's time zone. */
 export function pluggyDayOf(date: Date) {
-  return pluggyDayFormat.format(date);
+  return financeDayOf(date);
 }
 
 export function pluggyToday() {
-  return pluggyDayOf(new Date());
+  return todayDate();
 }
 
 /** Keeps saved links visible when Pluggy cannot list the accounts of a connection. */
@@ -136,6 +140,12 @@ export function buildPluggyAccountRows(item: PluggyItemView, links: PluggyLinkVi
     link,
   }));
   return [...remote, ...orphaned];
+}
+
+/** Reads only the bank labels, so account names and provider errors never reach the message. */
+export function pluggyOutdatedBanks(summary: PluggySyncSummary | null | undefined): PluggyOutdatedBanks {
+  const labels = (summary?.failures ?? []).map((failure) => (failure.scope === "item" ? failure.label : failure.itemLabel)?.trim() ?? "");
+  return { names: [...new Set(labels.filter(Boolean))], hasUnnamed: labels.includes("") };
 }
 
 export async function pluggyRequest<T>(path: string, method = "GET", body?: unknown): Promise<T> {

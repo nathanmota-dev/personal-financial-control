@@ -31,7 +31,7 @@ export async function markRecurringExpensePaid(templateId: string, month: string
     description: template.description,
     status: "posted",
     recurringTemplateId: template.id,
-  }, db);
+  }, db, { recurringOccurrence: true });
   await markTemplateGenerated(template, competenceMonth, db);
   return created;
 }

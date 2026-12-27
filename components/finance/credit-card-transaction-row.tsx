@@ -17,7 +17,7 @@ export function CreditCardTransactionRow({
   entry,
 }: CreditCardTransactionRowProps) {
   const { formatCurrency } = useFinancialFormatter();
-  const isAdjustment = entry.kind === "adjustment" || entry.amountCents < 0;
+  const isAdjustment = entry.kind === "adjustment" || entry.amountCents < 0 || (entry.totalAmountCents ?? 0) < 0;
   const actionCharge = entry.chargeId && entry.totalAmountCents
     ? {
         id: entry.chargeId,

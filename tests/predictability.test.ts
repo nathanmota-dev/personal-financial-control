@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { recurringOccurrenceLinks, transactionFundingLinks } from "@/lib/db/schema";
+import { recurringOccurrenceLinks, transactionFundingLinks, transactions } from "@/lib/db/schema";
 import { createCreditCardCharge } from "@/lib/server/credit-card";
 import { createCreditCardBillPayment, upsertCreditCardBill } from "@/lib/server/credit-card-bills";
 import { getPredictability } from "@/lib/server/predictability";
@@ -105,7 +105,8 @@ describe("predictability data", () => {
     await entry("Cancelado", 9000, "2026-07-02", { status: "cancelled" });
     await entry("Fora do ciclo", 9000, "2026-08-01");
     await entry("Receita avulsa", 9000, "2026-07-02", { type: "income", categoryId: salary.id });
-    await entry("Compra antiga no cartão", 9000, "2026-07-02", { accountId: card.id });
+    // Stored before the service refused common transactions on a card.
+    await db.insert(transactions).values({ accountId: card.id, categoryId: groceries.id, type: "expense", status: "posted", amountCents: 9000, transactionDate: "2026-07-02", competenceMonth: "2026-07", description: "Compra antiga no cartão" });
     const funded = await entry("Pago pela reserva", 9000, "2026-07-02", { accountId: savings.id });
     const withdrawal = await entry("Resgate", 9000, "2026-07-02", { accountId: savings.id, type: "investment_withdrawal", categoryId: brokerage.id });
     await db.insert(transactionFundingLinks).values({

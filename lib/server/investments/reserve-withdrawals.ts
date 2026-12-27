@@ -2,6 +2,7 @@ import { investmentHoldings, investmentPortfolio, investmentPositionSnapshots, t
 import type { ClassifyReserveWithdrawalInput, PendingReserveWithdrawal, TrackedWithdrawal } from "@/lib/interfaces/reserve-withdrawal";
 import { classifyReserveWithdrawal, reserveAfterWithdrawal } from "@/lib/reserve-withdrawal";
 import { invariant } from "@/lib/server/errors";
+import { financeDayOf } from "@/lib/utils/finance-date";
 import { currentTimestamp } from "@/lib/server/finance";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
@@ -15,7 +16,7 @@ const classifySchema = z.object({ transactionId: z.string().uuid(), origin: z.en
 
 /** The date the reserve amount was set. Rows from before the column existed fall back to their last update. */
 export function reserveConfiguredOn(portfolio: PortfolioRow) {
-  return portfolio.reserveConfiguredOn ?? portfolio.updatedAt.toISOString().slice(0, 10);
+  return portfolio.reserveConfiguredOn ?? financeDayOf(portfolio.updatedAt);
 }
 
 /** The only writer of reserve changes that do not come from the user, so the date it was set is kept. */

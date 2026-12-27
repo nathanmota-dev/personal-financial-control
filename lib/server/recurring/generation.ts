@@ -115,7 +115,8 @@ async function generateMissingOccurrences(
         status: template.type === "expense" && transactionDate > today ? "pending" : "posted",
         recurringTemplateId: template.id,
       },
-      db
+      db,
+      { recurringOccurrence: true }
     );
 
     await markTemplateGenerated(template, competenceMonth, db);

@@ -3,6 +3,7 @@ import { eq, inArray } from "drizzle-orm";
 import { pluggyImportLedger, transactions } from "@/lib/db/schema";
 import type { BankImportScope, BankImportRunState, PluggyBankRow } from "@/lib/interfaces/pluggy-bank-import";
 import type { PluggyAccountSyncStep, PluggyLinkRecord, PluggySyncStepContext } from "@/lib/interfaces/pluggy";
+import { reportBankCorrections } from "../bank-import/corrections";
 import { createBankRecord, recordCardPayment } from "../bank-import/create-record";
 import { importOwnTransfer } from "../bank-import/own-transfer";
 import { adoptReplacedRow, cancelMissingPendingRows, replaceableRows, resyncExistingRow } from "../bank-import/resync";
@@ -32,7 +33,7 @@ export const importBankTransactionsStep: PluggyAccountSyncStep = {
   scope: "account",
   async run(context, link) {
     if (link.kind !== "bank") return;
-    const [run, { rows, fingerprints, ignored }] = await Promise.all([bankImportRunState(context), readBankRows(context, link)]);
+    const [run, { rows, fingerprints, reported, ignored }] = await Promise.all([bankImportRunState(context), readBankRows(context, link)]);
     const scope = await createScope(context, link, run, fingerprints);
     const seen: string[] = [];
     for (const row of rows) {
@@ -45,6 +46,7 @@ export const importBankTransactionsStep: PluggyAccountSyncStep = {
       }
     }
     await cancelMissingPendingRows(scope);
+    await reportBankCorrections(scope, reported);
     if (seen.length) await context.write((db) => db.update(pluggyImportLedger).set({ lastSeenAt: context.now, updatedAt: context.now }).where(inArray(pluggyImportLedger.fingerprint, seen)));
     if (ignored) scope.counts.bankIgnored = ignored;
     return { counts: scope.counts, attention: scope.attention };
