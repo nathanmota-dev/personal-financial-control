@@ -41,9 +41,7 @@ export async function createCategoryAction(input: Parameters<typeof createCatego
 
 export async function updateCategoryAction(input: Parameters<typeof updateCategory>[0]) {
   await requireActionSession();
-  const result = await updateCategory(input);
-  revalidateFinanceViews();
-  return result;
+  return runFinanceAction(() => updateCategory(input));
 }
 
 export async function archiveCategoryAction(id: string) {

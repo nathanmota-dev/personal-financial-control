@@ -126,7 +126,7 @@ const cases = [
     service: service1.updateCategory,
     args: [payload],
     forwarded: [payload],
-    wrapped: false,
+    wrapped: true,
     output: "result",
   },
   {

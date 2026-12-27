@@ -3,12 +3,14 @@
 import { CategoryPreview } from "@/components/finance/category-markers/category-preview";
 import { useCategoryMarker } from "@/components/finance/category-markers/context";
 import { CategoryGroupPicker } from "@/components/finance/category-markers/group-picker";
+import { CategorySplitNotice } from "@/components/finance/category-split-notice";
 import { FinanceField } from "@/components/finance/finance-field";
 import { Button } from "@/components/ui/button";
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CATEGORY_CATALOG } from "@/lib/category-catalog";
+import { changesExpenseSplit } from "@/lib/category-groups";
 import { findCatalogCategory } from "@/lib/category-markers";
 import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 import { categoryGroupLabels } from "@/lib/finance-ui";
@@ -24,7 +26,14 @@ export function CategorySetupDialogContent({ category, name, isPending, selected
         <DialogTitle>{category ? "Editar categoria" : "Nova categoria"}</DialogTitle>
         <DialogDescription>Escolha o grupo correto para combinar com os tipos de lançamento.</DialogDescription>
       </DialogHeader>
-      <form action={onSubmit} className="grid gap-5">
+      {/* A form action would clear the typed fields when the server refuses the change. */}
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSubmit(new FormData(event.currentTarget));
+        }}
+        className="grid gap-5"
+      >
         <CategoryPreview name={name.trim()} group={selectedGroup} marker={marker} />
         <FinanceField label="Nome">
           <Input
@@ -42,6 +51,7 @@ export function CategorySetupDialogContent({ category, name, isPending, selected
         <div className="grid gap-2">
           <span id="category-group-label" className="text-xs font-medium text-muted-foreground">Grupo</span>
           <CategoryGroupPicker name="group" value={selectedGroup} onValueChange={onGroupChange} aria-labelledby="category-group-label" />
+          {category && changesExpenseSplit(category.group, selectedGroup) ? <CategorySplitNotice /> : null}
         </div>
         <FinanceField label="Descrição (opcional)">
           <Textarea
