@@ -3,12 +3,18 @@ import { guardCases, request, routeDatabase } from "../../../../helpers/route";
 import { pluggyApi, pluggyGuardCases } from "../helpers";
 import * as route from "@/app/api/pluggy/sync/route";
 import { getFinanceDatabase } from "@/lib/db";
+import { synchronizeDatabase } from "@/lib/db/replica";
 import { getPluggyClient } from "@/lib/server/pluggy/config";
 
 vi.mock("@/lib/server/pluggy/config", async (original) => ({
   ...(await original<typeof import("@/lib/server/pluggy/config")>()),
   getPluggyClient: vi.fn(),
 }));
+
+vi.mock("@/lib/db/replica", async (original) => {
+  const replica = await original<typeof import("@/lib/db/replica")>();
+  return { ...replica, synchronizeDatabase: vi.fn(replica.synchronizeDatabase) };
+});
 
 routeDatabase();
 guardCases(route);
@@ -30,6 +36,7 @@ it("starts a run, records it and returns it as the latest", async () => {
   expect(response.status).toBe(200);
   const body = await response.json();
   expect(body.run).toMatchObject({ status: "success", summary: { dryRun: false, items: { total: 1, failed: 0 } } });
+  expect(synchronizeDatabase).toHaveBeenCalledTimes(1);
   await expect((await route.GET(request())).json()).resolves.toMatchObject({ run: { id: body.run.id, status: "success" }, running: false });
 });
 
@@ -37,6 +44,7 @@ it("supports a dry run that records nothing", async () => {
   await addItem();
   const body = await (await route.POST(request("POST", { dryRun: true }))).json();
   expect(body.run).toMatchObject({ id: null, summary: { dryRun: true } });
+  expect(synchronizeDatabase).not.toHaveBeenCalled();
   await expect((await route.GET(request())).json()).resolves.toMatchObject({ run: null });
 });
 

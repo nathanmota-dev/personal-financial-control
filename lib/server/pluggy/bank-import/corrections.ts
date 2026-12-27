@@ -7,6 +7,7 @@ import { bump } from "./scope";
 
 /** Both timestamps are set on insert, so a later one means that the entry was edited. */
 const UNTOUCHED_TOLERANCE_MS = 1000;
+const BASELINE_BATCH_SIZE = 100;
 
 function transactionLocal(row: BankImportLocalRow): BankCorrectionLocal {
   const isUntouched = row.updatedAt.getTime() - row.createdAt.getTime() < UNTOUCHED_TOLERANCE_MS;
@@ -109,8 +110,13 @@ async function missingEntries({ context, link, run }: BankImportScope, reported:
 
 async function saveBaselines({ context }: BankImportScope, baselines: Map<string, BankLedgerBaseline>) {
   if (!baselines.size) return;
+  const entries = [...baselines];
   await context.write((db) => db.transaction(async (tx) => {
-    for (const [fingerprint, baseline] of baselines) await tx.update(pluggyImportLedger).set(baseline).where(eq(pluggyImportLedger.fingerprint, fingerprint));
+    // The remote client sends concurrent statements in one request. One at a time, the first run after an update takes minutes.
+    for (let start = 0; start < entries.length; start += BASELINE_BATCH_SIZE) {
+      await Promise.all(entries.slice(start, start + BASELINE_BATCH_SIZE).map(([fingerprint, baseline]) =>
+        tx.update(pluggyImportLedger).set(baseline).where(eq(pluggyImportLedger.fingerprint, fingerprint))));
+    }
   }));
 }
 
