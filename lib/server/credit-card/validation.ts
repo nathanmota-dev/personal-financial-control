@@ -88,12 +88,14 @@ export function resolveFirstInvoiceMonth(purchaseDate: string, creditClosingDay:
   return purchaseDay <= creditClosingDay ? purchaseMonth : shiftMonth(purchaseMonth, 1);
 }
 
+/** The first installments take the leftover cents, so the parts add up exactly to the total. A refund mirrors a purchase of the same amount. */
 export function splitInstallmentAmounts(totalAmountCents: number, installmentCount: number) {
-  const baseAmountCents = Math.floor(totalAmountCents / installmentCount);
   const remainderCents = totalAmountCents % installmentCount;
+  const baseAmountCents = (totalAmountCents - remainderCents) / installmentCount;
+  const extraCent = Math.sign(totalAmountCents);
 
   return Array.from({ length: installmentCount }, (_, index) =>
-    baseAmountCents + (index < remainderCents ? 1 : 0)
+    baseAmountCents + (index < Math.abs(remainderCents) ? extraCent : 0)
   );
 }
 
