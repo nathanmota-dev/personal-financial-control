@@ -94,10 +94,11 @@ async function runAccountStep(step: Extract<PluggySyncStep, { scope: "account" }
   const itemsById = new Map(items.map((item) => [item.id, item]));
   for (const link of links) {
     if (state.failedLinks.has(link.id) || state.failedItems.has(link.itemId)) continue;
+    const item = itemsById.get(link.itemId);
     try {
-      addResult(state.summary, await step.run(state.context, link, itemsById.get(link.itemId)!));
+      addResult(state.summary, await step.run(state.context, link, item!));
     } catch (error) {
-      recordFailure(state.summary, { scope: "account", step: step.name, targetId: link.id, label: link.remoteName }, error);
+      recordFailure(state.summary, { scope: "account", step: step.name, targetId: link.id, label: link.remoteName, itemLabel: item?.label }, error);
       state.failedLinks.add(link.id);
     }
   }
