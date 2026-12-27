@@ -19,9 +19,7 @@ import { revalidateFinanceViews,runFinanceAction } from "./action-runtime";
 
 export async function createTransferAction(input: Parameters<typeof createTransfer>[0]) {
   await requireActionSession();
-  const result = await createTransfer(input);
-  revalidateFinanceViews();
-  return result;
+  return runFinanceAction(() => createTransfer(input));
 }
 
 export async function createCreditCardChargeAction(

@@ -11,6 +11,7 @@ normalizeCompetenceMonth,
 normalizeDate
 } from "@/lib/server/finance";
 import { getFinanceToday } from "@/lib/server/runtime";
+import { hasDateFormat } from "@/lib/utils/calendar-date";
 import { z } from "zod";
 
 
@@ -39,7 +40,7 @@ export const optionalMonthSchema = z
       return null;
     }
 
-    if (/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(value)) {
+    if (hasDateFormat(value)) {
       return normalizeDate(value).slice(0, 7);
     }
 
@@ -98,7 +99,7 @@ export function normalizeNullableMonth(value: string | null | undefined) {
     return null;
   }
 
-  if (/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(value)) {
+  if (hasDateFormat(value)) {
     return normalizeDate(value).slice(0, 7);
   }
 
