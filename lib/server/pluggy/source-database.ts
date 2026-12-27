@@ -11,8 +11,8 @@ import type { PluggyDeferTask } from "@/lib/interfaces/pluggy";
 let sourceDatabase: AppDb | undefined;
 
 /**
- * The replica client is synchronous: each write waits for Turso on the main thread, so a long run would leave
- * every page without a response. A run uses the remote connection instead, and the pages keep reading the replica.
+ * The replica client pulls the changes after each write, and a pull blocks the main thread until Turso responds.
+ * Over a long run that would leave the pages without a response, so a run uses the remote connection and pulls once.
  */
 export async function getPluggySyncDatabase(): Promise<AppDb> {
   const env = getServerEnv();

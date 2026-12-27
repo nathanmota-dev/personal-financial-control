@@ -23,11 +23,13 @@ function rawClient() {
   };
 }
 let raw: ReturnType<typeof rawClient>;
+let remote: { execute: ReturnType<typeof vi.fn>; close: ReturnType<typeof vi.fn> };
 beforeEach(() => {
   directory = mkdtempSync(join(tmpdir(), "pfc-replica-test-"));
   env = { NODE_ENV: "test", DEMO_MODE: false, DATABASE_URL: "libsql://example.invalid", TOKEN: "test", DATA_ENCRYPTION_KEY: "test-key", TURSO_REPLICA_PATH: join(directory, "replica", "finance.db"), TURSO_SYNC_INTERVAL: 30, INVESTMENT_QUOTE_MIN_INTERVAL_MINUTES: 30 };
   raw = rawClient(); runtimes = [];
-  vi.mocked(createClient).mockImplementation((config) => { writeFileSync(fileURLToPath(config.url), "replica"); return raw as never; });
+  remote = { execute: vi.fn().mockResolvedValue({ rows: [], rowsAffected: 1 }), close: vi.fn() };
+  vi.mocked(createClient).mockImplementation((config) => { if (!config.syncUrl) return remote as never; writeFileSync(fileURLToPath(config.url), "replica"); return raw as never; });
 });
 afterEach(() => {
   for (const runtime of runtimes) runtime.close();
@@ -71,6 +73,33 @@ describe("replica lifecycle", () => {
     await runtime.client.execute("INSERT INTO account VALUES (1)");
     expect(runtime.status().state).toBe("ready");
   });
+  it("sends writes to the remote and pulls them before resolving, without announcing a new revision", async () => {
+    const runtime = await start();
+    await runtime.client.execute("INSERT INTO account VALUES (1)");
+    expect(createClient).toHaveBeenCalledWith(expect.objectContaining({ url: env.DATABASE_URL, authToken: "test" }));
+    expect(remote.execute).toHaveBeenCalledOnce();
+    expect(raw.execute).not.toHaveBeenCalledWith("INSERT INTO account VALUES (1)", undefined);
+    expect(raw.sync).toHaveBeenCalledTimes(2);
+    expect(runtime.status().revision).toBe(1);
+  });
+  it("waits for the remote to publish a write, up to a limit", async () => {
+    const runtime = await start();
+    raw.sync.mockResolvedValueOnce({ frames_synced: 0 });
+    await runtime.client.execute("INSERT INTO account VALUES (1)");
+    expect(raw.sync).toHaveBeenCalledTimes(3);
+    raw.sync.mockResolvedValue({ frames_synced: 0 });
+    await runtime.client.execute("INSERT INTO account VALUES (1)");
+    expect(raw.sync).toHaveBeenCalledTimes(6);
+    expect(runtime.status().state).toBe("ready");
+  });
+  it("keeps a saved write successful when the pull fails, and only suspends the next ones", async () => {
+    const runtime = await start();
+    raw.sync.mockRejectedValueOnce(new Error("offline"));
+    await expect(runtime.client.execute("INSERT INTO account VALUES (1)")).resolves.toMatchObject({ rowsAffected: 1 });
+    expect(runtime.status().state).toBe("unavailable");
+    await expect(runtime.client.execute("INSERT INTO account VALUES (1)")).rejects.toMatchObject({ code: "DATABASE_UNAVAILABLE" });
+    expect(remote.execute).toHaveBeenCalledOnce();
+  });
   it("serializes a write behind a pending sync", async () => {
     const runtime = await start();
     let release!: (value: { frames_synced: number }) => void;
@@ -87,7 +116,8 @@ describe("replica lifecycle", () => {
     const runtime = await start();
     vi.setSystemTime(Date.now() + 31000);
     await runtime.client.execute("INSERT INTO account VALUES (1)");
-    expect(raw.sync).toHaveBeenCalledTimes(2);
+    // Startup, the refresh and the pull of the write itself.
+    expect(raw.sync).toHaveBeenCalledTimes(3);
   });
   it("runs one periodic sync and stops the timer on close", async () => {
     vi.useFakeTimers();
@@ -119,14 +149,14 @@ describe("replica lifecycle", () => {
     const first = getReplicaRuntime(env);
     expect(getReplicaRuntime(env)).toBe(first);
     runtimes.push(await first);
-    expect(createClient).toHaveBeenCalledOnce();
+    expect(createClient).toHaveBeenCalledTimes(2);
     expect(() => getReplicaRuntime({ ...env, TOKEN: "another" })).toThrow("Restart");
   });
   it("allows initialization retry after failure", async () => {
     raw.sync.mockRejectedValueOnce(new Error("offline"));
     await expect(getReplicaRuntime(env)).rejects.toThrow("offline");
     runtimes.push(await getReplicaRuntime(env));
-    expect(createClient).toHaveBeenCalledTimes(2);
+    expect(createClient).toHaveBeenCalledTimes(4);
   });
   it("returns non-replica statuses without accessing the filesystem or remote", async () => {
     vi.stubEnv("DEMO_MODE", "true");

@@ -6,6 +6,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient } from "@libsql/client";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrateDatabase } from "../../lib/db/migrate";
 import { protectContentPersistence } from "../../lib/db/content-persistence";
@@ -41,6 +42,23 @@ async function main() {
     assert.equal((await listAccounts({}, dbB)).some(row => row.id === account.id), false);
     await b.sync();
     assert.equal((await listAccounts({}, dbB)).find(row => row.id === account.id)?.initialBalanceCents, 12345);
+    // Both replicas edit the same row: the second one must not write back the value that it still has locally.
+    const sameAccount = eq(schema.accounts.id, account.id);
+    await dbA.update(schema.accounts).set({ initialBalanceCents: 500 }).where(sameAccount);
+    await dbB.update(schema.accounts).set({ name: `${accountName} edited` }).where(sameAccount);
+    const merged = (await listAccounts({}, dbB)).find(row => row.id === account.id);
+    assert.equal(merged?.initialBalanceCents, 500);
+    assert.equal(merged?.name, `${accountName} edited`);
+    await dbA.update(schema.accounts).set({ name: accountName }).where(sameAccount);
+    let committed = false;
+    const write = dbA.transaction(async tx => {
+      await tx.insert(schema.accounts).values({ name: `${accountName} second`, type: "checking", initialBalanceCents: 0 });
+      assert.equal((await listAccounts({}, dbA)).some(row => row.name === `${accountName} second`), false);
+    }).then(() => { committed = true; });
+    assert.equal((await listAccounts({}, dbA)).some(row => row.id === account.id), true);
+    assert.equal(committed, false);
+    await write;
+    assert.equal((await listAccounts({}, dbA)).some(row => row.name === `${accountName} second`), true);
     await assert.rejects(dbA.transaction(async tx => {
       await tx.insert(schema.accounts).values({ name: "Rolled back", type: "checking", initialBalanceCents: 0 });
       throw new Error("rollback probe");

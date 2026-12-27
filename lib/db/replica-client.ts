@@ -1,4 +1,4 @@
-import type { Client, InArgs, InStatement, Transaction, TransactionMode } from "@libsql/client";
+import type { Client, InArgs, InStatement, ResultSet, Transaction, TransactionMode } from "@libsql/client";
 import type { ReplicaClientHooks } from "@/lib/interfaces/database-replica";
 import { databaseUnavailable, isConnectionFailure } from "./replica-errors";
 
@@ -7,7 +7,15 @@ function isRead(statement: InStatement) {
   return /^\s*select\b/i.test(sql);
 }
 
-export function serializeReplicaClient(raw: Client, hooks: ReplicaClientHooks) {
+function changed(results: ResultSet[]) {
+  return results.some((result) => result.rowsAffected > 0);
+}
+
+/**
+ * Reads use the local replica and writes use the remote connection. The replica could also write, but it sends each
+ * statement in separate requests and blocks the whole server while it waits for every one of them.
+ */
+export function serializeReplicaClient(raw: Client, remote: Client, hooks: ReplicaClientHooks) {
   let tail = Promise.resolve();
   async function acquire() {
     let release!: () => void;
@@ -20,31 +28,39 @@ export function serializeReplicaClient(raw: Client, hooks: ReplicaClientHooks) {
     const release = await acquire();
     try { return await operation(); } finally { release(); }
   }
-  async function perform<T>(operation: () => Promise<T>, write: boolean) {
-    if (write) await hooks.beforeWrite();
+  async function write<T>(operation: () => Promise<T>, hasChanges: (result: T) => boolean) {
+    await hooks.beforeWrite();
     return exclusive(async () => {
-      if (write) hooks.assertWritable();
-      return translateFailure(operation, write, hooks.failed);
+      hooks.assertWritable();
+      const result = await translateFailure(operation, true, hooks.failed);
+      if (hasChanges(result)) await hooks.afterWrite();
+      return result;
     });
+  }
+  function execute(client: Client, statement: InStatement, args?: InArgs) {
+    return typeof statement === "string" ? client.execute(statement, args) : client.execute(statement);
   }
   const client: Client = {
     get closed() { return raw.closed; },
     protocol: raw.protocol,
-    execute: (statement: InStatement, args?: InArgs) => perform(() => typeof statement === "string" ? raw.execute(statement, args) : raw.execute(statement), !isRead(statement)),
-    batch: (statements, mode) => perform(() => raw.batch(statements, mode), true),
-    executeMultiple: (sql) => perform(() => raw.executeMultiple(sql), true),
+    // A read does not wait for a write in progress: it shows the last synchronized data.
+    execute: (statement: InStatement, args?: InArgs) => isRead(statement)
+      ? translateFailure(() => execute(raw, statement, args), false, hooks.failed)
+      : write(() => execute(remote, statement, args), (result) => changed([result])),
+    batch: (statements, mode) => write(() => remote.batch(statements, mode), changed),
+    executeMultiple: (sql) => write(() => remote.executeMultiple(sql), () => true),
     // Schema changes belong on the remote connection, never on this file.
     migrate: async () => { throw new Error("Run migrations on the remote database before syncing the replica."); },
     sync: () => exclusive(() => raw.sync()),
     reconnect: () => exclusive(async () => { raw.reconnect(); }),
-    close: () => raw.close(),
+    close: () => { raw.close(); remote.close(); },
     transaction: async (mode?: TransactionMode) => {
       await hooks.beforeWrite();
       const release = await acquire();
       try {
         hooks.assertWritable();
-        const transaction = await translateFailure(() => raw.transaction(mode), false, hooks.failed);
-        return serializedTransaction(transaction, release, hooks.failed);
+        const transaction = await translateFailure(() => remote.transaction(mode ?? "write"), false, hooks.failed);
+        return serializedTransaction(transaction, release, hooks);
       } catch (error) { release(); throw error; }
     },
   };
@@ -60,22 +76,30 @@ async function translateFailure<T>(operation: () => Promise<T>, uncertain: boole
   }
 }
 
-function serializedTransaction(raw: Transaction, release: () => void, failed: () => void): Transaction {
+function serializedTransaction(raw: Transaction, release: () => void, { failed, afterWrite }: ReplicaClientHooks): Transaction {
   let finished = false;
+  let wrote = false;
   async function end(commit: boolean) {
     if (finished) return;
     finished = true;
     try {
-      await translateFailure(() => commit ? raw.commit() : raw.rollback(), commit, failed);
-    } finally {
-      try { raw.close(); } finally { release(); }
-    }
+      try { await translateFailure(() => commit ? raw.commit() : raw.rollback(), commit, failed); } finally { raw.close(); }
+      if (commit && wrote) await afterWrite();
+    } finally { release(); }
   }
   return {
     get closed() { return finished || raw.closed; },
-    execute: (statement) => translateFailure(() => raw.execute(statement), false, failed),
-    batch: (statements) => translateFailure(() => raw.batch(statements), false, failed),
-    executeMultiple: (sql) => translateFailure(() => raw.executeMultiple(sql), false, failed),
+    execute: async (statement) => {
+      const result = await translateFailure(() => raw.execute(statement), false, failed);
+      wrote ||= changed([result]);
+      return result;
+    },
+    batch: async (statements) => {
+      const results = await translateFailure(() => raw.batch(statements), false, failed);
+      wrote ||= changed(results);
+      return results;
+    },
+    executeMultiple: (sql) => { wrote = true; return translateFailure(() => raw.executeMultiple(sql), false, failed); },
     commit: () => end(true),
     rollback: () => end(false),
     close: () => {

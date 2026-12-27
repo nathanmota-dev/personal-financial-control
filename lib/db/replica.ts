@@ -5,9 +5,13 @@ import { createClient, type Client } from "@libsql/client";
 import journal from "@/drizzle/meta/_journal.json";
 import { getServerEnv, type ServerEnv } from "@/lib/env";
 import type { DatabaseSyncStatus, ReplicaGlobal, ReplicaRuntime } from "@/lib/interfaces/database-replica";
+import { keepAliveFetch } from "./keep-alive-fetch";
 import { serializeReplicaClient } from "./replica-client";
 import { databaseUnavailable } from "./replica-errors";
 import { reserveReplica } from "./replica-lock";
+
+const pullAttempts = 3;
+const pullRetryMs = 100;
 
 const shared = globalThis as typeof globalThis & { __pfcReplica?: ReplicaGlobal };
 
@@ -22,7 +26,9 @@ async function verifySchema(client: Client) {
 export async function openReplica(env: ServerEnv): Promise<ReplicaRuntime> {
   const reservation = reserveReplica(env.TURSO_REPLICA_PATH!, env.DATABASE_URL, env.DATA_ENCRYPTION_KEY!);
   let raw: Client;
+  let remote: Client;
   try {
+    remote = createClient({ url: env.DATABASE_URL, authToken: env.TOKEN, fetch: keepAliveFetch });
     raw = createClient({ url: pathToFileURL(reservation.file).href, syncUrl: env.DATABASE_URL,
       authToken: env.TOKEN, readYourWrites: true, offline: false, syncInterval: 0 });
     chmodSync(reservation.file, 0o600);
@@ -33,8 +39,18 @@ export async function openReplica(env: ServerEnv): Promise<ReplicaRuntime> {
   let closed = false;
   const failed = () => { status.state = "unavailable"; };
   const assertWritable = () => { if (closed || status.state !== "ready") throw databaseUnavailable(); };
-  const guarded = serializeReplicaClient(raw, {
-    failed, assertWritable,
+  // The write is already saved, so a failed pull must not be reported as a failed write. It only suspends new ones.
+  async function afterWrite() {
+    try {
+      for (let attempt = 1; attempt <= pullAttempts; attempt++) {
+        // Nothing to pull right after a write means that the remote has not published it to replicas yet.
+        if ((await raw.sync())?.frames_synced || attempt === pullAttempts) return;
+        await new Promise((resolve) => { setTimeout(resolve, pullRetryMs); });
+      }
+    } catch { failed(); }
+  }
+  const guarded = serializeReplicaClient(raw, remote, {
+    failed, assertWritable, afterWrite,
     beforeWrite: async () => {
       if (pending) await pending;
       assertWritable();
@@ -59,7 +75,7 @@ export async function openReplica(env: ServerEnv): Promise<ReplicaRuntime> {
     return pending;
   }
   try { await sync(); }
-  catch (error) { raw.close(); reservation.release(); throw error; }
+  catch (error) { guarded.client.close(); reservation.release(); throw error; }
   const timer = setInterval(() => { void sync().catch(() => {}); }, status.intervalSeconds * 1000);
   timer.unref();
   function close() {
@@ -67,7 +83,7 @@ export async function openReplica(env: ServerEnv): Promise<ReplicaRuntime> {
     closed = true;
     clearInterval(timer);
     process.removeListener("exit", close);
-    try { raw.close(); } finally { reservation.release(); }
+    try { guarded.client.close(); } finally { reservation.release(); }
   }
   process.once("exit", close);
   return { client: guarded.client, status: snapshot, sync, close };
