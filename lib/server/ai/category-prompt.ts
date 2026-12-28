@@ -2,13 +2,16 @@ import { z } from "zod";
 
 import type { CategoryGroup } from "@/lib/db/schema";
 import type {
+  AiCategoryExample,
   AiCategoryRequest,
   AiPromptBatch,
   AiPromptCategoryType,
   AiPromptDirection,
   AiPromptPayload,
+  AiPromptPrivacy,
 } from "@/lib/interfaces/ai-categorization";
 import type { PluggyCategoryRuleDirection } from "@/lib/interfaces/pluggy-category-rules";
+import { maskPendingGroup, maskPeople, PERSON_MASK } from "./mask-people";
 
 /** Pending groups sent per model call. Categories and examples repeat in every batch. */
 export const AI_CATEGORY_BATCH_SIZE = 50;
@@ -40,12 +43,27 @@ Regras:
 7. Responda todos os pendentes, cada um pelo seu id.
 8. "motivo" é uma frase curta explicando a escolha. "confianca" vai de 0 a 1; use 0 quando a categoria for null.`;
 
-export function buildCategorySystemPrompt() {
-  return SYSTEM_PROMPT;
+const MASK_RULE = `
+9. "${PERSON_MASK}" substitui um nome ocultado por privacidade. Use só as outras palavras; se elas não indicarem a categoria, responda null.`;
+
+/** `maskPeople` is false only when the model runs on this machine. */
+export function buildCategorySystemPrompt({ maskPeople: masked }: AiPromptPrivacy = { maskPeople: true }) {
+  return masked ? SYSTEM_PROMPT + MASK_RULE : SYSTEM_PROMPT;
 }
 
-/** Splits one request into model calls, giving every batch its own short aliases. */
-export function buildCategoryBatches({ categories, examples, pending }: AiCategoryRequest): AiPromptBatch[] {
+/** A hidden name teaches nothing, and would make every other hidden name look like the same person. */
+function exampleDescriptions(examples: AiCategoryExample[], masked: boolean) {
+  if (!masked) return examples;
+  return examples
+    .map((example) => ({ ...example, normalizedDescription: maskPeople(example.normalizedDescription) }))
+    .filter((example) => !example.normalizedDescription.includes(PERSON_MASK));
+}
+
+/**
+ * Splits one request into model calls, giving every batch its own short aliases. The aliases keep the real group, so
+ * an answer about a masked description still reaches the right records.
+ */
+export function buildCategoryBatches({ categories, examples, pending }: AiCategoryRequest, { maskPeople: masked }: AiPromptPrivacy = { maskPeople: true }): AiPromptBatch[] {
   const allowed = categories.filter((category) => categoryTypes[category.group]);
   if (!allowed.length || !pending.length) return [];
   const categoryAliases = new Map(allowed.map((category, index) => [`c${index + 1}`, category.id]));
@@ -56,7 +74,7 @@ export function buildCategoryBatches({ categories, examples, pending }: AiCatego
     tipo: categoryTypes[category.group]!,
     ...(category.description?.trim() ? { descricao: category.description.trim() } : {}),
   }));
-  const exemplos = examples.flatMap((example) => {
+  const exemplos = exampleDescriptions(examples, masked).flatMap((example) => {
     const categoria = aliasOf.get(example.categoryId);
     return categoria ? [{ descricao: example.normalizedDescription, direcao: directions[example.direction], categoria }] : [];
   });
@@ -64,13 +82,10 @@ export function buildCategoryBatches({ categories, examples, pending }: AiCatego
   for (let start = 0; start < pending.length; start += AI_CATEGORY_BATCH_SIZE) {
     const slice = pending.slice(start, start + AI_CATEGORY_BATCH_SIZE);
     const pendingAliases = new Map(slice.map((group, index) => [`p${index + 1}`, group]));
-    const pendentes = [...pendingAliases].map(([id, group]) => ({
-      id,
-      direcao: directions[group.direction],
-      descricao: group.normalizedDescription,
-      original: group.sampleDescription,
-      ocorrencias: group.occurrences,
-    }));
+    const pendentes = [...pendingAliases].map(([id, group]) => {
+      const text = masked ? maskPendingGroup(group) : { description: group.normalizedDescription, original: group.sampleDescription };
+      return { id, direcao: directions[group.direction], descricao: text.description, original: text.original, ocorrencias: group.occurrences };
+    });
     const payload: AiPromptPayload = { categorias, exemplos, pendentes };
     batches.push({ payload, aliases: { categories: categoryAliases, pending: pendingAliases } });
   }

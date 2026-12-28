@@ -59,6 +59,9 @@ export type AiPromptAliases = {
   pending: Map<string, AiPendingGroup>;
 };
 
+/** Whether names and documents of people are hidden before the text leaves this machine. */
+export type AiPromptPrivacy = { maskPeople: boolean };
+
 export type AiPromptBatch = { payload: AiPromptPayload; aliases: AiPromptAliases };
 
 export type AiPromptResult = { id: string; motivo: string; categoria: string | null; confianca: number };

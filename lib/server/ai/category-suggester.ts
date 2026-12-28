@@ -11,6 +11,7 @@ import type {
 } from "@/lib/interfaces/ai-categorization";
 import { categoryFitsDirection } from "@/lib/server/pluggy/category-rules";
 import { buildCategoryBatches, buildCategoryResponseSchema, buildCategorySystemPrompt } from "./category-prompt";
+import { staysOnThisMachine } from "./data-locality";
 import { createLanguageModel, languageModelOptions, languageModelTimeouts } from "./model";
 
 /** Below this the answer counts as "unknown": a wrong category costs more than a manual one. */
@@ -23,11 +24,12 @@ function modelGenerator(config: AiConfig): AiBatchGenerator {
   const model = createLanguageModel(config);
   const providerOptions = languageModelOptions(config);
   const { categorizeMs } = languageModelTimeouts(config);
+  const instructions = buildCategorySystemPrompt({ maskPeople: !staysOnThisMachine(config) });
   return async (batch) => {
     const schema = buildCategoryResponseSchema([...batch.aliases.categories.keys()]);
     const { output } = await generateText({
       model,
-      instructions: buildCategorySystemPrompt(),
+      instructions,
       prompt: JSON.stringify(batch.payload),
       output: Output.object({ schema, name: "categorizacao" }),
       maxRetries: 1,
@@ -73,7 +75,7 @@ export function createAiCategorySuggester(config: AiConfig, generate: AiBatchGen
   return {
     async suggest(request: AiCategoryRequest) {
       const suggestions: AiCategorySuggestion[] = [];
-      for (const batch of buildCategoryBatches(request)) {
+      for (const batch of buildCategoryBatches(request, { maskPeople: !staysOnThisMachine(config) })) {
         suggestions.push(...validateBatchResults(batch, await generate(batch), request.categories));
       }
       return suggestions;
