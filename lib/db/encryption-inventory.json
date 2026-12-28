@@ -38,6 +38,7 @@
     "id": "technical",
     "account_id": "technical",
     "category_id": "technical",
+    "refund_category_id": "technical",
     "recurring_template_id": "technical",
     "type": "text",
     "status": "text",
@@ -367,6 +368,7 @@
     "id": "technical",
     "normalized_description": "text",
     "direction": "text",
+    "match_type": "text",
     "category_id": "technical",
     "created_at": "timestamp",
     "updated_at": "timestamp"
@@ -395,6 +397,28 @@
     "limit_cents": "integer",
     "available_cents": "integer",
     "collected_at": "timestamp",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+  },
+  "pluggy_transfer_holds": {
+    "id": "technical",
+    "transfer_id": "technical",
+    "known_account_id": "technical",
+    "direction": "text",
+    "amount_cents": "integer",
+    "transfer_date": "text",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+  },
+  "change_history": {
+    "id": "technical",
+    "entity_type": "text",
+    "entity_id": "technical",
+    "action": "text",
+    "origin": "text",
+    "previous_value": "text",
+    "new_value": "text",
+    "reverts_id": "technical",
     "created_at": "timestamp",
     "updated_at": "timestamp"
   }

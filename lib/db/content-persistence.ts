@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Adapter preserves Drizzle's public generic API; runtime dispatch uses its table metadata. */
 import { withContentIndexes } from "@/lib/db/content-indexes";
 import { indexedPredicate,matches,parsePredicate } from "@/lib/db/content-query";
+import { captureChanges,isTrackedTable,readDeletedLinks } from "@/lib/db/change-capture";
 import { replicaError } from "@/lib/db/replica-errors";
 import { createContentQueryProcessors } from "@/lib/server/stages/create-content-query-processors";
 import { eq,getTableColumns,getTableName } from "drizzle-orm";
@@ -46,6 +47,7 @@ export function protectContentPersistence<T extends object>(database: T, insideT
       await ready();
       const name = Object.keys(tableConfigs).find((item) => tableConfigs[item].dbName === getTableName(table))!;
       const columns = getTableColumns(table);
+      const tracked = isTrackedTable(table);
       const run = async (db: any) => {
         if (operation === "insert") {
           const inputs = (Array.isArray(values) ? values : [values]).map((row) => withContentIndexes(table, row, true));
@@ -67,10 +69,13 @@ export function protectContentPersistence<T extends object>(database: T, insideT
             }
           }
           if (returning) statement = returning === true ? statement.returning() : statement.returning(returning);
-          return stripContentIndexes(await statement);
+          const inserted = await statement;
+          if (tracked) await captureChanges(db, table, inputs.map((row) => ({ before: null, after: row })));
+          return stripContentIndexes(inserted);
         }
         const predicate = parsePredicate(where);
         const rows = (await db.query[name].findMany({ where: indexedPredicate(predicate, table) })).filter((row: any) => matches(predicate, row));
+        const links = tracked && operation === "delete" ? await readDeletedLinks(db, table, rows) : undefined;
         // Started together: the remote client sends them in a single request, in this order.
         const changes = await Promise.all(rows.map(async (row: any) => {
           let statement = operation === "delete" ? db.delete(table) : db.update(table).set(withContentIndexes(table, { ...row, ...values }));
@@ -80,10 +85,11 @@ export function protectContentPersistence<T extends object>(database: T, insideT
           if (returning) statement = returning === true ? statement.returning() : statement.returning(returning);
           return await statement;
         }));
+        if (tracked) await captureChanges(db, table, rows.map((row: any) => ({ before: { ...row, links: links?.get(row.id) }, after: operation === "delete" ? null : { ...row, ...values } })));
         return stripContentIndexes(returning ? changes.flat() : []);
       };
       if (insideTransaction) return run(raw);
-      if (operation !== "insert") return raw.transaction(run);
+      if (operation !== "insert" || tracked) return raw.transaction(run);
       // An insert is a single statement, already atomic without the extra requests of a transaction.
       try { return await run(raw); } catch (error) { throw replicaError(error) ?? error; }
     }

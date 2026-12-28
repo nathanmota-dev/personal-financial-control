@@ -1,4 +1,5 @@
 import type { AppDb } from "@/lib/db";
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import { replicaError } from "@/lib/db/replica-errors";
 import { getAccountById } from "@/lib/server/accounts";
 import { DomainError } from "@/lib/server/errors";
@@ -52,7 +53,7 @@ export function failure(error: unknown) {
 export function handler<T>(callback: (input: T) => Promise<unknown>) {
   return async (input: T) => {
     try {
-      return success(await callback(input));
+      return success(await runWithChangeOrigin("mcp", () => callback(input)));
     } catch (error) {
       return failure(error);
     }

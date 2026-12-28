@@ -1,3 +1,4 @@
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import type { FinanceActionResult } from "@/lib/interfaces/finance-actions";
 import { DomainError } from "@/lib/server/errors";
 import { revalidatePath } from "next/cache";
@@ -73,7 +74,7 @@ export function actionError(error: unknown) {
 
 export async function runFinanceAction<T>(operation: () => Promise<T>): Promise<FinanceActionResult<T>> {
   try {
-    const data = await operation();
+    const data = await runWithChangeOrigin("screen", operation);
     revalidateFinanceViews();
     return { ok: true, data };
   } catch (error) {

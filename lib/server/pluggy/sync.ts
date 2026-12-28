@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 
 import type { AppDb } from "@/lib/db";
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import { pluggyItems } from "@/lib/db/schema";
 import { replicaError } from "@/lib/db/replica-errors";
 import type { AiCategorizationCounts, AiConfig } from "@/lib/interfaces/ai-categorization";
@@ -222,7 +223,7 @@ export async function runPluggySync(options: PluggySyncOptions) {
   if (runtime.syncRunning) throw new DomainError("PLUGGY_SYNC_RUNNING", "Já existe uma sincronização em andamento.", 409);
   runtime.syncRunning = true;
   try {
-    return await executeRun(options);
+    return await runWithChangeOrigin("pluggy", () => executeRun(options));
   } finally {
     runtime.syncRunning = false;
   }

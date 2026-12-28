@@ -1,4 +1,5 @@
 import type { AppDb } from "@/lib/db";
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import { recurringTemplates,transactions } from "@/lib/db/schema";
 import { currentTimestamp,normalizeCompetenceMonth } from "@/lib/server/finance";
 import { getFinanceToday } from "@/lib/server/runtime";
@@ -43,6 +44,10 @@ export async function settleDueRecurringExpenses(today: string, db: AppDb) {
 
 export async function generateRecurringTransactions(month: string, database?: AppDb) {
   const db = await resolveDb(database);
+  return runWithChangeOrigin("recurring", () => generateMonth(month, db));
+}
+
+async function generateMonth(month: string, db: AppDb) {
   const today = getFinanceToday();
   await settleDueRecurringExpenses(today, db);
   const competenceMonth = normalizeCompetenceMonth(month);

@@ -7,6 +7,7 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
 import { getFinanceDatabase } from "@/lib/db";
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import { accounts } from "@/lib/db/schema";
 import { createAccount } from "@/lib/server/accounts";
 import { assertNonCreditAccount } from "@/lib/server/transactions/account-rules";
@@ -37,7 +38,7 @@ async function handlePOST(request: Request) {
       );
     }
 
-    const { createdCategories, reusedCategories, createdTransactions, skippedTransactions } = await importFinancialRows({ flattenPayload, payload, db, account });
+    const { createdCategories, reusedCategories, createdTransactions, skippedTransactions } = await runWithChangeOrigin("import", () => importFinancialRows({ flattenPayload, payload, db, account }));
 
     return NextResponse.json({
       ok: true,

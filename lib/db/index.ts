@@ -1,3 +1,4 @@
+import { runWithoutChangeHistory } from "@/lib/db/change-origin";
 import { protectContentPersistence } from "@/lib/db/content-persistence";
 import { keepAliveFetch } from "@/lib/db/keep-alive-fetch";
 import { migrateDatabase } from "@/lib/db/migrate";
@@ -94,7 +95,7 @@ async function initializeDemoDatabase() {
   try {
     await migrateDatabase(database.$client);
 
-    await database.transaction(async (transaction) => {
+    await runWithoutChangeHistory(() => database.transaction(async (transaction) => {
       await transaction
         .insert(categories)
         .values(demoFixture.categories)
@@ -120,7 +121,7 @@ async function initializeDemoDatabase() {
         .insert(financialGoalAllocations)
         .values(demoFixture.financialGoalAllocations);
       await transaction.insert(monthlyBudgets).values(demoFixture.monthlyBudgets);
-    });
+    }));
 
     process.once("exit", () => {
       rmSync(demoDirectory, { recursive: true, force: true });

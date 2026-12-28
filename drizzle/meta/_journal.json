@@ -267,6 +267,13 @@
       "when": 1794900000000,
       "tag": "0037_ledger_bank_values",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798600000000,
+      "tag": "0039_entry_history_and_rules",
+      "breakpoints": true
     }
   ]
 }
