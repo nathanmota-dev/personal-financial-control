@@ -147,7 +147,7 @@ Alturas fixas em `xl` para alinhar linhas: `xl:h-[340px]` (categorias) e `xl:h-[
 
 ### 5.1 Ilustração 3D (assinatura)
 
-- Arquivos em `public/images/*.webp`, nomeados `area-objeto.webp`, 450×450, fundo transparente. Em uso no dashboard: `balance-wallet`, `bills-calendar`, `category-tag`, `evolution-chart`, `expenses-pie`, `housing-house`, `investments-chart`.
+- Arquivos em `public/images/*.webp`, nomeados `area-objeto.webp`, 450×450, fundo transparente. Em uso no dashboard: `balance-wallet`, `bills-calendar`, `category-tag`, `evolution-chart`, `expenses-pie`, `housing-house`, `investments-chart`, `month-result-coins`. Em `/net-worth`: `net-worth-coins`.
 - Arte nova é normalizada para 450×450 com o objeto recortado e centralizado ocupando ~92% do quadro, para todas aparecerem do mesmo tamanho nos cards.
 - **Cada página nova precisa de uma ilustração própria no mesmo estilo** (3D, fundo transparente, ~450px); não reaproveite a de outra página.
 - Card tipo B: componente `DashboardCardIllustration` — `absolute top-2 right-5 size-[58px]`, `pointer-events-none`, `aria-hidden`.
@@ -169,9 +169,17 @@ Alturas fixas em `xl` para alinhar linhas: `xl:h-[340px]` (categorias) e `xl:h-[
 
 `MonthPickerField` (`components/ui/month-picker-field.tsx`), 188px, alinhado ao fim, grava `?month=YYYY-MM` via `router.replace`. **Toda página com dado mensal usa o mesmo componente no header.**
 
-### Barra segmentada (Saldo previsto)
+### Barra segmentada (Resultado do mês)
 
-`h-2.5 rounded-full bg-surface gap-0.5`, segmentos com largura em `%`. Cores: fixos `#1d4f9b`, variáveis `chart-1`, investimentos `chart-3`, livre `success`. Legenda em `dl` de 5 colunas (`sm:grid-cols-5`): rótulo com bolinha `size-2` + valor `text-[15px] font-semibold` + percentual `text-[11px] text-content-subtle`. Prefixo `= ` no saldo livre e `− ` nas saídas.
+`h-2.5 rounded-full bg-surface gap-0.5`, segmentos com largura em `%`. Cores: fixos `chart-5`, variáveis `chart-1`, investimentos `chart-3`, sobra `success`. Legenda em `dl` de 5 colunas (`sm:grid-cols-5`): rótulo com bolinha `size-2` + valor `text-[15px] font-semibold` + percentual `text-[11px] text-content-subtle`. Prefixo `= ` na sobra e `− ` nas saídas.
+
+### Partes de uma conta (Saldo previsto)
+
+Card tipo A com o valor herói e, abaixo, um `dl` de 4 ou 5 colunas (`@xl:grid-cols-4/5`) na ordem em que os valores são somados: rótulo com bolinha + valor com o sinal (`+`, `−`). Sob uma `border-t`, uma lista curta em `text-xs` diz de onde vem o saldo, com a data, e o que ficou de fora. Estimativa nunca entra na soma: fica nessa lista, em `font-semibold`.
+
+### Avisos no topo da página
+
+Entre o cabeçalho e a grade. Aviso com ação: card com `border-warning/25 bg-warning/10`, título `text-sm font-semibold` com ícone em `text-warning`, lista com um botão `outline` por linha. Situação dos dados: linha `text-xs` com ícone, em `text-warning` só quando estão desatualizados.
 
 ### Barra dividida (Investimentos)
 
@@ -261,7 +269,6 @@ Subpáginas (calculadoras, Minha conta) usam `BackButton` (`components/ui/back-b
 O dashboard ainda tem valores fixos que não deveriam ser copiados; ao reformular, migre para tokens:
 
 - `#ff3b6b` (rosa de "Carteira" em Investimentos) → `chart-2` / `bg-chart-2`.
-- `#1d4f9b` (segmento "Gastos fixos") → `bg-chart-5` / `brand-strong`.
 - Gradiente do mini-cartão em `DashboardCardsHeader` e chip `#f3d27a` → token ou componente dedicado.
 - Tamanhos `text-[Npx]` e paddings `p-[23px]`/`px-[22px]` variam por card (23 vs 22 vs 20): padronizar em um único padding de card (sugestão `p-[23px]`, `p-5` em telas grandes).
 - Dois estilos de título (`text-sm` nos cards de métrica, `text-lg`/`text-xl` nos de gráfico): decidir um por tipo de card e manter.

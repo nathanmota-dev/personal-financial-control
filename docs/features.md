@@ -38,11 +38,13 @@ Visão consolidada de uma competência mensal.
 Suporta:
 
 - seleção do mês;
-- total de receitas;
-- despesas fixas, variáveis e sem categoria;
-- aportes e resgates de investimentos;
-- saldo livre do mês;
-- saldos por conta;
+- saldo previsto até o fim do mês: saldo atual, mais receitas a receber, menos contas fixas e faturas em aberto, sem a reserva e os investimentos;
+- em um mês encerrado, o saldo no último dia; em um mês futuro, a previsão acumulada até o fim dele, por até um ano;
+- estimativa dos gastos variáveis, à parte, pela média dos últimos três meses encerrados;
+- resultado do mês: receitas, gastos fixos, gastos variáveis, investimentos e sobra;
+- contas a pagar, com a opção de marcar como paga e desfazer;
+- aviso de contas vencidas sem pagamento reconhecido, que não são descontadas da previsão;
+- data dos dados do banco e aviso de itens da sincronização que precisam de atenção;
 - evolução financeira dos últimos meses;
 - gastos por categoria;
 - maiores despesas do mês;
@@ -99,7 +101,9 @@ Suporta:
 - geração dos lançamentos de uma competência;
 - proteção contra geração duplicada;
 - visualização em calendário mensal;
-- resumo de gastos recorrentes por categoria.
+- resumo de gastos recorrentes por categoria;
+- marcação manual de uma despesa como paga, sem lançamento, com a opção de desfazer;
+- tolerância de valor e de dias para reconhecer o pagamento, por recorrência.
 
 ### `/projected-balance`
 
@@ -110,12 +114,22 @@ Suporta:
 - períodos predefinidos ou intervalo personalizado;
 - filtro por conta;
 - reserva mínima configurável na consulta;
-- inclusão opcional de cartão, investimentos e transferências;
+- inclusão opcional de cartão, transferências, reserva e investimentos, com os dois últimos desligados por padrão;
+- partida do saldo do banco, com a data da leitura, nas contas vinculadas;
 - eventos futuros de lançamentos e recorrências;
 - visão diária em gráfico, tabela e calendário;
 - alertas de saldo abaixo da reserva ou saldo negativo;
 - detalhe dos eventos de cada dia;
 - simulações temporárias sem persistir novos lançamentos.
+
+### `/net-worth`
+
+Patrimônio líquido no fim de cada mês: contas, mais investimentos, menos faturas em aberto.
+
+- Contas são corrente, poupança e dinheiro, sem **Outras contas próprias**.
+- Investimentos usam o histórico de posições. Contas do tipo investimento só contam quando não há posição nem carteira configurada, e a reserva conta uma vez.
+- Faturas somam o que não estava pago no dia, inclusive a que está sendo formada, sem as parcelas dos meses seguintes.
+- Um mês sem registro de investimento mostra **Sem dados de investimento** e não tem total.
 
 ### `/investments`
 
@@ -181,6 +195,7 @@ Suporta:
 - criação, edição e arquivamento de contas;
 - contas corrente, poupança, dinheiro, cartão e investimento;
 - saldo inicial;
+- conferência do saldo do app com o do banco, por conta vinculada;
 - configuração de fechamento e vencimento para cartões;
 - criação, edição, arquivamento e exclusão de categorias;
 - categorias de receita, despesa fixa, despesa variável e investimento;
@@ -287,8 +302,8 @@ As ferramentas disponíveis são:
 - `get_spending_summary`, `get_budget_overview` e `get_credit_card_invoices`:
   consultas somente leitura de gastos por categoria e mês, orçamento do mês e
   totais da fatura, contadas como na tela de relatórios;
-- `get_spending_capacity`: saldo projetado até a próxima receita, orçamento do mês
-  e faturas em aberto, para responder se ainda dá para gastar no mês.
+- `get_spending_capacity`: saldo projetado até a próxima receita, saldo previsto até o
+  fim do mês (o mesmo do painel), orçamento do mês e faturas em aberto, para responder se ainda dá para gastar no mês.
 
 Os comandos usam datas `YYYY-MM-DD`, competências e meses de fatura `YYYY-MM`,
 valores inteiros em centavos e UUIDs para contas e categorias. Criações exigem uma
