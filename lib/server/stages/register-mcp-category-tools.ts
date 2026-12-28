@@ -1,7 +1,7 @@
 import { getFinanceDatabase } from "@/lib/db";
 import type { RegisterMcpCategoryToolsContext } from "@/lib/interfaces/stages/register-mcp-category-tools";
 import { createMcpCategory, mcpCategoryInputSchema } from "@/lib/mcp/category-creation";
-import { createAnnotations, readAnnotations } from "@/lib/mcp/tool-support";
+import { categoryScopeField, createAnnotations, readAnnotations } from "@/lib/mcp/tool-support";
 import { pluggyCategoryRuleDirections } from "@/lib/db/schema";
 import { applyPendingCategory, listPendingCategoryGroups } from "@/lib/server/pluggy/category-review";
 import { normalizeDescription } from "@/lib/server/pluggy/normalize-description";
@@ -17,11 +17,12 @@ export function registerMcpCategoryTools({ server, handler, database }: Register
   }, handler(async () => listPendingCategoryGroups(await resolveDb())));
 
   server.registerTool("apply_pending_category", {
-    description: "Categorize every pending record of one group from list_pending_categories and remember the choice, so future syncs of that description are categorized automatically.",
+    description: "Categorize every pending record of one group from list_pending_categories. By default nothing is remembered. Pass categoryScope=\"future\" only when the human asked to also categorize the next entries with that description.",
     inputSchema: z.object({
       normalizedDescription: z.string().trim().min(1).max(500),
       direction: z.enum(pluggyCategoryRuleDirections),
       categoryId: z.string().uuid(),
+      categoryScope: categoryScopeField,
     }),
     annotations: createAnnotations,
   }, handler(async (input) => {

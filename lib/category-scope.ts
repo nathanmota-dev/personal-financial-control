@@ -1,0 +1,19 @@
+import type { CategoryScope } from "@/lib/interfaces/category-scope";
+
+export const categoryScopes = ["single", "future"] as const;
+
+const PERSON_TRANSFER = /(?:^|[^A-Z])(?:PIX|TED|DOC|TEV|TRANSF|TRANSFERENCIAS?)(?![A-Z])/;
+
+/** The bank's text is the only sign that the app keeps of a Pix, TED or similar transfer. */
+export function isPersonTransfer(description: string) {
+  return PERSON_TRANSFER.test(description.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase());
+}
+
+export function isBankImported(importFingerprint: string | null | undefined) {
+  return Boolean(importFingerprint?.startsWith("pluggy:"));
+}
+
+/** The same person can be paid for different reasons, so a transfer starts as a one-time choice. */
+export function defaultCategoryScope(descriptions: string[]): CategoryScope {
+  return descriptions.some(isPersonTransfer) ? "single" : "future";
+}

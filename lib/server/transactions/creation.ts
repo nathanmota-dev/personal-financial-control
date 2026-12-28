@@ -17,6 +17,7 @@ export async function insertTransactionRecord(
   values: {
     accountId: string;
     categoryId: string | null;
+    refundCategoryId?: string | null;
     type: TransactionValues["type"];
     status: TransactionValues["status"];
     amountCents: number;
@@ -84,6 +85,7 @@ export async function createSingleTransactionInTransaction(
   const created = await insertTransactionRecord(database, {
     accountId: values.accountId,
     categoryId: values.categoryId ?? null,
+    refundCategoryId: values.refundCategoryId ?? null,
     type: values.type,
     status: values.status,
     amountCents: values.amountCents,

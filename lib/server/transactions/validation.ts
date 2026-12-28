@@ -4,6 +4,8 @@ import {
 categories,
 transactionFundingLinks
 } from "@/lib/db/schema";
+import { categoryScopes } from "@/lib/category-scope";
+import { isPendingCategory } from "@/lib/pending-category";
 import { invariant } from "@/lib/server/errors";
 import { investmentReductionSelectionSchema } from "@/lib/server/investment-reconciliation";
 import { and,eq } from "drizzle-orm";
@@ -14,6 +16,8 @@ import { assertNonCreditAccount } from "./account-rules";
 export const transactionSchema = z.object({
   accountId: z.string().uuid(),
   categoryId: z.string().uuid().nullable().optional(),
+  /** Only on income: the expense category this money gives back. */
+  refundCategoryId: z.string().uuid().nullable().optional(),
   type: z.enum([
     "income",
     "expense",
@@ -35,6 +39,8 @@ export const transactionSchema = z.object({
 
 export const updateTransactionSchema = transactionSchema.partial().extend({
   id: z.string().uuid(),
+  /** Whether a new category is only for this entry or also for the next ones the bank sends. Absent means only this one. */
+  categoryScope: z.enum(categoryScopes).optional(),
 });
 
 export type TransactionValues = z.infer<typeof transactionSchema>;
@@ -90,6 +96,21 @@ export async function findInvestmentFundingCategory(database: TransactionDb) {
   return category;
 }
 
+/** A refund lowers what was spent in a category, so it needs a real expense category to lower. */
+async function assertRefund(input: Pick<TransactionValues, "type" | "refundCategoryId">, database: TransactionDb) {
+  const { refundCategoryId } = input;
+  if (!refundCategoryId) return;
+  invariant(input.type === "income", "INVALID_REFUND", "Só uma receita pode ser marcada como estorno.");
+  const category = await database.query.categories.findFirst({ where: (table, { eq }) => eq(table.id, refundCategoryId) });
+  invariant(category, "CATEGORY_NOT_FOUND", "Category does not exist.", 404);
+  invariant(!category.isArchived, "CATEGORY_ARCHIVED", "Cannot use an archived category.");
+  invariant(
+    (category.group === "fixed_expense" || category.group === "variable_expense") && !isPendingCategory(category),
+    "INVALID_REFUND_CATEGORY",
+    "Escolha a categoria de gasto que recebeu o estorno."
+  );
+}
+
 /**
  * `allowCreditAccount` is only for rows that already belong to a card: an occurrence of a recurring rule
  * on that card, or an older transaction whose account is not changing.
@@ -111,6 +132,7 @@ export async function validateTransactionDependencies(
 
   invariant(!account.isArchived, "ACCOUNT_ARCHIVED", "Cannot use an archived account.");
   if (!options.allowCreditAccount) assertNonCreditAccount(account);
+  await assertRefund(input, database);
   if (input.type === "expense" && input.fundingSource === "investments") {
     invariant(
       isLiquidAccountType(account.type),

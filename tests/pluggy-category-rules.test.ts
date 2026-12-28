@@ -104,7 +104,7 @@ describe("category rules", () => {
     await archiveCategory(food, db());
     // The service blocks this change now; databases changed before that can still hold it.
     await db().update(categories).set({ group: "income" }).where(eq(categories.id, rent));
-    expect((await loadCategoryRuleIndex(db())).size).toBe(0);
+    expect(await loadCategoryRuleIndex(db())).toEqual({ exact: new Map(), contains: [] });
   });
 
   it("classifies which categories fit a direction", () => {
@@ -179,9 +179,19 @@ describe("pending category", () => {
 });
 
 describe("learning from updates", () => {
+  it("changes only the chosen record without an explicit choice", async () => {
+    const [first, second] = [await bank("pluggy:bank:1", "PIX MARIA"), await bank("pluggy:bank:2", "PIX MARIA")];
+    const purchase = await charge("pluggy:card:1", "PIX MARIA");
+    await updateTransaction({ id: first.id, categoryId: food }, db());
+    await updateTransaction({ id: first.id, categoryId: rent, categoryScope: "single" }, db());
+    await updateCreditCardCharge({ id: purchase.id, categoryId: food }, db());
+    expect(await rules()).toEqual([]);
+    expect([await categoryOf(first.id), await categoryOf(second.id)]).toEqual([rent, null]);
+  });
+
   it("applies a category to imported records still uncategorized with the same description", async () => {
     const [first, second, third, other] = [await bank("pluggy:bank:1", "Mercado Bom 10/03"), await bank("pluggy:bank:2", "MERCADO BOM 11/03"), await bank("pluggy:bank:3", "mercado bom"), await bank("pluggy:bank:4", "Padaria")];
-    await updateTransaction({ id: first.id, categoryId: food }, db());
+    await updateTransaction({ id: first.id, categoryId: food, categoryScope: "future" }, db());
     expect(await rules()).toMatchObject([{ normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: food }]);
     expect([await categoryOf(second.id), await categoryOf(third.id), await categoryOf(other.id)]).toEqual([food, food, null]);
   });
@@ -190,7 +200,7 @@ describe("learning from updates", () => {
     const pendingCharge = await charge("pluggy:card:1", "MERCADO BOM PARC 01/03");
     const chosen = await charge("pluggy:card:2", "MERCADO BOM", rent);
     const first = await bank("pluggy:bank:1", "Mercado Bom");
-    await updateTransaction({ id: first.id, categoryId: food }, db());
+    await updateTransaction({ id: first.id, categoryId: food, categoryScope: "future" }, db());
     expect((await getCreditCardCharge(pendingCharge.id, db())).categoryId).toBe(food);
     expect((await getCreditCardCharge(chosen.id, db())).categoryId).toBe(rent);
   });
@@ -198,48 +208,48 @@ describe("learning from updates", () => {
   it("never replaces a category the user chose", async () => {
     const chosen = await bank("pluggy:bank:1", "Mercado Bom", { categoryId: rent });
     const source = await bank("pluggy:bank:2", "Mercado Bom");
-    await updateTransaction({ id: source.id, categoryId: food }, db());
+    await updateTransaction({ id: source.id, categoryId: food, categoryScope: "future" }, db());
     expect(await categoryOf(chosen.id)).toBe(rent);
   });
 
   it("updates the rule when the user changes their mind", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom");
-    await updateTransaction({ id: row.id, categoryId: food }, db());
-    await updateTransaction({ id: row.id, categoryId: rent }, db());
+    await updateTransaction({ id: row.id, categoryId: food, categoryScope: "future" }, db());
+    await updateTransaction({ id: row.id, categoryId: rent, categoryScope: "future" }, db());
     expect(await rules()).toMatchObject([{ categoryId: rent }]);
   });
 
   it("does not apply an income rule to an expense with the same text", async () => {
     const income = await bank("pluggy:bank:1", "Pix Loja", { type: "income" });
     const expense = await bank("pluggy:bank:2", "Pix Loja");
-    await updateTransaction({ id: income.id, categoryId: salary }, db());
+    await updateTransaction({ id: income.id, categoryId: salary, categoryScope: "future" }, db());
     expect(await categoryOf(expense.id)).toBeNull();
     expect(await rules()).toMatchObject([{ direction: "income", categoryId: salary }]);
   });
 
   it("creates no rule when the category is cleared", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom", { categoryId: food });
-    await updateTransaction({ id: row.id, categoryId: null }, db());
+    await updateTransaction({ id: row.id, categoryId: null, categoryScope: "future" }, db());
     expect(await rules()).toEqual([]);
   });
 
   it("creates no rule when the category is unchanged or only other fields change", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom", { categoryId: food });
     await updateTransaction({ id: row.id, categoryId: food, notes: "nota" }, db());
-    await updateTransaction({ id: row.id, description: "Outro nome" }, db());
+    await updateTransaction({ id: row.id, description: "Outro nome", categoryScope: "future" }, db());
     expect(await rules()).toEqual([]);
   });
 
   it("creates no rule from the placeholder category", async () => {
     const pending = await getOrCreatePendingCategory(db());
     const row = await bank("pluggy:bank:1", "Mercado Bom");
-    await updateTransaction({ id: row.id, categoryId: pending.id }, db());
+    await updateTransaction({ id: row.id, categoryId: pending.id, categoryScope: "future" }, db());
     expect(await rules()).toEqual([]);
   });
 
   it("uses the previous description when both change together", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom");
-    await updateTransaction({ id: row.id, categoryId: food, description: "Meu nome" }, db());
+    await updateTransaction({ id: row.id, categoryId: food, categoryScope: "future", description: "Meu nome" }, db());
     expect(await rules()).toMatchObject([{ normalizedDescription: "MERCADO BOM" }]);
   });
 
@@ -247,8 +257,8 @@ describe("learning from updates", () => {
     const manual = await bank(undefined, "Mercado Bom");
     const otherManual = await bank(undefined, "Mercado Bom");
     const manualCharge = await charge(undefined, "Mercado Bom", rent);
-    await updateTransaction({ id: manual.id, categoryId: food }, db());
-    await updateCreditCardCharge({ id: manualCharge.id, categoryId: food }, db());
+    await updateTransaction({ id: manual.id, categoryId: food, categoryScope: "future" }, db());
+    await updateCreditCardCharge({ id: manualCharge.id, categoryId: food, categoryScope: "future" }, db());
     expect(await rules()).toEqual([]);
     expect(await categoryOf(otherManual.id)).toBeNull();
   });
@@ -256,7 +266,7 @@ describe("learning from updates", () => {
   it("leaves manually created records out when an imported record teaches a rule", async () => {
     const manual = await bank(undefined, "Mercado Bom");
     const imported = await bank("pluggy:bank:1", "Mercado Bom");
-    await updateTransaction({ id: imported.id, categoryId: food }, db());
+    await updateTransaction({ id: imported.id, categoryId: food, categoryScope: "future" }, db());
     expect(await categoryOf(manual.id)).toBeNull();
   });
 
@@ -264,7 +274,7 @@ describe("learning from updates", () => {
     const source = await charge("pluggy:card:1", "Loja Nova PARC 01/02");
     const twin = await charge("pluggy:card:2", "Loja Nova PARC 02/02");
     const statement = await bank("pluggy:bank:1", "Loja Nova");
-    await updateCreditCardCharge({ id: source.id, categoryId: rent }, db());
+    await updateCreditCardCharge({ id: source.id, categoryId: rent, categoryScope: "future" }, db());
     expect(await rules()).toMatchObject([{ normalizedDescription: "LOJA NOVA", direction: "expense", categoryId: rent }]);
     expect((await getCreditCardCharge(twin.id, db())).categoryId).toBe(rent);
     expect(await categoryOf(statement.id)).toBe(rent);
@@ -273,23 +283,23 @@ describe("learning from updates", () => {
   it("rolls back the category when the rule cannot be written", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom");
     await failRuleWrites();
-    await expect(updateTransaction({ id: row.id, categoryId: food }, db())).rejects.toThrow();
+    await expect(updateTransaction({ id: row.id, categoryId: food, categoryScope: "future" }, db())).rejects.toThrow();
     expect(await categoryOf(row.id)).toBeNull();
   });
 
   it("rolls back a card purchase when the rule cannot be written", async () => {
     const pending = await charge("pluggy:card:1", "Loja");
     await failRuleWrites();
-    await expect(updateCreditCardCharge({ id: pending.id, categoryId: food }, db())).rejects.toThrow();
+    await expect(updateCreditCardCharge({ id: pending.id, categoryId: food, categoryScope: "future" }, db())).rejects.toThrow();
     expect((await getCreditCardCharge(pending.id, db())).category).toMatchObject({ name: PENDING_CATEGORY_NAME });
   });
 
   it("writes no rule when the update itself fails", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom");
-    await expect(updateTransaction({ id: row.id, categoryId: salary }, db())).rejects.toMatchObject({ code: "CATEGORY_TYPE_MISMATCH" });
+    await expect(updateTransaction({ id: row.id, categoryId: salary, categoryScope: "future" }, db())).rejects.toMatchObject({ code: "CATEGORY_TYPE_MISMATCH" });
     expect(await rules()).toEqual([]);
     const pending = await charge("pluggy:card:1", "Loja");
-    await expect(updateCreditCardCharge({ id: pending.id, categoryId: salary }, db())).rejects.toMatchObject({ code: "CATEGORY_TYPE_MISMATCH" });
+    await expect(updateCreditCardCharge({ id: pending.id, categoryId: salary, categoryScope: "future" }, db())).rejects.toMatchObject({ code: "CATEGORY_TYPE_MISMATCH" });
     expect(await rules()).toEqual([]);
   });
 });
@@ -303,7 +313,7 @@ describe("import resolver", () => {
   it("categorizes a matching record created by a later sync", async () => {
     feed = [remote("t1")];
     await sync();
-    await updateTransaction({ id: (await synced("pluggy:bank:t1"))!.id, categoryId: food }, db());
+    await updateTransaction({ id: (await synced("pluggy:bank:t1"))!.id, categoryId: food, categoryScope: "future" }, db());
     feed = [remote("t1"), remote("t2", { description: "Mercado Bom 12/03" }), remote("t3", { description: "Padaria" }), remote("t4", { type: "CREDIT", amount: 100, description: "MERCADO BOM" })];
     await sync();
     expect((await synced("pluggy:bank:t2"))?.categoryId).toBe(food);
@@ -315,9 +325,9 @@ describe("import resolver", () => {
     feed = [remote("t1", { status: "PENDING" }), remote("t2")];
     await sync();
     const [first, second] = [await synced("pluggy:bank:t1"), await synced("pluggy:bank:t2")];
-    await updateTransaction({ id: first!.id, categoryId: rent }, db());
+    await updateTransaction({ id: first!.id, categoryId: rent, categoryScope: "future" }, db());
     expect((await synced("pluggy:bank:t2"))?.categoryId).toBe(rent);
-    await updateTransaction({ id: second!.id, categoryId: food }, db());
+    await updateTransaction({ id: second!.id, categoryId: food, categoryScope: "future" }, db());
     feed = [remote("t1"), remote("t2")];
     await sync();
     expect((await synced("pluggy:bank:t1"))?.categoryId).toBe(rent);
@@ -378,7 +388,7 @@ describe("review list", () => {
   it("creates the rule and applies it to every matching record, leaving the rest pending", async () => {
     const [first, cancelled, other] = [await bank("pluggy:bank:1", "Mercado Bom"), await bank("pluggy:bank:2", "Mercado Bom", { status: "cancelled" }), await bank("pluggy:bank:3", "Padaria")];
     const pendingCharge = await charge("pluggy:card:1", "Mercado Bom");
-    const result = await applyPendingCategory({ normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: food }, db());
+    const result = await applyPendingCategory({ normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: food, categoryScope: "future" }, db());
     expect(result.applied).toBe(3);
     expect(result.pending.map((group) => group.normalizedDescription)).toEqual(["PADARIA"]);
     expect(await rules()).toMatchObject([{ normalizedDescription: "MERCADO BOM", categoryId: food }]);
@@ -403,10 +413,19 @@ describe("review list", () => {
     expect(await rules()).toEqual([]);
   });
 
+  it("categorizes only the waiting records without a choice, and keeps no rule", async () => {
+    const [first, other] = [await bank("pluggy:bank:1", "PIX MARIA 10/03"), await bank("pluggy:bank:2", "PIX JOSE")];
+    const pendingCharge = await charge("pluggy:card:1", "PIX MARIA");
+    const result = await applyPendingCategory({ normalizedDescription: "PIX MARIA", direction: "expense", categoryId: food }, db());
+    expect(result).toMatchObject({ applied: 2, pending: [{ normalizedDescription: "PIX JOSE" }] });
+    expect(await rules()).toEqual([]);
+    expect([await categoryOf(first.id), await categoryOf(other.id), (await getCreditCardCharge(pendingCharge.id, db())).categoryId]).toEqual([food, null, food]);
+  });
+
   it("keeps records unchanged when applying fails", async () => {
     const row = await bank("pluggy:bank:1", "Mercado Bom");
     await failRuleWrites();
-    await expect(applyPendingCategory({ normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: food }, db())).rejects.toThrow();
+    await expect(applyPendingCategory({ normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: food, categoryScope: "future" }, db())).rejects.toThrow();
     expect(await categoryOf(row.id)).toBeNull();
   });
 });

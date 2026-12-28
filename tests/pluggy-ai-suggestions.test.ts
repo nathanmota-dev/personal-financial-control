@@ -180,7 +180,7 @@ describe("suggestion lifecycle", () => {
   it("accepting creates the rule through the normal flow and removes the suggestion", async () => {
     await bank("pluggy:bank:1", "DROGA RAIA");
     await suggestPendingCategories(db(), fakeSuggester({ "DROGA RAIA": health }));
-    const result = await applyPendingCategory({ normalizedDescription: "DROGA RAIA", direction: "expense", categoryId: health }, db());
+    const result = await applyPendingCategory({ normalizedDescription: "DROGA RAIA", direction: "expense", categoryId: health, categoryScope: "future" }, db());
     expect(result.applied).toBe(1);
     expect(result.pending).toEqual([]);
     expect(await suggestions()).toEqual([]);
@@ -189,7 +189,7 @@ describe("suggestion lifecycle", () => {
   it("choosing another category also removes the suggestion", async () => {
     await bank("pluggy:bank:1", "DROGA RAIA");
     await suggestPendingCategories(db(), fakeSuggester({ "DROGA RAIA": health }));
-    await applyPendingCategory({ normalizedDescription: "DROGA RAIA", direction: "expense", categoryId: food }, db());
+    await applyPendingCategory({ normalizedDescription: "DROGA RAIA", direction: "expense", categoryId: food, categoryScope: "future" }, db());
     expect(await suggestions()).toEqual([]);
   });
 

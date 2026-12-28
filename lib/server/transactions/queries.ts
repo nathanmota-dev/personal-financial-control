@@ -37,6 +37,7 @@ export async function createTransaction(
       const samePayload =
         existing.accountId === values.accountId &&
         existing.categoryId === (values.categoryId ?? null) &&
+        existing.refundCategoryId === (values.refundCategoryId ?? null) &&
         existing.type === values.type &&
         existing.status === values.status &&
         existing.amountCents === values.amountCents &&
@@ -128,10 +129,11 @@ export async function listTransactions(
       ? eq(transactions.competenceMonth, normalizeCompetenceMonth(filters.competenceMonth))
       : undefined,
     filters.accountId ? eq(transactions.accountId, filters.accountId) : undefined,
+    // A refund is already classified by the spending it lowers.
     filters.uncategorized
-      ? pendingCategory
+      ? and(isNull(transactions.refundCategoryId), pendingCategory
         ? or(isNull(transactions.categoryId), eq(transactions.categoryId, pendingCategory.id))
-        : isNull(transactions.categoryId)
+        : isNull(transactions.categoryId))
       : filters.categoryId
         ? eq(transactions.categoryId, filters.categoryId)
         : undefined,
@@ -143,6 +145,7 @@ export async function listTransactions(
       where,
       with: {
         category: true,
+        refundCategory: true,
         account: true,
       },
       orderBy: (table, { desc: orderDesc }) => [
@@ -170,6 +173,7 @@ export async function listTransactions(
       isGeneratedByFunding: relation?.isWithdrawal ?? false,
       account: row.account ? serializeTimestamps(row.account) : null,
       category: row.category ? serializeTimestamps(row.category) : null,
+      refundCategory: row.refundCategory ? serializeTimestamps(row.refundCategory) : null,
     };
   });
 }

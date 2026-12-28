@@ -1,5 +1,5 @@
 import type { RegisterMcpTransactionMutationToolsContext } from "@/lib/interfaces/stages/register-mcp-transaction-mutation-tools";
-import { destructiveAnnotations,transactionFields } from "@/lib/mcp/tool-support";
+import { categoryScopeField,destructiveAnnotations,transactionFields } from "@/lib/mcp/tool-support";
 import {
 deleteTransaction,
 updateTransaction
@@ -18,12 +18,14 @@ const transactionUpdateSchema = z.object({
     competenceMonth: transactionFields.competenceMonth.optional(),
     description: transactionFields.description.optional(),
     notes: transactionFields.notes,
-  }).refine((values) => Object.entries(values).some(([key, value]) => key !== "id" && value !== undefined), {
+    refundCategoryId: transactionFields.refundCategoryId,
+    categoryScope: categoryScopeField,
+  }).refine((values) => Object.entries(values).some(([key, value]) => key !== "id" && key !== "categoryScope" && value !== undefined), {
     message: "At least one field must be changed.",
   });
 
 server.registerTool("update_transaction", {
-    description: "Partially update an in-scope income or expense transaction.",
+    description: "Partially update an in-scope income or expense transaction. A new category applies only to this entry unless categoryScope=\"future\" is passed, which the human must ask for.",
     inputSchema: transactionUpdateSchema,
     annotations: destructiveAnnotations,
   }, handler(async ({ id, ...input }) => {
