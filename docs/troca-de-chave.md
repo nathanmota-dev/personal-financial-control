@@ -12,6 +12,9 @@ Por padrão ele só lê e mostra o que faria. Para gravar, exige `--apply` e a c
 Instale a mesma versão do app em todos os computadores, execute `npm run db:migrate` e **feche o app em todos eles**.
 Uma versão anterior a este recurso não lê o que a atual grava.
 
+Uma versão hospedada, como na Vercel, conta como mais um computador se usa o mesmo banco, inclusive os ambientes de
+preview: atualize-a, não a use durante a troca e altere as chaves também nas variáveis de ambiente dela.
+
 ### 2. Faça um backup
 
 Guarde o backup **junto com a chave atual**: sem ela, o backup não abre.
@@ -74,7 +77,7 @@ Ainda com as duas chaves, abra o app, faça login e confira o dashboard e alguns
 
 ### 8. Remova a chave anterior
 
-Em **todos os computadores**, use a chave nova, apague a linha `DATA_ENCRYPTION_KEY_PREVIOUS` e reinicie o app.
+Em **todos os computadores** e na versão hospedada, se houver, use a chave nova, apague a linha `DATA_ENCRYPTION_KEY_PREVIOUS` e reinicie o app.
 Confirme:
 
 ```bash
