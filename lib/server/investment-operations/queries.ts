@@ -11,7 +11,8 @@ investmentQuotes
 import { getServerEnv } from "@/lib/env";
 import type { InvestmentQuoteRefreshResult,MarketDataProvider } from "@/lib/interfaces/market-data";
 import { BrapiMarketDataProvider } from "@/lib/server/brapi";
-import { invariant } from "@/lib/server/errors";
+import { DomainError,invariant } from "@/lib/server/errors";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 import { currentTimestamp,serializeTimestamps } from "@/lib/server/finance";
 import { deductReserveFromClasses } from "@/lib/bank-reserve";
 import { getInvestmentProjection,listPendingReserveWithdrawals,listReserveDestinations } from "@/lib/server/investments";
@@ -23,15 +24,18 @@ import { and,asc,desc,eq } from "drizzle-orm";
 import { calculateInvestmentPosition,recalculateHolding } from "./position";
 import { Db,dbOrDefault } from "./validation";
 
+/** Positions that are the reserve itself. With linked positions the reserve is an amount over all of them, so none is. */
+export async function listReserveHoldingIds(db: Db, holdings: Parameters<typeof isBankReserveMode>[0]) {
+  if (isBankReserveMode(holdings)) return new Set<string>();
+  const reserve = await db.query.investmentPurposes.findFirst({ where: and(eq(investmentPurposes.kind, "emergency_reserve"), eq(investmentPurposes.isArchived, false)) });
+  const allocations = reserve ? await db.query.investmentPurposeAllocations.findMany({ where: eq(investmentPurposeAllocations.purposeId, reserve.id) }) : [];
+  return new Set(allocations.map((item) => item.holdingId));
+}
+
 export async function listLongTermInvestmentPositions(database?: Db) {
   const db = await dbOrDefault(database);
-  const [holdings, reserve] = await Promise.all([
-    db.query.investmentHoldings.findMany({ where: eq(investmentHoldings.isArchived, false), orderBy: [asc(investmentHoldings.name)] }),
-    db.query.investmentPurposes.findFirst({ where: and(eq(investmentPurposes.kind, "emergency_reserve"), eq(investmentPurposes.isArchived, false)) }),
-  ]);
-  const reserveAllocations = reserve ? await db.query.investmentPurposeAllocations.findMany({ where: eq(investmentPurposeAllocations.purposeId, reserve.id) }) : [];
-  // With linked positions the reserve is an amount over all of them, so no holding leaves the portfolio list.
-  const reserveHoldingIds = isBankReserveMode(holdings) ? new Set<string>() : new Set(reserveAllocations.map((item) => item.holdingId));
+  const holdings = await db.query.investmentHoldings.findMany({ where: eq(investmentHoldings.isArchived, false), orderBy: [asc(investmentHoldings.name)] });
+  const reserveHoldingIds = await listReserveHoldingIds(db, holdings);
   const positions = await Promise.all(holdings.filter((holding) => !reserveHoldingIds.has(holding.id)).map(async (holding) => {
     const operations = await db.query.investmentOperations.findMany({ where: eq(investmentOperations.holdingId, holding.id), orderBy: [asc(investmentOperations.operatedOn), asc(investmentOperations.createdAt)] });
     const position = operations.length ? calculateInvestmentPosition(operations) : null;
@@ -121,7 +125,8 @@ export async function refreshInvestmentQuotes(options: { provider?: MarketDataPr
       items.push({ holdingId: holding.id, symbol, status: "updated" });
     } catch (error) {
       if (latest) await db.update(investmentQuotes).set({ isStale: true, updatedAt: currentTimestamp() }).where(eq(investmentQuotes.id, latest.id));
-      items.push({ holdingId: holding.id, symbol, status: "failed", message: error instanceof Error ? error.message : "Falha desconhecida." });
+      if (!(error instanceof DomainError)) logUnexpectedError("investment-quotes", error);
+      items.push({ holdingId: holding.id, symbol, status: "failed", message: error instanceof DomainError ? error.message : "Não foi possível atualizar a cotação." });
     }
   }
   return { updated: items.filter((item) => item.status === "updated").length, skippedByCooldown: items.filter((item) => item.status === "cooldown").length, failed: items.filter((item) => item.status === "failed").length, refreshedAt: now.toISOString(), snapshotDate: items.some((item) => item.status === "updated") ? getFinanceToday() : null, items };

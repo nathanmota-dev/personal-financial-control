@@ -5,6 +5,7 @@ import { RecurringDialogDiv2 } from "@/components/finance/recurring-dialog-recur
 import { RecurringDialogDiv3 } from "@/components/finance/recurring-dialog-recurring-dialog-div3";
 import { RecurringDialogDiv4 } from "@/components/finance/recurring-dialog-recurring-dialog-div4";
 import { RecurringDialogDiv5 } from "@/components/finance/recurring-dialog-recurring-dialog-div5";
+import { RecurringMatchToleranceFields } from "@/components/finance/recurring-match-tolerance-fields";
 import { DayOfMonthPickerField } from "@/components/finance/day-of-month-picker-field";
 import { Label } from "@/components/ui/label";
 import { MonthPickerField } from "@/components/ui/month-picker-field";
@@ -78,6 +79,8 @@ export function RecurringDialogDiv6({ formId, selectedType, handleTypeChange, te
                   onMonthChange={setEndMonth}
                 />
               </div>
+
+              <RecurringMatchToleranceFields formId={formId} template={template} />
             </div>
   );
 }

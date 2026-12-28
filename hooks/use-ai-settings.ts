@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { AI_SETTINGS_CHANGED } from "@/lib/chat/client";
 import type { AiSettingsDraft, AiSettingsView } from "@/lib/interfaces/ai-settings";
 import { pluggyRequest } from "@/lib/pluggy-ui";
 
@@ -43,6 +44,7 @@ export function useAiSettings() {
 
   const run = useCallback((method: "PUT" | "DELETE", success: string, draft?: AiSettingsDraft) => perform(async () => {
     setSettings((await pluggyRequest<SettingsResponse>(endpoint, method, draft)).settings);
+    window.dispatchEvent(new Event(AI_SETTINGS_CHANGED));
   }, success), [perform]);
 
   const save = useCallback((draft: AiSettingsDraft) => run("PUT", "Configuração da IA salva.", draft), [run]);

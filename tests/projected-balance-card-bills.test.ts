@@ -177,11 +177,11 @@ describe("card bills across cards and accounts", () => {
     await bill();
     await pay(INVOICE_CENTS, "2026-07-08", { paymentAccountId: savings.id });
 
-    expect(await project()).toEqual({ initial: 700_000, final: 575_000, invoices: [["2026-07-20", 25_000]] });
+    expect(await project({ includeSavings: true })).toEqual({ initial: 700_000, final: 575_000, invoices: [["2026-07-20", 25_000]] });
     expect(await project({ accountIds: [checkingId] })).toEqual({ initial: 500_000, final: 500_000, invoices: [] });
     expect(await project({ accountIds: [checkingId], creditAccountIds: [cardId] })).toEqual({ initial: 500_000, final: 500_000, invoices: [] });
     expect(await project({ accountIds: [savings.id], creditAccountIds: [other.id] })).toEqual({ initial: 200_000, final: 75_000, invoices: [["2026-07-20", 25_000]] });
-    expect(await project({ includeCreditCard: false })).toEqual({ initial: 700_000, final: 600_000, invoices: [] });
+    expect(await project({ includeSavings: true, includeCreditCard: false })).toEqual({ initial: 700_000, final: 600_000, invoices: [] });
   });
 });
 

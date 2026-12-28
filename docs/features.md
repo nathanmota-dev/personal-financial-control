@@ -1,6 +1,6 @@
 # Estado atual do Personal Financial Control
 
-> Documentação resumida das rotas e funcionalidades disponíveis no app em setembro de 2026.
+> Documentação resumida das rotas e funcionalidades disponíveis no app.
 
 ## Visão geral
 
@@ -13,15 +13,18 @@ Atualmente, o app oferece controle de:
 - receitas e despesas;
 - transferências;
 - lançamentos recorrentes;
+- orçamento mensal por categoria;
 - cartão de crédito, compras, parcelas e faturas;
 - saldo projetado;
 - investimentos e carteira patrimonial;
 - metas financeiras;
 - chat lateral com IA (somente leitura), aberto pelo botão flutuante azul no
-  canto inferior direito, disponível após login e PIN quando há uma API key
-  configurada em Configurações → IA;
+  canto inferior direito, que responde após login e PIN quando há um provedor
+  configurado em Configurações → IA (API key ou servidor Ollama);
 - integração local com MCP para consultar referências, administrar lançamentos e
   compras de cartão, categorizá-los e consultar gastos, orçamento e faturas.
+
+O acesso exige login Google com um e-mail autorizado e um PIN de 6 dígitos (veja [Segurança](#segurança)).
 
 Os valores monetários persistidos no banco são criptografados. O app também possui um modo de demonstração em memória, que não altera o banco real.
 
@@ -31,6 +34,10 @@ Os valores monetários persistidos no banco são criptografados. O app também p
 
 Página inicial responsável por direcionar o usuário para a área financeira do app.
 
+### `/login` e `/lock`
+
+Login com Google e definição ou digitação do PIN que destrava o app. As demais páginas só abrem com sessão e PIN válidos; sem eles, o app volta para uma dessas telas e retoma o endereço pedido depois. No modo demo não há login nem PIN.
+
 ### `/dashboard`
 
 Visão consolidada de uma competência mensal.
@@ -38,11 +45,13 @@ Visão consolidada de uma competência mensal.
 Suporta:
 
 - seleção do mês;
-- total de receitas;
-- despesas fixas, variáveis e sem categoria;
-- aportes e resgates de investimentos;
-- saldo livre do mês;
-- saldos por conta;
+- saldo previsto até o fim do mês: saldo atual, mais receitas a receber, menos contas fixas e faturas em aberto, sem a reserva e os investimentos;
+- em um mês encerrado, o saldo no último dia; em um mês futuro, a previsão acumulada até o fim dele, por até um ano;
+- estimativa dos gastos variáveis, à parte, pela média dos últimos três meses encerrados;
+- resultado do mês: receitas, gastos fixos, gastos variáveis, investimentos e sobra;
+- contas a pagar, com a opção de marcar como paga e desfazer;
+- aviso de contas vencidas sem pagamento reconhecido, que não são descontadas da previsão;
+- data dos dados do banco e aviso de itens da sincronização que precisam de atenção;
 - evolução financeira dos últimos meses;
 - gastos por categoria;
 - maiores despesas do mês;
@@ -105,6 +114,16 @@ Suporta:
 - situação de fatura aberta ou paga.
 - limite do cartão informado pelo banco pelo Open Finance, dividido entre fatura atual, parcelas futuras (comprometido) e crédito disponível.
 
+### `/budgets`
+
+Orçamento mensal por categoria de despesa.
+
+Suporta:
+
+- um limite por categoria e mês;
+- comparação entre o limite e os gastos do mês;
+- cópia dos limites do mês anterior, sem substituir os que já existem.
+
 ### `/recurring`
 
 Área de lançamentos recorrentes.
@@ -118,7 +137,9 @@ Suporta:
 - geração dos lançamentos de uma competência;
 - proteção contra geração duplicada;
 - visualização em calendário mensal;
-- resumo de gastos recorrentes por categoria.
+- resumo de gastos recorrentes por categoria;
+- marcação manual de uma despesa como paga, sem lançamento, com a opção de desfazer;
+- tolerância de valor e de dias para reconhecer o pagamento, por recorrência.
 
 ### `/projected-balance`
 
@@ -129,12 +150,22 @@ Suporta:
 - períodos predefinidos ou intervalo personalizado;
 - filtro por conta;
 - reserva mínima configurável na consulta;
-- inclusão opcional de cartão, investimentos e transferências;
+- inclusão opcional de cartão, transferências, reserva e investimentos, com os dois últimos desligados por padrão;
+- partida do saldo do banco, com a data da leitura, nas contas vinculadas;
 - eventos futuros de lançamentos e recorrências;
 - visão diária em gráfico, tabela e calendário;
 - alertas de saldo abaixo da reserva ou saldo negativo;
 - detalhe dos eventos de cada dia;
 - simulações temporárias sem persistir novos lançamentos.
+
+### `/net-worth`
+
+Patrimônio líquido no fim de cada mês: contas, mais investimentos, menos faturas em aberto.
+
+- Contas são corrente, poupança e dinheiro, sem **Outras contas próprias**.
+- Investimentos usam o histórico de posições. Contas do tipo investimento só contam quando não há posição nem carteira configurada, e a reserva conta uma vez.
+- Faturas somam o que não estava pago no dia, inclusive a que está sendo formada, sem as parcelas dos meses seguintes.
+- Um mês sem registro de investimento mostra **Sem dados de investimento** e não tem total.
 
 ### `/investments`
 
@@ -200,6 +231,7 @@ Suporta:
 - criação, edição e arquivamento de contas;
 - contas corrente, poupança, dinheiro, cartão e investimento;
 - saldo inicial;
+- conferência do saldo do app com o do banco, por conta vinculada;
 - configuração de fechamento e vencimento para cartões;
 - criação, edição, arquivamento e exclusão de categorias;
 - categorias de receita, despesa fixa, despesa variável e investimento;
@@ -218,6 +250,15 @@ Histórico de criações, edições e exclusões de lançamentos, transferência
 - o registro mudou depois, já foi desfeito ou foi substituído;
 - a conta, a categoria ou a recorrência não existe mais ou foi arquivada;
 - o lançamento é um investimento, tem resgate vinculado ou paga uma fatura.
+
+### Outras telas
+
+- `/predictability`: quanto dá para gastar por dia até o próximo salário;
+- `/reports`: relatórios por período, com exportação em CSV (veja [`reports-csv.md`](reports-csv.md));
+- `/housing`: contas fixas e lançamentos da casa;
+- `/reserve`: reserva de emergência;
+- `/calculators`: juros compostos, salário líquido CLT e renda PJ, como simulações que não alteram os registros;
+- `/account`: nome exibido no app.
 
 ## Rotas da API
 
@@ -282,19 +323,39 @@ A importação cria a conta e as categorias ausentes quando necessário e evita 
 `POST /api/ai/chat` transmite (streaming) a resposta do modelo configurado em
 Configurações → IA, que consulta os dados pelas mesmas ferramentas do MCP, mas
 somente as marcadas como leitura (`readOnlyHint`). `GET /api/ai/chat` informa se há
-IA configurada. Ambos exigem sessão desbloqueada e ficam indisponíveis no modo demo;
+IA configurada e se ela roda na própria máquina. Ambos exigem sessão desbloqueada e ficam indisponíveis no modo demo;
 lá o chat abre direto no aviso para configurar um provider de LLM, sem chamar a API.
 A conversa existe só na memória do navegador; as perguntas e os dados consultados
-são enviados ao provedor escolhido. As respostas são renderizadas como Markdown
+são enviados ao provedor escolhido, e um aviso no painel diz isso. Com o Ollama em
+um endereço da própria máquina (`localhost`, `127.x.x.x` ou `::1`), o aviso diz que os
+dados não saem dela. Outra máquina da rede e os modelos `cloud` do Ollama contam como
+externos. As respostas são renderizadas como Markdown
 (GFM: negrito, listas, tabelas, código e links) com `react-markdown`, sem HTML cru
 nem imagens.
+
+### Sugestão de categorias com IA
+
+Depois de sincronizar o Open Finance, a IA configurada sugere categorias para as
+descrições pendentes. Com um provedor externo, o app oculta antes do envio:
+
+- documentos e outros números longos, em qualquer descrição;
+- o nome da outra parte em Pix, TED e transferências, que vira `[pessoa]`. Vale também
+  para descrições que trazem um CPF ou começam com um primeiro nome comum, porque alguns
+  bancos descrevem o Pix só com o nome.
+
+O nome só é mantido quando indica claramente uma empresa: começa com um tipo de
+negócio ("Padaria", "Mercado") ou tem `LTDA`, `EIRELI` ou `EPP` antes dos dados do
+banco. Na dúvida, é ocultado. Regras suas com nome de pessoa não são enviadas como
+exemplo. Um nome incomum, sem CPF e sem nenhuma palavra de transferência, não é
+detectado. Com o Ollama na própria máquina, as descrições vão completas. A sugestão
+sempre volta para o lançamento original.
 
 ### MCP local
 
 O endpoint `POST /api/mcp` disponibiliza um servidor MCP compatível com clientes
-como o Codex. Ele aceita somente conexões de loopback e exige a variável
-`PFC_MCP_TOKEN` com pelo menos 32 caracteres. O endpoint fica desabilitado quando
-essa variável não está configurada corretamente.
+como o Codex. Ele aceita somente conexões de loopback e exige o token gerado em
+Configurações → MCP, enviado como `Authorization: Bearer`. O app
+guarda apenas o hash do token. Sem um token gerado, o endpoint recusa os pedidos.
 
 As ferramentas disponíveis são:
 
@@ -320,8 +381,8 @@ As ferramentas disponíveis são:
 - `get_spending_summary`, `get_budget_overview` e `get_credit_card_invoices`:
   consultas somente leitura de gastos por categoria e mês, orçamento do mês e
   totais da fatura, contadas como na tela de relatórios;
-- `get_spending_capacity`: saldo projetado até a próxima receita, orçamento do mês
-  e faturas em aberto, para responder se ainda dá para gastar no mês.
+- `get_spending_capacity`: saldo projetado até a próxima receita, saldo previsto até o
+  fim do mês (o mesmo do painel), orçamento do mês e faturas em aberto, para responder se ainda dá para gastar no mês.
 
 Os comandos usam datas `YYYY-MM-DD`, competências e meses de fatura `YYYY-MM`,
 valores inteiros em centavos e UUIDs para contas e categorias. Criações exigem uma
@@ -376,13 +437,21 @@ As ações cobrem:
 ### Investimentos
 
 - carteira consolidada;
-- posições individuais com valor manual;
+- posições individuais com valor manual ou cotação de mercado;
 - classes de ativo;
 - tipos de instrumento;
 - finalidades patrimoniais;
 - alocações;
 - aportes, resgates e reconciliações;
 - projeção por taxa mensal esperada.
+
+## Segurança
+
+- Login Google restrito aos e-mails da tabela `authorized_users`, sessão local e PIN. Os detalhes estão em [`sessao-e-pin.md`](sessao-e-pin.md).
+- Toda página, arquivo e resposta da API, inclusive as recusas, leva cabeçalhos que impedem abrir o app em um iframe, adivinhar tipos de arquivo e usar câmera, microfone ou localização. A exceção é o redirecionamento automático de um endereço com barra no final, feito pelo Next.js sem conteúdo.
+- As páginas usam uma Content-Security-Policy com um código novo a cada resposta: só rodam os scripts do próprio app e os que o login Google carrega. Os estilos embutidos continuam permitidos, porque os gráficos e componentes dependem deles.
+- Não há HSTS nem redirecionamento para https, porque o app é servido por http na própria máquina.
+- Uma falha inesperada na API devolve um texto fixo. Os detalhes técnicos ficam no log do servidor, sem números nem textos citados.
 
 ## Armazenamento e execução
 
@@ -394,14 +463,10 @@ As ações cobrem:
 
 ## Limites atuais relevantes
 
-- Não há autenticação ou separação de dados por usuário; o app foi estruturado para uso pessoal.
-- Não há orçamento mensal por categoria.
+- Não há separação de dados por usuário: todo e-mail autorizado vê e altera os mesmos dados.
 - Não há importação visual de OFX ou CSV nem conciliação bancária automática.
-- Não há cotação automática de ações ou FIIs.
-- A carteira atual registra o valor total da posição, não cada compra e venda do ativo.
-- Não há cálculo fiscal, imposto de renda ou processamento completo de eventos corporativos.
-- Não há integração automática com corretoras.
+- A cotação automática depende de `BRAPI_API_TOKEN`; sem ele, as cotações são informadas à mão.
+- Não há cálculo de imposto sobre investimentos nem processamento completo de eventos corporativos. As calculadoras de renda apenas simulam tributos.
+- Não há integração direta com corretoras; só posições vinculadas pelo Open Finance são atualizadas pelo banco.
 - A integração Open Finance via MeuPluggy conecta bancos, vincula contas e importa os lançamentos de contas correntes e poupanças, separando transferências próprias, pagamentos de fatura e movimentos de investimento, e aprende categorias a partir das suas escolhas. Também importa compras e faturas de cartão e mantém o valor das posições de investimento vinculadas. Consulte `open-finance.md`.
 - Não há módulo específico para empréstimos e financiamentos.
-
-O plano para evoluir especificamente a carteira de investimentos está documentado em `PLANO_MODULO_INVESTIMENTOS.md`, na raiz do projeto.

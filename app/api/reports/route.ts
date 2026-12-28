@@ -2,6 +2,7 @@ import { apiGuard } from "@/lib/auth/server";
 import { readReportRequest } from "@/lib/server/report-request";
 import { getReportView } from "@/lib/server/reports";
 import { privateRoute, rejectRouteMethod } from "@/lib/server/route-response";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 
 async function handleGET(request: Request) {
   const denied = await apiGuard(request);
@@ -13,7 +14,8 @@ async function handleGET(request: Request) {
   }
   try {
     return Response.json(await getReportView(selection, view));
-  } catch {
+  } catch (error) {
+    logUnexpectedError("reports", error);
     return Response.json({ error: "Não foi possível carregar os dados do relatório." }, { status: 500 });
   }
 }

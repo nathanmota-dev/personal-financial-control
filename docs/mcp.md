@@ -6,7 +6,7 @@ despesas e compras de cartão sem acessar diretamente as tabelas do banco.
 
 ## Configuração rápida
 
-Faça login com Google, destrave com seu PIN e abra **Configurações → Segurança → Token MCP**.
+Faça login com Google, destrave com seu PIN e abra **Configurações → MCP**.
 Gere um token e copie-o enquanto estiver visível: o servidor armazena apenas seu hash.
 Configure o cliente HTTP MCP com:
 
@@ -22,7 +22,7 @@ da URL. Cookies do navegador não autenticam o MCP.
 
 O token é secreto e dá acesso às ferramentas financeiras mesmo com o app travado
 ou após sair. Não o inclua em arquivos versionados. Para interromper o acesso,
-revogue o token em Segurança; regenerar também invalida imediatamente o anterior.
+revogue o token nessa mesma aba; regenerar também invalida imediatamente o anterior.
 A autenticação bearer volta a ser utilizada para separar a integração do bloqueio por PIN.
 
 ## Convenções dos comandos
@@ -526,8 +526,8 @@ As compras em si continuam em `list_credit_card_charges`.
 ### `get_spending_capacity`
 
 Responde "ainda posso gastar este mês?" e "as contas estão cheias?". Junta, sem regra
-própria, o saldo projetado (a mesma conta da tela de saldo projetado), o orçamento do
-mês e as faturas de cartão em aberto.
+própria, o saldo projetado (a mesma conta da tela de saldo projetado), o saldo previsto
+do painel, o orçamento do mês e o que falta pagar das faturas de cartão.
 
 ```json
 {
@@ -543,7 +543,16 @@ Os dois campos são opcionais (padrão: mês atual e reserva zero). O retorno tr
   data, `availablePerDayCents`, `nextIncomeDate`, `firstNegativeDate` e `alerts`;
 - `budget`: `limitTotalCents`, `committedCents` e `overBudget` (categorias que
   atingiram o limite);
-- `invoices`: `totalOpenCents` e `items` com as faturas ainda não pagas.
+- `forecast`: o "Saldo previsto" do painel para o fim do mês. Com `state` `open`, traz
+  `currentCents`, `incomeCents`, `billsCents`, `invoicesCents`, `otherCents`,
+  `finalCents` e `source` (quantas contas partem do saldo do banco e a data da leitura).
+  Um mês encerrado tem `state` `closed` e `balanceCents`; sem conta, sem histórico ou
+  além de um ano, o `state` diz o motivo e não há valor;
+- `invoices`: `totalOpenCents` e `items` com `openAmountCents` (o que falta pagar de
+  cada fatura do mês), `dueDate` e `isEstimate` (soma das compras, sem fatura registrada).
+
+A reserva (poupança) e os investimentos ficam fora de `projection` e de `forecast`, como
+nas telas. Os gastos variáveis esperados também não entram.
 
 ## Fluxo recomendado para importar um documento
 

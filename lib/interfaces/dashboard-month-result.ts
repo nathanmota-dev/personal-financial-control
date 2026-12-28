@@ -1,9 +1,9 @@
 import type { DashboardTotals } from "@/lib/interfaces/dashboard";
 
-export type DashboardBalanceForecastKey = "fixed" | "variable" | "investments" | "free";
+export type DashboardMonthResultKey = "fixed" | "variable" | "investments" | "free";
 
-export type DashboardBalanceForecastSegment = {
-  key: DashboardBalanceForecastKey;
+export type DashboardMonthResultSegment = {
+  key: DashboardMonthResultKey;
   label: string;
   /** Signed amount shown in the legend. */
   amountCents: number;
@@ -15,19 +15,19 @@ export type DashboardBalanceForecastSegment = {
   colorClassName: string;
 };
 
-export type DashboardBalanceForecastData = {
+export type DashboardMonthResultData = {
   incomeCents: number;
   freeCents: number;
   /** Free balance as a percent of the income (null without income). */
   freePercent: number | null;
-  segments: DashboardBalanceForecastSegment[];
+  segments: DashboardMonthResultSegment[];
 };
 
-export type DashboardBalanceForecastProps = { totals: DashboardTotals };
+export type DashboardMonthResultProps = { totals: DashboardTotals };
 
-export type DashboardBalanceForecastBarProps = { segments: DashboardBalanceForecastSegment[] };
+export type DashboardMonthResultBarProps = { segments: DashboardMonthResultSegment[] };
 
-export type DashboardBalanceForecastLegendProps = {
+export type DashboardMonthResultLegendProps = {
   incomeCents: number;
-  segments: DashboardBalanceForecastSegment[];
+  segments: DashboardMonthResultSegment[];
 };

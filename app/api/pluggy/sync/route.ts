@@ -4,7 +4,7 @@ import { synchronizeDatabase } from "@/lib/db/replica";
 import { getPluggyClient } from "@/lib/server/pluggy/config";
 import { pluggySyncRequestSchema } from "@/lib/server/pluggy/inputs";
 import { pluggyResponse, rejectPluggyMethod } from "@/lib/server/pluggy/route";
-import { deferPluggyTask, getPluggySyncDatabase } from "@/lib/server/pluggy/source-database";
+import { deferPluggyTask, finishPluggyRun, getPluggySyncDatabase } from "@/lib/server/pluggy/source-database";
 import { runPluggySync } from "@/lib/server/pluggy/sync";
 import { getLatestPluggyRun } from "@/lib/server/pluggy/sync-runs";
 import { privateRoute } from "@/lib/server/route-response";
@@ -20,9 +20,13 @@ async function handlePOST(request: Request) {
   if (denied) return denied;
   return pluggyResponse(async () => {
     const { dryRun } = pluggySyncRequestSchema.parse(await request.json());
-    const run = await runPluggySync({ db: await getPluggySyncDatabase(), client: getPluggyClient(), dryRun, defer: deferPluggyTask });
-    // The page refreshes on this response, so the replica must already have what the run wrote.
-    if (!dryRun) await synchronizeDatabase();
+    const db = await getPluggySyncDatabase();
+    const run = await finishPluggyRun(async () => {
+      const result = await runPluggySync({ db, client: getPluggyClient(), dryRun, defer: deferPluggyTask });
+      // The page refreshes on this response, so the replica must already have what the run wrote.
+      if (!dryRun) await synchronizeDatabase();
+      return result;
+    });
     return Response.json({ ok: true, run });
   });
 }

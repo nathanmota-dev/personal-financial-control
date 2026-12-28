@@ -7,7 +7,7 @@ export { fixedIncomeTerms,investmentOperations,investmentPortfolioSnapshots,inve
 export { investmentPurposeAllocations,investmentReductionEvents,investmentReductionSources } from "./schema/investment-reductions";
 export { accountsRelations,categoriesRelations,financialGoalsRelations,fixedIncomeTermsRelations,investmentHoldingsRelations,investmentOperationsRelations,investmentPurposeAllocationsRelations,investmentPurposesRelations,investmentQuotesRelations,transactionFundingLinksRelations,transactionsRelations } from "./schema/relations-core";
 export { creditCardBillPaymentsRelations,creditCardBillsRelations,creditCardChargesRelations,creditCardInstallmentsRelations,financialGoalAllocationsRelations,investmentReductionEventsRelations,investmentReductionSourcesRelations,recurringOccurrenceLinksRelations,recurringTemplatesRelations,transfersRelations } from "./schema/relations-finance";
-export { recurringOccurrenceLinks } from "./schema/recurring-links";
+export { recurringOccurrenceLinks, recurringPaidMarks } from "./schema/recurring-links";
 export { recurringTemplates,transactionFundingLinks,transactions,transfers } from "./schema/transactions";
 export { type AccountType,type AllocationType,type CategoryGroup,type CreditCardBillPaymentKind,type CreditCardBillStatus,type CreditCardChargeKind,type GoalCategory,type GoalStatus,type InvestmentAssetClass,type InvestmentInstrumentType,type InvestmentReductionEventType,type InvestmentReductionSourceType,type InvestmentReductionStatus,type RecurringOccurrenceLinkKind,type RecurringStatus,type RecurringTransactionType,type TransactionFundingLinkType,type TransactionStatus,type TransactionType } from "./schema/types";
 export { authorizedUsers, userOnboarding } from "./user-schema";

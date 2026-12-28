@@ -121,7 +121,8 @@ stop_server_pid() {
 
   kill "$pid" >/dev/null 2>&1 || true
 
-  for attempt in $(seq 1 10); do
+  # The server finishes a running bank sync first, for up to 25 seconds (lib/server/shutdown.ts).
+  for attempt in $(seq 1 30); do
     if ! is_pid_running "$pid"; then
       return 0
     fi

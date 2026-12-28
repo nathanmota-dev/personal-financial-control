@@ -5,6 +5,7 @@ import { cookies,headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import "server-only";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 import { authConfig,isAllowedOrigin } from "./config";
 import { getAuthorizedUser, isAuthorizedEmail } from "./users";
 import { readSession, readUnlock } from "./local-session";
@@ -85,6 +86,7 @@ export function authResponse(error: unknown) {
   const databaseError = replicaError(error);
   if (databaseError) return Response.json({ ok: false, error: databaseError.message }, { status: 503, headers: { "Cache-Control": "private, no-store" } });
   const failure = firebaseError(error);
+  if (failure.status === 503) logUnexpectedError("auth", error);
   return Response.json({ ok: false, error: failure.message }, { status: failure.status, headers: { "Cache-Control": "private, no-store" } });
 }
 // Layout and page share one lookup per render.

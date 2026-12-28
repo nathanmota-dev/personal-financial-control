@@ -165,6 +165,7 @@ describe("consolidated dashboard data", () => {
     expect(await status("2099-02")).toEqual([["Rent", "posted"]]);
     // A pending occurrence whose due date has passed is settled by the next generation.
     await db.update(transactions).set({ status: "pending" }).where(eq(transactions.description, "Rent"));
+    await db.update(transactions).set({ transactionDate: "2099-01-05" }).where(eq(transactions.competenceMonth, "2099-01"));
     await generateRecurringTransactions("2099-01", db);
     expect(await status("2000-01")).toEqual([["Rent", "posted"], ["Salary", "posted"]]);
     expect(await status("2099-01")).toEqual([["Rent", "pending"], ["Salary", "posted"]]);

@@ -1,6 +1,20 @@
 import { test, expect } from "./helpers/fixture";
 import { saveDialog } from "./helpers/forms";
 
+test("the reserve and the investments start out of the projection and match the dashboard", async ({ page }) => {
+  await page.goto("/projected-balance?period=custom&startDate=2026-07-16&endDate=2026-07-31");
+  const switches = ["Reserva", "Investimentos"].map((name) => page.getByRole("switch", { name, exact: true }));
+  for (const toggle of switches) await expect(toggle).not.toBeChecked();
+  const current = page.getByText("Saldo atual", { exact: true }).locator("xpath=ancestor::div[1]");
+  await expect(current).toContainText(/R\$\s*\d/);
+  const withoutReserve = (await current.innerText()).match(/R\$\s*[\d.,]+/)![0];
+  await switches[0].click();
+  await expect(page).toHaveURL(/includeSavings=true/);
+  await expect(current).not.toContainText(withoutReserve);
+  await page.goto("/dashboard?month=2026-07");
+  await expect(page.getByRole("region", { name: "Saldo previsto" })).toContainText(withoutReserve);
+});
+
 test("projection periods, table, daily detail and isolated purchase simulations", async ({
   page,
   request,

@@ -11,9 +11,9 @@ import type { SettingsAccountsPanelProps } from "@/lib/interfaces/settings";
 
 import { SettingsAccountRow } from "./settings-account-row";
 
-export function SettingsAccountsPanel({ title, description, emptyTitle, emptyDescription, newLabel, illustrationSrc, accounts, allowedTypes }: SettingsAccountsPanelProps) {
+export function SettingsAccountsPanel({ title, description, emptyTitle, emptyDescription, newLabel, illustrationSrc, accounts, allowedTypes, bankInfo = {} }: SettingsAccountsPanelProps) {
   const active = accounts.filter((account) => !account.isArchived);
-  const totalCents = active.reduce((sum, account) => sum + account.currentBalanceCents, 0);
+  const totalCents = active.filter((account) => !bankInfo[account.id]?.isTransferDestination).reduce((sum, account) => sum + account.currentBalanceCents, 0);
   const sorted = [...accounts].sort((left, right) => Number(left.isArchived) - Number(right.isArchived) || right.currentBalanceCents - left.currentBalanceCents);
   const newButton = <AccountSetupDialog allowedTypes={allowedTypes} trigger={<Button className="h-10 gap-[10px] rounded-[10px] text-[13px] font-medium"><Plus className="size-[17px]" />{newLabel}</Button>} />;
   return (
@@ -28,7 +28,7 @@ export function SettingsAccountsPanel({ title, description, emptyTitle, emptyDes
       </div>
       {accounts.length ? (
         <ul className="mt-2 divide-y divide-border">
-          {sorted.map((account) => <SettingsAccountRow key={account.id} account={account} allowedTypes={allowedTypes} />)}
+          {sorted.map((account) => <SettingsAccountRow key={account.id} account={account} allowedTypes={allowedTypes} bank={bankInfo[account.id]} />)}
         </ul>
       ) : (
         <div className="mt-4"><FinanceEmptyState title={emptyTitle} description={emptyDescription} /></div>

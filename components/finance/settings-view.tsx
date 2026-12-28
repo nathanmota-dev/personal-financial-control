@@ -17,6 +17,7 @@ import type { SettingsViewProps } from "@/lib/interfaces/components/settings-vie
 
 export function SettingsView({
   accounts,
+  bankInfo,
   categories,
   security,
   openFinance,
@@ -57,6 +58,7 @@ export function SettingsView({
             newLabel="Nova conta"
             illustrationSrc="/images/balance-wallet.webp"
             accounts={moneyAccounts}
+            bankInfo={bankInfo}
             allowedTypes={["checking", "savings", "cash"]}
           />
         </TabsContent>
@@ -74,6 +76,7 @@ export function SettingsView({
             newLabel="Nova conta de investimento"
             illustrationSrc="/images/investments-chart.webp"
             accounts={investmentAccounts}
+            bankInfo={bankInfo}
             allowedTypes={["investment"]}
           />
           <SettingsReservePanel projection={reserveProjection} />

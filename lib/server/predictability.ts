@@ -111,7 +111,7 @@ export async function getPredictability(
   const reference = request.month ? buildDateInMonth(request.month, anchorDay ?? 1) : request.today;
   const cycle = resolveCycle(anchorDay, reference);
   const [recurringEvents, creditCardEvents, expenses] = await Promise.all([
-    listRecurringEvents(db, cycle.start, cycle.end, selectedAccounts, true, { includeMaterialized: true }),
+    listRecurringEvents(db, cycle.start, cycle.end, selectedAccounts, { includeMaterialized: true }),
     // Bill payments are not daily expenses, so a paid invoice must stay in the budget or its money would look available.
     listCreditCardEvents(db, cycle.start, cycle.end, selectedCreditAccounts, { fullCost: true }),
     listPredictabilityExpenses(db, cycle, selectedAccounts),

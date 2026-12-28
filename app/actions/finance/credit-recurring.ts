@@ -1,17 +1,20 @@
 "use server";
 
 import { requireActionSession } from "@/lib/auth/server";
+import type { BillPaymentResult } from "@/lib/interfaces/bill-payment";
 import {
 createCreditCardCharge,
 deleteCreditCardCharge,
 updateCreditCardCharge,
 } from "@/lib/server/credit-card";
 import {
+canUndoRecurringPayment,
 createRecurringTemplate,
 deleteRecurringTemplate,
 generateRecurringTransactions,
 markRecurringExpensePaid,
 pauseRecurringTemplate,
+unmarkRecurringExpensePaid,
 updateRecurringTemplate,
 } from "@/lib/server/recurring";
 import { createTransfer, deleteTransfer, updateTransfer } from "@/lib/server/transfers";
@@ -93,6 +96,15 @@ export async function markRecurringExpensePaidAction(templateId: string, month: 
   await requireActionSession();
   return runFinanceAction(async () => {
     await markRecurringExpensePaid(templateId, month);
+    const result: BillPaymentResult = { canUndo: await canUndoRecurringPayment(templateId, month) };
+    return result;
+  });
+}
+
+export async function unmarkRecurringExpensePaidAction(templateId: string, month: string) {
+  await requireActionSession();
+  return runFinanceAction(async () => {
+    await unmarkRecurringExpensePaid(templateId, month);
     return null;
   });
 }

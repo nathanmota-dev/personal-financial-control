@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildDashboardBalanceForecast } from "@/lib/dashboard-balance-forecast";
+import { buildDashboardMonthResult } from "@/lib/dashboard-month-result";
 import type { DashboardTotals } from "@/lib/interfaces/dashboard";
 
 function totals(overrides: Partial<DashboardTotals>): DashboardTotals {
@@ -10,9 +10,9 @@ function totals(overrides: Partial<DashboardTotals>): DashboardTotals {
   };
 }
 
-describe("dashboard balance forecast", () => {
+describe("dashboard month result", () => {
   it("splits the income into fixed, variable, investments and free balance", () => {
-    const data = buildDashboardBalanceForecast(totals({ incomeCents: 10000, fixedExpenseCents: 3000, variableExpenseCents: 2000, uncategorizedExpenseCents: 500, netInvestmentFlowCents: 1000, netResultCents: 3500 }));
+    const data = buildDashboardMonthResult(totals({ incomeCents: 10000, fixedExpenseCents: 3000, variableExpenseCents: 2000, uncategorizedExpenseCents: 500, netInvestmentFlowCents: 1000, netResultCents: 3500 }));
     expect(data.freePercent).toBe(35);
     expect(data.segments.map((s) => [s.key, s.amountCents, s.percent, s.width])).toEqual([
       ["fixed", 3000, 30, 30], ["variable", 2500, 25, 25], ["investments", 1000, 10, 10], ["free", 3500, 35, 35],
@@ -20,13 +20,13 @@ describe("dashboard balance forecast", () => {
   });
 
   it("has no percentages or bar without income", () => {
-    const data = buildDashboardBalanceForecast(totals({}));
+    const data = buildDashboardMonthResult(totals({}));
     expect(data.freePercent).toBeNull();
     expect(data.segments.every((s) => s.percent === null && s.width === 0)).toBe(true);
   });
 
   it("scales the bar when spending passes the income and keeps negative values out of it", () => {
-    const data = buildDashboardBalanceForecast(totals({ incomeCents: 1000, fixedExpenseCents: 1500, variableExpenseCents: 500, netInvestmentFlowCents: -200, netResultCents: -1000 }));
+    const data = buildDashboardMonthResult(totals({ incomeCents: 1000, fixedExpenseCents: 1500, variableExpenseCents: 500, netInvestmentFlowCents: -200, netResultCents: -1000 }));
     expect(data.freeCents).toBe(-1000);
     const widths = data.segments.map((s) => s.width);
     expect(widths).toEqual([75, 25, 0, 0]);

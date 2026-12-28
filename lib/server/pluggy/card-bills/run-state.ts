@@ -19,6 +19,7 @@ async function loadRunState({ db }: PluggySyncStepContext): Promise<CardBillRunS
     localPayments: payments.map((payment) => ({
       id: payment.id,
       billId: payment.billId,
+      kind: payment.kind,
       amountCents: payment.amountCents,
       paymentDate: payment.paymentDate,
       accountId: payment.transaction.accountId,

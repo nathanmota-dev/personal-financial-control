@@ -1,6 +1,5 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import {
-  calculateNetBalance,
   currentTimestamp,
   normalizeCompetenceMonth,
   normalizeDate,
@@ -35,20 +34,6 @@ describe("server finance values", () => {
     expect(normalizeDate("2026-07-16")).toBe("2026-07-16");
     for (const date of ["16/07/2026", "2026-13-16", "2026-7-1"])
       expect(() => normalizeDate(date)).toThrow("YYYY-MM-DD");
-  });
-  it("calculates net balance with and without withdrawals", () => {
-    const balances = {
-      initialBalanceCents: 1000,
-      postedIncomeCents: 500,
-      postedExpenseCents: 200,
-      postedInvestmentContributionCents: 100,
-      outgoingTransferCents: 50,
-      incomingTransferCents: 75,
-    };
-    expect(calculateNetBalance(balances)).toBe(1225);
-    expect(
-      calculateNetBalance({ ...balances, postedInvestmentWithdrawalCents: 25 }),
-    ).toBe(1250);
   });
   it("serializes optional timestamps without altering financial data", () => {
     vi.useFakeTimers();

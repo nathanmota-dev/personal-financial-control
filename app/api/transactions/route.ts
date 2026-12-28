@@ -1,8 +1,8 @@
-import { databaseErrorResponse } from "@/lib/server/database-error-response";
 import { domainErrorResponse } from "@/lib/server/domain-error-response";
 import { DomainError } from "@/lib/server/errors";
 import { apiGuard } from "@/lib/auth/server";
 import { privateRoute,rejectRouteMethod } from "@/lib/server/route-response";
+import { textErrorResponse } from "@/lib/server/text-error-response";
 import { NextResponse } from "next/server";
 
 import { createTransaction,listTransactions } from "@/lib/server/transactions";
@@ -26,12 +26,7 @@ async function handlePOST(request: Request) {
     const transaction = await createTransaction(await request.json());
     return NextResponse.json({ ok: true, transaction }, { status: 201 });
   } catch (error) {
-    const databaseFailure = databaseErrorResponse(error);
-    if (databaseFailure) return databaseFailure;
-    return NextResponse.json(
-      { ok: false, error: error instanceof Error ? error.message : "Transaction creation failed" },
-      { status: 400 }
-    );
+    return textErrorResponse(error, "transactions", "Transaction creation failed");
   }
 }
 

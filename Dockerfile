@@ -57,4 +57,5 @@ USER nextjs
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "node migrate.mjs && node server.js"]
+# `exec` makes the server receive the stop signal instead of the shell.
+CMD ["sh", "-c", "node migrate.mjs && exec node server.js"]

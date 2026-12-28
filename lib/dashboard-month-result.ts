@@ -1,35 +1,35 @@
 import type {
-  DashboardBalanceForecastData,
-  DashboardBalanceForecastKey,
-  DashboardBalanceForecastSegment,
-} from "@/lib/interfaces/dashboard-balance-forecast";
+  DashboardMonthResultData,
+  DashboardMonthResultKey,
+  DashboardMonthResultSegment,
+} from "@/lib/interfaces/dashboard-month-result";
 import type { DashboardTotals } from "@/lib/interfaces/dashboard";
 
-const SEGMENTS: { key: DashboardBalanceForecastKey; label: string; colorClassName: string }[] = [
-  { key: "fixed", label: "Gastos fixos", colorClassName: "bg-[#1d4f9b]" },
+const SEGMENTS: { key: DashboardMonthResultKey; label: string; colorClassName: string }[] = [
+  { key: "fixed", label: "Gastos fixos", colorClassName: "bg-chart-5" },
   { key: "variable", label: "Gastos variáveis", colorClassName: "bg-chart-1" },
   { key: "investments", label: "Investimentos", colorClassName: "bg-chart-3" },
-  { key: "free", label: "Saldo livre", colorClassName: "bg-success" },
+  { key: "free", label: "Sobra do mês", colorClassName: "bg-success" },
 ];
 
 function percentOf(cents: number, baseCents: number) {
   return baseCents > 0 ? Math.round((cents / baseCents) * 100) : null;
 }
 
-/** Splits the month's income into fixed, variable, investments and the free balance, like the metric cards. */
-export function buildDashboardBalanceForecast(totals: DashboardTotals): DashboardBalanceForecastData {
-  const amounts: Record<DashboardBalanceForecastKey, number> = {
+/** Splits the month's income into fixed, variable, investments and what is left. It is not the account balance. */
+export function buildDashboardMonthResult(totals: DashboardTotals): DashboardMonthResultData {
+  const amounts: Record<DashboardMonthResultKey, number> = {
     fixed: totals.fixedExpenseCents,
     // Uncategorized spending is subtracted from the free balance, so it counts as variable here.
     variable: totals.variableExpenseCents + totals.uncategorizedExpenseCents,
     investments: totals.netInvestmentFlowCents,
     free: totals.netResultCents,
   };
-  const barCents = (key: DashboardBalanceForecastKey) => Math.max(0, amounts[key]);
+  const barCents = (key: DashboardMonthResultKey) => Math.max(0, amounts[key]);
   const barTotal = SEGMENTS.reduce((sum, { key }) => sum + barCents(key), 0);
   // When the spending passes the income the bar still fills the track, split proportionally.
   const base = Math.max(totals.incomeCents, barTotal);
-  const segments: DashboardBalanceForecastSegment[] = SEGMENTS.map(({ key, label, colorClassName }) => ({
+  const segments: DashboardMonthResultSegment[] = SEGMENTS.map(({ key, label, colorClassName }) => ({
     key,
     label,
     amountCents: amounts[key],

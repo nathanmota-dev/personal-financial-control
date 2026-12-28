@@ -7,11 +7,13 @@ ProjectedBalanceAccountRow,
 ProjectedBalanceRequest,
 ProjectedBalanceResult
 } from "@/lib/interfaces/projected-balance-server";
+import type { ProjectionEvent } from "@/lib/interfaces/projected-balance";
 import {
-calculateDailyProjection
+calculateDailyProjection,
+isSettledEvent
 } from "@/lib/projected-balance";
 import { and,eq,gte,inArray,isNull } from "drizzle-orm";
-import { calculateInitialBalance,resolveProjectionAccounts } from "./accounts";
+import { readProjectionBalances,resolveProjectionAccounts } from "./accounts";
 import { listCreditCardEvents } from "./card-invoices";
 import { listTransferEvents } from "./commitments";
 import { addDays,endOfMonth,resolveDb,validateDateRange } from "./filters";
@@ -46,7 +48,8 @@ export async function findNextTransactionIncomeDate(
 export async function findNextRecurringIncomeDate(
   db: AppDb,
   startDate: string,
-  selectedAccounts: ProjectedBalanceAccountRow[]
+  selectedAccounts: ProjectedBalanceAccountRow[],
+  today = startDate
 ) {
   const ids = selectedAccounts.map((account) => account.id);
 
@@ -60,7 +63,7 @@ export async function findNextRecurringIncomeDate(
     startDate,
     searchEndDate,
     selectedAccounts,
-    true
+    { today }
   );
 
   return (
@@ -81,13 +84,44 @@ export async function resolveEndDate(
 
   const [transactionIncomeDate, recurringIncomeDate] = await Promise.all([
     findNextTransactionIncomeDate(db, request.startDate, selectedAccounts),
-    findNextRecurringIncomeDate(db, request.startDate, selectedAccounts),
+    findNextRecurringIncomeDate(db, request.startDate, selectedAccounts, request.today),
   ]);
   const candidates = [transactionIncomeDate, recurringIncomeDate].filter(
     (date): date is string => Boolean(date)
   );
 
   return candidates.sort()[0] ?? endOfMonth(request.startDate);
+}
+
+/** Everything expected in the period, plus what was left out by the investments filter. */
+async function listProjectionEvents(
+  db: AppDb,
+  request: ProjectedBalanceRequest,
+  period: { startDate: string; endDate: string; today: string },
+  selected: { accounts: ProjectedBalanceAccountRow[]; creditAccounts: ProjectedBalanceAccountRow[] }
+) {
+  const { startDate, endDate, today } = period;
+  const [transactionEvents, recurringEvents, transferEvents, creditCardEvents] = await Promise.all([
+    listTransactionEvents(db, startDate, endDate, selected.accounts, today),
+    listRecurringEvents(db, startDate, endDate, selected.accounts, { today }),
+    listTransferEvents(db, startDate, endDate, selected.accounts),
+    request.includeCreditCard
+      ? listCreditCardEvents(db, startDate, endDate, selected.creditAccounts)
+      : Promise.resolve([]),
+  ]);
+  // Money that already moved is a fact whatever the filters say; they only choose which plans to consider.
+  const isExcluded = (event: ProjectionEvent) =>
+    !isSettledEvent(event, today) &&
+    ((event.type === "investment" && !request.includeInvestments) ||
+      (event.type === "transfer" && !request.includeTransfers));
+  const events = [...transactionEvents, ...recurringEvents, ...transferEvents, ...creditCardEvents];
+
+  return {
+    events: events.filter((event) => !isExcluded(event)),
+    excludedInvestmentCents: events
+      .filter((event) => event.type === "investment" && isExcluded(event))
+      .reduce((total, event) => total - event.netImpactCents, 0),
+  };
 }
 
 export async function getProjectedBalance(
@@ -98,61 +132,47 @@ export async function getProjectedBalance(
   const { selectedAccounts, selectedCreditAccounts } = await resolveProjectionAccounts(
     db,
     request.accountIds,
-    request.creditAccountIds
+    request.creditAccountIds,
+    { includeSavings: request.includeSavings }
   );
+  const { startDate, includeInvestments } = request;
+  const today = request.today ?? startDate;
   const endDate = await resolveEndDate(db, request, selectedAccounts);
 
-  validateDateRange(request.startDate, endDate, request.period);
+  validateDateRange(startDate, endDate, request.period);
 
-  const [initialBalanceCents, transactionEvents, recurringEvents, transferEvents, creditCardEvents] =
-    await Promise.all([
-      calculateInitialBalance(db, request.startDate, selectedAccounts),
-      listTransactionEvents(
-        db,
-        request.startDate,
-        endDate,
-        selectedAccounts,
-        request.includeInvestments
-      ),
-      listRecurringEvents(
-        db,
-        request.startDate,
-        endDate,
-        selectedAccounts,
-        request.includeInvestments
-      ),
-      request.includeTransfers
-        ? listTransferEvents(db, request.startDate, endDate, selectedAccounts)
-        : Promise.resolve([]),
-      request.includeCreditCard
-        ? listCreditCardEvents(db, request.startDate, endDate, selectedCreditAccounts)
-        : Promise.resolve([]),
-    ]);
+  const [{ balanceSource, ...balances }, { events, excludedInvestmentCents }] = await Promise.all([
+    readProjectionBalances(db, { startDate, today, includeInvestments }, selectedAccounts),
+    listProjectionEvents(
+      db,
+      request,
+      { startDate, endDate, today },
+      { accounts: selectedAccounts, creditAccounts: selectedCreditAccounts }
+    ),
+  ]);
   const projection = calculateDailyProjection({
-    startDate: request.startDate,
+    startDate,
     endDate,
-    initialBalanceCents,
+    ...balances,
     minimumReserveCents: request.minimumReserveCents,
-    events: [
-      ...transactionEvents,
-      ...recurringEvents,
-      ...transferEvents,
-      ...creditCardEvents,
-    ],
+    events,
   });
 
   return {
     filters: {
       period: request.period,
-      startDate: request.startDate,
+      startDate,
       endDate,
       accountIds: selectedAccounts.map((account) => account.id),
       creditAccountIds: selectedCreditAccounts.map((account) => account.id),
       minimumReserveCents: request.minimumReserveCents,
       includeCreditCard: request.includeCreditCard,
-      includeInvestments: request.includeInvestments,
+      includeInvestments,
+      includeSavings: request.includeSavings ?? false,
       includeTransfers: request.includeTransfers,
     },
+    excludedInvestmentCents,
+    balanceSource,
     ...projection,
   };
 }

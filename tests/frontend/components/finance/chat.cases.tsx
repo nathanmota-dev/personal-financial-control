@@ -1,15 +1,17 @@
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 
 import type { UIMessage } from "ai";
 import { ChatComposer } from "@/components/finance/chat/chat-composer";
 import { ChatMarkdown } from "@/components/finance/chat/chat-markdown";
 import { ChatLauncher } from "@/components/finance/chat/chat-launcher";
+import { ChatPrivacyNotice } from "@/components/finance/chat/chat-privacy-notice";
 import { ChatSetupNotice } from "@/components/finance/chat/chat-setup-notice";
 import { ChatEmptyState } from "@/components/finance/chat/chat-empty-state";
 import { ChatMessage } from "@/components/finance/chat/chat-message";
 import { ChatToolStatus } from "@/components/finance/chat/chat-tool-status";
 import { AppShell } from "@/components/finance/app-shell";
+import { AI_SETTINGS_CHANGED } from "@/lib/chat/client";
 import { renderUI } from "../../helpers";
 
 const user = { name: "Ana", photoURL: null };
@@ -24,7 +26,32 @@ function shell(demoMode = false) {
   return renderUI(<AppShell demoMode={demoMode} user={user}><h1>Conteúdo</h1></AppShell>);
 }
 
-afterEach(() => { vi.unstubAllGlobals(); });
+afterEach(() => { vi.unstubAllGlobals(); document.cookie = "locale=; path=/; max-age=0"; localStorage.clear(); });
+
+it("says whether the data leaves this machine, and follows a change made in the settings", async () => {
+  let answer: { ok: boolean; body: unknown } = { ok: true, body: { ok: true, configured: true, local: true } };
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: answer.ok, status: 200, json: async () => answer.body })));
+  const change = () => act(async () => { window.dispatchEvent(new Event(AI_SETTINGS_CHANGED)); });
+  const { user: person } = shell();
+  await person.click(screen.getAllByRole("button", { name: "Abrir assistente" })[0]);
+  expect(await screen.findByText(/O modelo roda nesta máquina/)).toBeVisible();
+  expect(screen.queryByText(/enviados ao provedor de IA/)).toBeNull();
+  answer = { ok: false, body: {} };
+  await change();
+  expect(await screen.findByText(/enviados ao provedor de IA/)).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Mensagem" })).toBeEnabled();
+  answer = { ok: true, body: { ok: true, configured: false, local: false } };
+  await change();
+  expect(await screen.findByText("Configure um provider de LLM para usar o chat")).toBeVisible();
+});
+
+it("translates the privacy notice", async () => {
+  localStorage.setItem("locale", "en");
+  document.cookie = "locale=en; path=/";
+  renderUI(<><ChatPrivacyNotice local /><ChatPrivacyNotice local={false} /></>);
+  expect(await screen.findByText(/The model runs on this machine/)).toBeVisible();
+  expect(screen.getByText(/are sent to the configured AI provider/)).toBeVisible();
+});
 
 it("offers the chat in demo mode but asks for an LLM provider without calling the API", async () => {
   const fetcher = stubAvailability(true);

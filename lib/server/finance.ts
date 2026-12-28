@@ -45,34 +45,6 @@ export function currentTimestamp() {
   return new Date();
 }
 
-export function calculateNetBalance({
-  initialBalanceCents,
-  postedIncomeCents,
-  postedExpenseCents,
-  postedInvestmentContributionCents,
-  postedInvestmentWithdrawalCents = 0,
-  outgoingTransferCents,
-  incomingTransferCents,
-}: {
-  initialBalanceCents: number;
-  postedIncomeCents: number;
-  postedExpenseCents: number;
-  postedInvestmentContributionCents: number;
-  postedInvestmentWithdrawalCents?: number;
-  outgoingTransferCents: number;
-  incomingTransferCents: number;
-}) {
-  return (
-    initialBalanceCents +
-    postedIncomeCents -
-    postedExpenseCents -
-    postedInvestmentContributionCents +
-    postedInvestmentWithdrawalCents -
-    outgoingTransferCents +
-    incomingTransferCents
-  );
-}
-
 export function serializeTimestamps<T extends { createdAt?: Date; updatedAt?: Date }>(record: T) {
   return {
     ...record,

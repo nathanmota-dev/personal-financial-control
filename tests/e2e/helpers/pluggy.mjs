@@ -25,7 +25,7 @@ globalThis.fetch = async function (input, init) {
   if (url.pathname === "/auth") return json({ apiKey: "e2e-api-key" });
   if (url.pathname === "/accounts") {
     if (url.searchParams.get("itemId") === CARD_ITEM_ID) return json({ results: [{ id: "remote-card", type: "CREDIT", name: "Cartão remoto", number: "0099" }], totalPages: 1 });
-    return json({ results: [{ id: "remote-checking", type: "BANK", name: "Conta remota", number: "0012345" }], totalPages: 1 });
+    return json({ results: [{ id: "remote-checking", type: "BANK", name: "Conta remota", number: "0012345", balance: 650.5, updatedAt: new Date().toISOString() }], totalPages: 1 });
   }
   if (url.pathname === "/investments") {
     if (url.searchParams.get("itemId") !== INVESTMENT_ITEM_ID) return json({ results: [], totalPages: 1 });

@@ -1,6 +1,8 @@
 import { beforeEach, vi, type Mock } from "vitest";
 import fixtures from "./fixtures/finance.json";
-import { dashboardFixture } from "./fixtures/dashboard";
+import { dashboardFixture, dashboardForecastFixture } from "./fixtures/dashboard";
+import { readAccountBankInfo } from "@/lib/server/balances/settings";
+import { getDashboardForecast } from "@/lib/server/dashboard-forecast";
 import * as accounts from "@/lib/server/accounts";
 import * as categories from "@/lib/server/categories";
 import * as transactions from "@/lib/server/transactions";
@@ -13,7 +15,9 @@ import * as goals from "@/lib/server/goals";
 import * as operations from "@/lib/server/investment-operations";
 import * as portfolio from "@/lib/server/investment-portfolio";
 import * as projection from "@/lib/server/projected-balance";
+import * as netWorth from "@/lib/server/net-worth";
 import * as predictability from "@/lib/server/predictability";
+import { netWorthFixture } from "./fixtures/net-worth";
 import { predictabilityFixture } from "./fixtures/predictability";
 import { investmentHistoryFixture } from "./fixtures/investment-history";
 import { requirePageSession } from "@/lib/auth/server";
@@ -43,6 +47,8 @@ vi.mock("@/lib/server/dashboard", () => ({
   getMonthlyExpenseFeed: vi.fn(),
   getCategorySpendingReport: vi.fn(),
 }));
+vi.mock("@/lib/server/dashboard-forecast", () => ({ getDashboardForecast: vi.fn() }));
+vi.mock("@/lib/server/balances/settings", () => ({ readAccountBankInfo: vi.fn() }));
 vi.mock("@/lib/server/credit-card", () => ({ getCreditCardDefaultMonth: vi.fn(), getCreditCardOverview: vi.fn(), getCreditCardShowcase: vi.fn() }));
 vi.mock("@/lib/server/investments", () => ({
   getInvestmentProjection: vi.fn(),
@@ -64,6 +70,7 @@ vi.mock("@/lib/server/projected-balance", async (original) => ({
   ...(await original<typeof import("@/lib/server/projected-balance")>()),
   getProjectedBalance: vi.fn(),
 }));
+vi.mock("@/lib/server/net-worth", () => ({ getNetWorthHistory: vi.fn() }));
 vi.mock("@/lib/server/predictability", async (original) => ({
   ...(await original<typeof import("@/lib/server/predictability")>()),
   getPredictability: vi.fn(),
@@ -97,6 +104,7 @@ vi.mock("@/app/actions/finance", () => ({
   deleteRecurringTemplateAction: vi.fn(),
   generateRecurringTransactionsAction: vi.fn(),
   markRecurringExpensePaidAction: vi.fn(),
+  unmarkRecurringExpensePaidAction: vi.fn(),
   listRecurringLinkCandidatesAction: vi.fn(),
   saveRecurringLinksAction: vi.fn(),
   configureInvestmentPortfolioAction: vi.fn(),
@@ -133,10 +141,8 @@ vi.mock("@/app/actions/finance", () => ({
 beforeEach(() => {
   vi.mocked(getOnboarding).mockReset().mockResolvedValue({ step: 1, completedAt: null });
   vi.stubEnv("DEMO_MODE", "true");
-  for (const action of Object.values(actions))
-    (action as unknown as Mock)
-      .mockReset()
-      .mockResolvedValue({ ok: true, data: null });
+  for (const action of Object.values(actions) as Mock[])
+    action.mockReset().mockResolvedValue({ ok: true, data: null });
   vi.mocked(requirePageSession)
     .mockReset()
     .mockResolvedValue({ name: "Visitante demo", picture: null } as never);
@@ -159,6 +165,8 @@ beforeEach(() => {
     .mockReset()
     .mockImplementation(async (month) => ({ month, byTemplate: {}, recordedKeys: [] }));
   vi.mocked(dashboard.getDashboardData).mockReset().mockResolvedValue(structuredClone(dashboardFixture));
+  vi.mocked(getDashboardForecast).mockReset().mockResolvedValue(structuredClone(dashboardForecastFixture));
+  vi.mocked(readAccountBankInfo).mockReset().mockResolvedValue({});
   vi.mocked(dashboard.getMonthlyDashboard)
     .mockReset()
     .mockResolvedValue(structuredClone(fixtures.dashboard) as never);
@@ -210,6 +218,7 @@ beforeEach(() => {
   vi.mocked(projection.getProjectedBalance)
     .mockReset()
     .mockResolvedValue(structuredClone(fixtures.projectedBalance) as never);
+  vi.mocked(netWorth.getNetWorthHistory).mockReset().mockResolvedValue(structuredClone(netWorthFixture));
   vi.mocked(predictability.getPredictability)
     .mockReset()
     .mockResolvedValue(structuredClone(predictabilityFixture));

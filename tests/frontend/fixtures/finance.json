@@ -31598,10 +31598,13 @@
       "includeInvestments": true,
       "includeTransfers": true
     },
+    "balanceSource": { "accountCount": 2, "bankAccountCount": 0, "collectedAt": null },
+    "excludedInvestmentCents": 0,
     "summary": {
       "startDate": "2026-07-16",
       "endDate": "2026-08-14",
       "initialBalanceCents": 2767500,
+      "currentBalanceCents": 2767500,
       "finalProjectedBalanceCents": 2862300,
       "minimumProjectedBalanceCents": 2392300,
       "minimumProjectedBalanceDate": "2026-07-22",

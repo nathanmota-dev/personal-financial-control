@@ -2,6 +2,7 @@ import { SettingsView } from "@/components/finance/settings-view";
 import { requirePageSession } from "@/lib/auth/server";
 import { isDemoMode } from "@/lib/demo/mode";
 import { listAccounts } from "@/lib/server/accounts";
+import { readAccountBankInfo } from "@/lib/server/balances/settings";
 import { listCategories } from "@/lib/server/categories";
 import { getInvestmentProjection } from "@/lib/server/investments";
 import { isPluggyConfigured } from "@/lib/server/pluggy/config";
@@ -16,16 +17,18 @@ export default async function SettingsPage({ searchParams }: { searchParams?: Pr
         accounts: Awaited<ReturnType<typeof listAccounts>>;
         categories: Awaited<ReturnType<typeof listCategories>>;
         reserveProjection: Awaited<ReturnType<typeof getInvestmentProjection>>;
+        bankInfo: Awaited<ReturnType<typeof readAccountBankInfo>>;
       }
     | undefined;
 
   try {
-    const [accounts, categories, reserveProjection] = await Promise.all([
+    const [accounts, categories, reserveProjection, bankInfo] = await Promise.all([
       listAccounts({ includeArchived: true }),
       listCategories({ includeArchived: true }),
       getInvestmentProjection(),
+      readAccountBankInfo(),
     ]);
-    data = { accounts, categories, reserveProjection };
+    data = { accounts, categories, reserveProjection, bankInfo };
   } catch {}
 
   const security = "user" in session
@@ -37,5 +40,5 @@ export default async function SettingsPage({ searchParams }: { searchParams?: Pr
 
   const initialTab = typeof tab === "string" && SETTINGS_TABS.has(tab) ? tab : "accounts";
 
-  return <SettingsView accounts={data?.accounts ?? []} categories={data?.categories ?? []} reserveProjection={data?.reserveProjection ?? null} initialTab={initialTab} security={security} openFinance={openFinance} ai={ai} />;
+  return <SettingsView accounts={data?.accounts ?? []} bankInfo={data?.bankInfo} categories={data?.categories ?? []} reserveProjection={data?.reserveProjection ?? null} initialTab={initialTab} security={security} openFinance={openFinance} ai={ai} />;
 }

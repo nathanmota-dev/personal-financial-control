@@ -6,7 +6,7 @@ CategoryGroup,
 RecurringStatus,
 RecurringTransactionType,
 } from "@/lib/db/schema";
-import type { RecurringLinkCandidate, RecurringMonthOccurrence, RecurringOccurrenceEntry, RecurringOccurrencesData } from "@/lib/interfaces/recurring-occurrences";
+import type { RecurringLinkCandidate, RecurringMatchTolerance, RecurringMonthOccurrence, RecurringOccurrenceEntry, RecurringOccurrencesData } from "@/lib/interfaces/recurring-occurrences";
 
 export type RecurringTab = "recurring" | "category" | "calendar";
 
@@ -22,7 +22,7 @@ export type RecurringCategoryOption = {
   group: CategoryGroup;
 };
 
-export type RecurringTemplateRow = {
+export type RecurringTemplateRow = RecurringMatchTolerance & {
   id: string;
   accountId: string;
   categoryId: string;
@@ -131,8 +131,14 @@ export type RecurringOccurrenceStatusProps = {
   template: RecurringTemplateRow;
   month: string;
   isRecorded: boolean;
+  /** Paid according to the user, without an entry yet. */
+  isMarked?: boolean;
   occurrence?: RecurringMonthOccurrence;
 };
+
+export type RecurringPaidControlProps = { template: RecurringTemplateRow; month: string; isMarked: boolean };
+
+export type RecurringMatchToleranceFieldsProps = { formId: string; template: RecurringTemplateRow | undefined };
 
 export type RecurringLinkDialogProps = {
   template: RecurringTemplateRow;

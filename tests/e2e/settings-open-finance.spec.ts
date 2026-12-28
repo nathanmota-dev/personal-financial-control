@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
-import { choose } from "./helpers/forms";
+import { financeDayOf } from "../../lib/utils/finance-date";
+import { choose, saveDialog } from "./helpers/forms";
 import { connectAndSync, test } from "./helpers/open-finance";
 import type { FinanceServer } from "./helpers/contracts";
 
@@ -26,6 +27,52 @@ test("adds a connection, links an account and records a sync with Pluggy stubbed
   await expect(page.getByText("R$ 1.000,00").first()).toBeVisible();
   await expect(page.getByText("R$ 45,90").first()).toBeVisible();
   expect(finance.logs()).not.toMatch(/e2e-secret|e2e-api-key/);
+});
+
+test("compares the app with the bank balance without changing anything, and dates it on the dashboard", async ({ page, context, finance }) => {
+  await connectAndSync(page, context, finance);
+  await page.goto(`${finance.url}/settings`);
+  const row = page.locator("li, article, div").filter({ has: page.getByText("Conta local E2E", { exact: true }) }).filter({ hasText: "Diferença" }).last();
+  await expect(row).toContainText("R$ 650,50");
+  await expect(row).toContainText("-R$ 249,50");
+  await expect(row.getByRole("button", { name: /Ajustar/ })).toHaveCount(0);
+  await page.goto(`${finance.url}/dashboard`);
+  await expect(page.getByRole("region", { name: "Saldo previsto" })).toContainText("Parte do saldo do banco de");
+  await expect(page.getByText(/^Dados do banco atualizados em/)).toBeVisible();
+});
+
+test("warns about an overdue bill, which can be marked as paid without an entry and undone", async ({ page, context, finance }) => {
+  await connectAndSync(page, context, finance);
+  const yesterday = financeDayOf(new Date(Date.now() - 86_400_000));
+  await page.goto(`${finance.url}/recurring?month=${yesterday.slice(0, 7)}`);
+  await page.getByRole("button", { name: "Nova recorrência", exact: true }).first().click();
+  const dialog = page.getByRole("dialog", { name: "Nova recorrência", exact: true });
+  await dialog.getByRole("textbox", { name: "Nome da recorrência" }).fill("Aluguel E2E");
+  await choose(dialog, "Tipo de recorrência", "Despesa");
+  await dialog.getByRole("textbox", { name: /Valor/ }).fill("77,00");
+  await dialog.getByRole("button", { name: "Dia do lançamento" }).click();
+  await page.getByRole("group", { name: "Dias do mês" }).getByRole("button", { name: `Dia ${Number(yesterday.slice(8))}`, exact: true }).click();
+  await dialog.getByLabel("Diferença de valor aceita (%)").fill("5");
+  await saveDialog(dialog, "Criar recorrência");
+
+  await page.goto(`${finance.url}/dashboard`);
+  const warning = page.getByRole("region", { name: "Contas vencidas sem pagamento reconhecido" });
+  await expect(warning).toContainText("Aluguel E2E");
+  const forecast = page.getByRole("region", { name: "Saldo previsto" });
+  await expect(forecast).toContainText("R$ 650,50");
+  await warning.getByRole("button", { name: "Marcar Aluguel E2E como paga" }).click();
+  await expect(warning).toHaveCount(0);
+  await page.reload();
+  await expect(forecast).toContainText("R$ 650,50");
+  await expect(warning).toHaveCount(0);
+  const { transactions } = await (await context.request.get(`${finance.url}/api/transactions`)).json();
+  expect(transactions.filter((row: { description: string }) => row.description === "Aluguel E2E")).toEqual([]);
+
+  await page.goto(`${finance.url}/recurring?month=${yesterday.slice(0, 7)}`);
+  await page.getByRole("button", { name: /^Desfazer pagamento de Aluguel E2E/ }).click();
+  await expect(page.getByRole("button", { name: /^Marcar Aluguel E2E como paga/ })).toBeVisible();
+  await page.goto(`${finance.url}/dashboard`);
+  await expect(warning).toContainText("Aluguel E2E");
 });
 
 test("categorizes a pending description and updates the matching rows and report totals", async ({ page, context, finance }) => {

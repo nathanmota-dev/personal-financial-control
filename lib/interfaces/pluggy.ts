@@ -20,6 +20,8 @@ export type PluggyRemoteInvestment = z.infer<typeof pluggyInvestmentSchema>;
 export type PluggyCredentials = { clientId: string; clientSecret: string };
 /** What a card account reports about its limit, in cents. */
 export type PluggyCardLimit = { limitCents: number; availableCents: number; collectedAt: Date };
+/** What a bank account reports about its balance. Negative when the account is overdrawn. */
+export type PluggyBankBalance = { balanceCents: number; collectedAt: Date };
 export type PluggyTransactionFilter = { from?: string; to?: string };
 
 export type PluggyApi = {
@@ -184,6 +186,8 @@ export type PluggyItemSyncStep = {
 export type PluggyAccountSyncStep = {
   name: string;
   scope: "account";
+  /** Runs even when an earlier step failed for this account, because it does not depend on what that step writes. */
+  runsAfterFailure?: boolean;
   run(context: PluggySyncStepContext, link: PluggyLinkRecord, item: PluggyItemRecord): Promise<PluggySyncStepResult>;
 };
 

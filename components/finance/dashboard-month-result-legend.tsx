@@ -1,10 +1,10 @@
 "use client";
 
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
-import type { DashboardBalanceForecastLegendProps } from "@/lib/interfaces/dashboard-balance-forecast";
+import type { DashboardMonthResultLegendProps } from "@/lib/interfaces/dashboard-month-result";
 import { cn } from "@/lib/utils";
 
-export function DashboardBalanceForecastLegend({ incomeCents, segments }: DashboardBalanceForecastLegendProps) {
+export function DashboardMonthResultLegend({ incomeCents, segments }: DashboardMonthResultLegendProps) {
   const { formatCurrency, protect } = useFinancialFormatter();
   return (
     <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-5">
