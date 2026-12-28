@@ -1,6 +1,7 @@
 
 export interface TransactionDialogDiv6Props {
   formId: string;
+  categories: import("@/lib/interfaces/transactions").TransactionCategoryOption[];
   selectedType: "income" | "expense" | "investment_contribution" | "investment_withdrawal";
   handleTypeChange: (value: string) => void;
   transaction: import("@/lib/interfaces/transactions").TransactionRow | undefined;

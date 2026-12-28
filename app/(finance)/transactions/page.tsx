@@ -6,6 +6,7 @@ import { listCategories } from "@/lib/server/categories";
 import { getFinanceDefaultMonth } from "@/lib/server/runtime";
 import { listTransactions } from "@/lib/server/transactions";
 import { listTransfers } from "@/lib/server/transfers";
+import { matchesTransactionType } from "@/lib/transactions-summary";
 
 export default async function TransactionsPage({
   searchParams,
@@ -64,13 +65,7 @@ export default async function TransactionsPage({
     };
   } catch {}
 
-  const filteredTransactions =
-    type === "income" ||
-    type === "expense" ||
-    type === "investment_contribution" ||
-    type === "investment_withdrawal"
-      ? (data?.transactions ?? []).filter((item) => item.type === type)
-      : (data?.transactions ?? []);
+  const filteredTransactions = (data?.transactions ?? []).filter((item) => matchesTransactionType(item, type));
 
   return (
     <TransactionsView

@@ -3,7 +3,7 @@ import { inArray } from "drizzle-orm";
 import type { AppDb } from "@/lib/db";
 import { getFinanceDatabase } from "@/lib/db";
 import { changeFields, changedFields } from "@/lib/change-fields";
-import { changeFieldInfoOf, choiceLabel } from "@/lib/change-field-labels";
+import { DELETED_REFERENCE, changeFieldInfoOf, choiceLabel } from "@/lib/change-field-labels";
 import { transactions, transfers } from "@/lib/db/schema";
 import type { ChangeFieldView, ChangeHistoryFilters, ChangeHistoryPage, ChangeHistoryRow, ChangeHistoryView, ChangeRecord, ChangeValue } from "@/lib/interfaces/change-history";
 import { listSettlementTransactionIds } from "@/lib/server/transactions/settlement-ids";
@@ -16,7 +16,7 @@ type Names = Map<string, string>;
 function displayValue(field: string, value: unknown, names: Names): ChangeValue {
   if (value === null || value === undefined || value === "") return null;
   const info = changeFieldInfoOf(field);
-  if (info.isReference) return names.get(String(value)) ?? "Excluída";
+  if (info.isReference) return names.get(String(value)) ?? DELETED_REFERENCE;
   if (info.kind === "choice") return choiceLabel(field, String(value));
   return typeof value === "number" ? value : String(value);
 }
@@ -26,7 +26,7 @@ function fieldViews({ entityType, before, after }: ChangeRecord, names: Names): 
   const fields = before && after ? changedFields(entityType, before, after) : changeFields[entityType].filter((field) => (before ?? after)![field] != null && (before ?? after)![field] !== "");
   return fields.map((field) => {
     const { label, kind } = changeFieldInfoOf(field);
-    return { field, label, kind, previous: displayValue(field, before?.[field], names), next: displayValue(field, after?.[field], names) };
+    return { field, label, kind, previous: displayValue(field, before?.[field], names), next: displayValue(field, after?.[field], names), isEdit: Boolean(before && after) };
   });
 }
 

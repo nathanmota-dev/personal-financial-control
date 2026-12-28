@@ -135,7 +135,7 @@ export async function listTransactions(
         ? or(isNull(transactions.categoryId), eq(transactions.categoryId, pendingCategory.id))
         : isNull(transactions.categoryId))
       : filters.categoryId
-        ? eq(transactions.categoryId, filters.categoryId)
+        ? or(and(eq(transactions.categoryId, filters.categoryId), isNull(transactions.refundCategoryId)), eq(transactions.refundCategoryId, filters.categoryId))
         : undefined,
     filters.status ? eq(transactions.status, filters.status) : undefined
   );

@@ -32,3 +32,26 @@ export function buildTransactionsSpending(transactions: TransactionRow[]): Categ
   }
   return [...totals.values()];
 }
+
+/** A refund counts as less spending, so the filter shows it with the expenses and not with the income. */
+export function matchesTransactionType(item: TransactionRow, type: string | undefined) {
+  const isRefund = Boolean(item.refundCategory);
+  if (type === "refund") return isRefund;
+  if (type === "income") return item.type === "income" && !isRefund;
+  if (type === "expense") return item.type === "expense" || isRefund;
+  if (type === "investment_contribution" || type === "investment_withdrawal") return item.type === type;
+  return true;
+}
+
+export function sumTransactions(transactions: TransactionRow[]): TransactionTotals {
+  const totals = { income: 0, expense: 0, investment: 0, withdrawal: 0 };
+  for (const item of transactions) {
+    if (item.status === "cancelled") continue;
+    if (item.refundCategory) totals.expense -= item.amountCents;
+    else if (item.type === "income") totals.income += item.amountCents;
+    else if (item.type === "expense") totals.expense += item.amountCents;
+    else if (item.type === "investment_contribution") totals.investment += item.amountCents;
+    else totals.withdrawal += item.amountCents;
+  }
+  return totals;
+}

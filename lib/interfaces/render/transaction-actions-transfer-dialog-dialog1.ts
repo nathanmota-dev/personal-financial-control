@@ -8,4 +8,6 @@ export interface TransferDialogDialog1Props {
   accounts: import("@/lib/interfaces/transactions").TransactionAccountOption[];
   month: string;
   isPending: boolean;
+  transfer?: import("@/lib/interfaces/transactions").TransferRow;
+  trigger?: import("react").ReactNode;
 }

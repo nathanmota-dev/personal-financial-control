@@ -14,36 +14,44 @@ markRecurringExpensePaid,
 pauseRecurringTemplate,
 updateRecurringTemplate,
 } from "@/lib/server/recurring";
-import { createTransfer } from "@/lib/server/transfers";
-import { revalidateFinanceViews,runFinanceAction } from "./action-runtime";
+import { createTransfer, deleteTransfer, updateTransfer } from "@/lib/server/transfers";
+import { runFinanceAction, runScreenChange } from "./action-runtime";
 
 export async function createTransferAction(input: Parameters<typeof createTransfer>[0]) {
   await requireActionSession();
   return runFinanceAction(() => createTransfer(input));
 }
 
+export async function updateTransferAction(input: Parameters<typeof updateTransfer>[0]) {
+  await requireActionSession();
+  return runFinanceAction(() => updateTransfer(input));
+}
+
+export async function deleteTransferAction(id: string) {
+  await requireActionSession();
+  return runFinanceAction(async () => {
+    await deleteTransfer(id);
+    return null;
+  });
+}
+
 export async function createCreditCardChargeAction(
   input: Parameters<typeof createCreditCardCharge>[0]
 ) {
   await requireActionSession();
-  const result = await createCreditCardCharge(input);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => createCreditCardCharge(input));
 }
 
 export async function updateCreditCardChargeAction(
   input: Parameters<typeof updateCreditCardCharge>[0]
 ) {
   await requireActionSession();
-  const result = await updateCreditCardCharge(input);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => updateCreditCardCharge(input));
 }
 
 export async function deleteCreditCardChargeAction(id: string) {
   await requireActionSession();
-  await deleteCreditCardCharge(id);
-  revalidateFinanceViews();
+  await runScreenChange(() => deleteCreditCardCharge(id));
 }
 
 export async function createRecurringTemplateAction(

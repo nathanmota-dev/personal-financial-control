@@ -1,4 +1,5 @@
 import type { CategoryScope } from "@/lib/interfaces/category-scope";
+import type { TransactionRow } from "@/lib/interfaces/transactions";
 
 export const categoryScopes = ["single", "future"] as const;
 
@@ -16,4 +17,9 @@ export function isBankImported(importFingerprint: string | null | undefined) {
 /** The same person can be paid for different reasons, so a transfer starts as a one-time choice. */
 export function defaultCategoryScope(descriptions: string[]): CategoryScope {
   return descriptions.some(isPersonTransfer) ? "single" : "future";
+}
+
+/** Investments keep their own category, and a refund counts in the category of the expense. */
+export function canChangeInBulk(row: Pick<TransactionRow, "type" | "refundCategoryId" | "isGeneratedByFunding">) {
+  return (row.type === "income" || row.type === "expense") && !row.refundCategoryId && !row.isGeneratedByFunding;
 }

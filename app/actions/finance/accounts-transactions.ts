@@ -8,35 +8,27 @@ createCategory,
 deleteCategory,
 updateCategory,
 } from "@/lib/server/categories";
-import { createTransaction,deleteTransaction,updateTransaction } from "@/lib/server/transactions";
-import { revalidateFinanceViews,runFinanceAction } from "./action-runtime";
+import { createTransaction,deleteTransaction,updateTransaction,updateTransactionsCategory } from "@/lib/server/transactions";
+import { runFinanceAction, runScreenChange } from "./action-runtime";
 
 export async function createAccountAction(input: Parameters<typeof createAccount>[0]) {
   await requireActionSession();
-  const result = await createAccount(input);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => createAccount(input));
 }
 
 export async function updateAccountAction(input: Parameters<typeof updateAccount>[0]) {
   await requireActionSession();
-  const result = await updateAccount(input);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => updateAccount(input));
 }
 
 export async function archiveAccountAction(id: string) {
   await requireActionSession();
-  const result = await archiveAccount(id);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => archiveAccount(id));
 }
 
 export async function createCategoryAction(input: Parameters<typeof createCategory>[0]) {
   await requireActionSession();
-  const result = await createCategory(input);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => createCategory(input));
 }
 
 export async function updateCategoryAction(input: Parameters<typeof updateCategory>[0]) {
@@ -46,15 +38,12 @@ export async function updateCategoryAction(input: Parameters<typeof updateCatego
 
 export async function archiveCategoryAction(id: string) {
   await requireActionSession();
-  const result = await archiveCategory(id);
-  revalidateFinanceViews();
-  return result;
+  return runScreenChange(() => archiveCategory(id));
 }
 
 export async function deleteCategoryAction(id: string) {
   await requireActionSession();
-  await deleteCategory(id);
-  revalidateFinanceViews();
+  await runScreenChange(() => deleteCategory(id));
 }
 
 export async function createTransactionAction(input: Parameters<typeof createTransaction>[0]) {
@@ -65,6 +54,11 @@ export async function createTransactionAction(input: Parameters<typeof createTra
 export async function updateTransactionAction(input: Parameters<typeof updateTransaction>[0]) {
   await requireActionSession();
   return runFinanceAction(() => updateTransaction(input));
+}
+
+export async function updateTransactionsCategoryAction(input: Parameters<typeof updateTransactionsCategory>[0]) {
+  await requireActionSession();
+  return runFinanceAction(() => updateTransactionsCategory(input));
 }
 
 export async function deleteTransactionAction(id: string) {

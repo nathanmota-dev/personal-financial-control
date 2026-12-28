@@ -14,6 +14,7 @@ export type CreditCardChargeForEdit = {
   totalAmountCents: number;
   installmentCount: number;
   kind?: "purchase" | "adjustment";
+  isBankImported?: boolean;
 };
 
 export type CreditCardOverview =
@@ -85,6 +86,7 @@ export type CreditCardOverview =
           expenseDate: string;
           purchaseDate: string;
           notes?: string | null;
+          isBankImported?: boolean;
           installmentNumber?: number;
           installmentCount?: number;
           category: {

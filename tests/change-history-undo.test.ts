@@ -181,12 +181,12 @@ describe("reading the history", () => {
     await updateTransaction({ id: row.id, categoryId: rent, status: "pending" }, db());
     const [edit, creation] = await changes();
     expect(edit.fields).toEqual([
-      { field: "status", label: "Status", kind: "choice", previous: "Lançado", next: "Pendente" },
-      { field: "categoryId", label: "Categoria", kind: "text", previous: "Mercado teste", next: "Aluguel teste" },
+      { field: "status", label: "Status", kind: "choice", previous: "Lançado", next: "Pendente", isEdit: true },
+      { field: "categoryId", label: "Categoria", kind: "text", previous: "Mercado teste", next: "Aluguel teste", isEdit: true },
     ]);
     expect(creation).toMatchObject({ description: "Mercado", action: "create", origin: "system" });
     expect(creation.fields.map((field) => field.field)).not.toContain("notes");
-    expect(creation.fields).toContainEqual({ field: "amountCents", label: "Valor", kind: "money", previous: null, next: 1000 });
+    expect(creation.fields).toContainEqual({ field: "amountCents", label: "Valor", kind: "money", previous: null, next: 1000, isEdit: false });
   });
 
   it("filters by record, kind and origin, and stays inside the existing pages", async () => {

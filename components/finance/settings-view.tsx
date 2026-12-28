@@ -1,6 +1,8 @@
 "use client";
 
-import { CreditCard, KeyRound, Landmark, Link2, ShieldCheck, Sparkles, Tags, Wallet } from "lucide-react";
+import { CreditCard, History, KeyRound, Landmark, Link2, ListFilter, ShieldCheck, Sparkles, Tags, Wallet } from "lucide-react";
+
+import Link from "next/link";
 
 import { McpTokenSettings } from "@/components/auth/mcp-token-settings";
 import { SecuritySettings } from "@/components/auth/security-settings";
@@ -11,6 +13,7 @@ import { SettingsAiPanel } from "@/components/finance/settings/settings-ai-panel
 import { SettingsCardsPanel } from "@/components/finance/settings/settings-cards-panel";
 import { SettingsCategoriesPanel } from "@/components/finance/settings/settings-categories-panel";
 import { SettingsReservePanel } from "@/components/finance/settings/settings-reserve-panel";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { SettingsViewProps } from "@/lib/interfaces/components/settings-view";
 
@@ -32,6 +35,12 @@ export function SettingsView({
       <PageHeader
         title="Configurações"
         description="Gerencie suas contas, cartões, investimentos, categorias, IA, segurança e integrações do app."
+        actions={
+          <>
+            <Button asChild variant="outline"><Link href="/settings/rules"><ListFilter className="size-4" />Regras de categoria</Link></Button>
+            <Button asChild variant="outline"><Link href="/settings/history"><History className="size-4" />Histórico de alterações</Link></Button>
+          </>
+        }
       />
 
       <Tabs defaultValue={initialTab} className="gap-5">

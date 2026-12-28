@@ -11,7 +11,7 @@ import type {
   PluggySyncSummary,
 } from "@/lib/interfaces/pluggy";
 import type { CategoryRow } from "@/lib/interfaces/components/settings-view";
-import type { PluggyCategoryRuleDirection, PluggyCategoryRuleTarget } from "@/lib/interfaces/pluggy-category-rules";
+import type { CategoryRuleMatchType, PluggyCategoryRuleDirection, PluggyCategoryRuleTarget } from "@/lib/interfaces/pluggy-category-rules";
 import { isPendingCategory } from "@/lib/pending-category";
 import { FINANCE_TIME_ZONE, financeDayOf, todayDate } from "@/lib/utils/finance-date";
 
@@ -166,3 +166,5 @@ export async function pluggyRequest<T>(path: string, method = "GET", body?: unkn
   }
   return data;
 }
+
+export const categoryRuleMatchLabels: Record<CategoryRuleMatchType, string> = { exact: "Igual", contains: "Contém" };

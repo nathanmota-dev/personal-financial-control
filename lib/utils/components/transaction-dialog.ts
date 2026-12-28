@@ -8,6 +8,8 @@ import { selectAccountId } from "@/lib/utils/account-choice";
 
 export const NO_CATEGORY_VALUE = "__no-category__";
 
+export const NOT_A_REFUND_VALUE = "__not-a-refund__";
+
 export const fieldClassName = "";
 
 export const selectClassName = "w-full";

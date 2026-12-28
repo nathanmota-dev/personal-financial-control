@@ -2,6 +2,7 @@
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
+import { ChangeHistoryLink } from "@/components/finance/change-history-link";
 import { SetupCallout } from "@/components/finance/setup-dialogs";
 import { TransactionDialogDiv6 } from "@/components/finance/transaction-dialog-transaction-dialog-div6";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ import { labelClassName } from "@/lib/utils/components/transaction-dialog";
 import { Plus } from "lucide-react";
 import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
-export function TransactionDialogDialog7({ open, handleOpenChange, trigger, transaction, accounts, startTransition, onSubmit, formId, selectedType, handleTypeChange, isManualExpense, fundingSource, setFundingSource, isInvestmentExpense, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, categoryRequired, filteredCategories, transactionDate, setTransactionDate, competenceMonth, setCompetenceMonth, formError, isPending }: TransactionDialogDialog7Props) {
+export function TransactionDialogDialog7({ open, handleOpenChange, trigger, transaction, accounts, categories, startTransition, onSubmit, formId, selectedType, handleTypeChange, isManualExpense, fundingSource, setFundingSource, isInvestmentExpense, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, categoryRequired, filteredCategories, transactionDate, setTransactionDate, competenceMonth, setCompetenceMonth, formError, isPending }: TransactionDialogDialog7Props) {
   return (
 <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogTrigger asChild>
@@ -51,7 +52,7 @@ export function TransactionDialogDialog7({ open, handleOpenChange, trigger, tran
               }
               className="grid gap-5"
             >
-              <TransactionDialogDiv6 formId={formId} selectedType={selectedType} handleTypeChange={handleTypeChange} transaction={transaction} isManualExpense={isManualExpense} fundingSource={fundingSource} setFundingSource={setFundingSource} isInvestmentExpense={isInvestmentExpense} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} filteredAccounts={filteredAccounts} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} categoryRequired={categoryRequired} filteredCategories={filteredCategories} transactionDate={transactionDate} setTransactionDate={setTransactionDate} competenceMonth={competenceMonth} setCompetenceMonth={setCompetenceMonth} />
+              <TransactionDialogDiv6 formId={formId} categories={categories} selectedType={selectedType} handleTypeChange={handleTypeChange} transaction={transaction} isManualExpense={isManualExpense} fundingSource={fundingSource} setFundingSource={setFundingSource} isInvestmentExpense={isInvestmentExpense} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} filteredAccounts={filteredAccounts} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} categoryRequired={categoryRequired} filteredCategories={filteredCategories} transactionDate={transactionDate} setTransactionDate={setTransactionDate} competenceMonth={competenceMonth} setCompetenceMonth={setCompetenceMonth} />
               <div className="space-y-2">
                 <Label htmlFor={`${formId}-notes`} className={labelClassName}>
                   Observações{" "}
@@ -67,6 +68,7 @@ export function TransactionDialogDialog7({ open, handleOpenChange, trigger, tran
                   className="min-h-20 rounded-xl border-input bg-card text-sm text-content-strong placeholder:text-content-subtle focus-visible:border-brand/70 focus-visible:ring-brand/20"
                 />
               </div>
+              {transaction ? <ChangeHistoryLink recordId={transaction.id} /> : null}
               {formError ? (
                 <p
                   className="rounded-xl border border-danger/25 bg-danger/10 px-4 py-3 text-sm text-danger"

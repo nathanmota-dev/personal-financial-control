@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
+import type { CategoryScope } from "@/lib/interfaces/category-scope";
 import type { PluggyPendingCategoriesResponse, PluggyPendingCategoryGroup } from "@/lib/interfaces/pluggy-category-rules";
 import { pluggyCategoryGroupKey, pluggyRequest } from "@/lib/pluggy-ui";
 
@@ -20,12 +21,12 @@ export function useOpenFinanceCategoryReview(refreshKey: string | null) {
     return () => { active = false; };
   }, [refreshKey]);
 
-  const apply = useCallback(async (group: PluggyPendingCategoryGroup, categoryId: string) => {
+  const apply = useCallback(async (group: PluggyPendingCategoryGroup, categoryId: string, categoryScope: CategoryScope) => {
     setApplyingKey(pluggyCategoryGroupKey(group));
     setError(null);
     try {
       const { normalizedDescription, direction } = group;
-      setGroups((await pluggyRequest<PluggyPendingCategoriesResponse>(PATH, "POST", { normalizedDescription, direction, categoryId })).pending);
+      setGroups((await pluggyRequest<PluggyPendingCategoriesResponse>(PATH, "POST", { normalizedDescription, direction, categoryId, categoryScope })).pending);
     } catch (failure) {
       setError(failureMessage(failure));
     } finally {

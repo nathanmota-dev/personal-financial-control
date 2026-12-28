@@ -1,7 +1,7 @@
 import { LoadingBar, LoadingPage, LoadingPanel, LoadingRows, LoadingTabs } from "./primitives";
 
 export function SettingsSkeleton() {
-  return <LoadingPage label="configurações" className="min-[100.0625rem]:space-y-5">
+  return <LoadingPage label="configurações" actions={2} className="min-[100.0625rem]:space-y-5">
     <LoadingTabs count={8} />
     <LoadingPanel>
       <LoadingBar className="h-10 w-48" />

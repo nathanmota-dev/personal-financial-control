@@ -40,7 +40,7 @@ export type UndoRefusal = "card" | "undone" | "investment" | "linked" | "changed
 
 export type ChangeFieldKind = "money" | "date" | "month" | "count" | "text" | "choice";
 export type ChangeValue = string | number | null;
-export type ChangeFieldView = { field: string; label: string; kind: ChangeFieldKind; previous: ChangeValue; next: ChangeValue };
+export type ChangeFieldView = { field: string; label: string; kind: ChangeFieldKind; previous: ChangeValue; next: ChangeValue; isEdit: boolean };
 export type ChangeHistoryView = {
   id: string;
   entityType: ChangeEntity;

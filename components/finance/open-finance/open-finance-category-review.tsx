@@ -13,7 +13,7 @@ export function OpenFinanceCategoryReview({ categories, refreshKey }: OpenFinanc
     <Card className="rounded-xl border-border bg-card">
       <CardHeader>
         <CardTitle>Pendências de categoria</CardTitle>
-        <CardDescription>Escolha uma vez e a categoria vale para os lançamentos pendentes com a mesma descrição e para as próximas sincronizações.</CardDescription>
+        <CardDescription>Escolha a categoria dos lançamentos pendentes com a mesma descrição e decida se ela também vale para os próximos.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {error ? <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert> : null}

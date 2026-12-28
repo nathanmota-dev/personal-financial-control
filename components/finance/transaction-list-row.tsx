@@ -1,18 +1,21 @@
 "use client";
 
+import { deleteTransactionAction } from "@/app/actions/finance";
 import { CategoryChip } from "@/components/finance/ds/category-chip";
 import { IconTile } from "@/components/finance/ds/icon-tile";
 import { ToneChip } from "@/components/finance/ds/tone-chip";
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
-import { DeleteTransactionDialog } from "@/components/finance/transaction-actions";
+import { ConfirmActionDialog } from "@/components/finance/confirm-action-dialog";
 import { TransactionDestinationButton } from "@/components/finance/transaction-destination-button";
 import { TransactionDialog } from "@/components/finance/transaction-dialog";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { canChangeInBulk } from "@/lib/category-scope";
 import { toneClass, toneForStatus, toneForTransactionType } from "@/lib/finance-tone";
 import { transactionStatusLabels, transactionTypeLabels } from "@/lib/finance-ui";
 import type { TransactionListRowProps } from "@/lib/interfaces/transactions";
 import { cn } from "@/lib/utils";
-import { ArrowDownLeft, ArrowUpRight, Pencil, TrendingDown, TrendingUp } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Pencil, TrendingDown, TrendingUp, Undo2 } from "lucide-react";
 
 const typeIcons = {
   income: TrendingUp,
@@ -22,7 +25,7 @@ const typeIcons = {
 };
 const typeSigns = { income: "+", expense: "−", investment_contribution: "", investment_withdrawal: "" };
 
-export function TransactionListRow({ transaction, accounts, categories, filters, afterLastCategorization }: TransactionListRowProps) {
+export function TransactionListRow({ transaction, accounts, categories, filters, afterLastCategorization, isSelected, onSelect }: TransactionListRowProps) {
   const { formatCurrency } = useFinancialFormatter();
   const Icon = typeIcons[transaction.type];
   const tone = toneForTransactionType(transaction.type);
@@ -32,11 +35,16 @@ export function TransactionListRow({ transaction, accounts, categories, filters,
       role="row"
       className="group/row grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-[22px] py-3.5 transition-colors hover:bg-muted/40 md:grid-cols-[auto_minmax(0,2.4fr)_minmax(0,1.3fr)_minmax(0,0.9fr)_minmax(7.5rem,auto)_auto] md:gap-x-4"
     >
-      <span role="cell"><IconTile tone={tone}><Icon /></IconTile></span>
+      <span role="cell" className="flex items-center gap-3">
+        {isSelected === null ? null : (
+          <Checkbox aria-label={`Selecionar ${transaction.description}`} checked={isSelected} disabled={!canChangeInBulk(transaction)} onCheckedChange={(checked) => onSelect(transaction.id, checked === true)} />
+        )}
+        <IconTile tone={tone}><Icon /></IconTile>
+      </span>
       <div role="cell" className="min-w-0">
         <p data-user-content className={cn("truncate text-[13px] font-semibold text-content-strong", cancelled && "line-through opacity-60")}>{transaction.description}</p>
         <p className="truncate text-xs text-content-muted">
-          {transactionTypeLabels[transaction.type]} · {transaction.account ? <span data-user-content>{transaction.account.name}</span> : "-"}
+          {transaction.refundCategory ? "Entrada" : transactionTypeLabels[transaction.type]} · {transaction.account ? <span data-user-content>{transaction.account.name}</span> : "-"}
           {transaction.notes ? <> · <span data-user-content>{transaction.notes}</span></> : null}
         </p>
         {transaction.isGeneratedByFunding ? (
@@ -49,7 +57,8 @@ export function TransactionListRow({ transaction, accounts, categories, filters,
         {typeSigns[transaction.type]}{formatCurrency(transaction.amountCents)}
       </p>
       <div role="cell" className="col-span-2 col-start-2 flex min-w-0 flex-wrap items-center gap-1.5 md:col-span-1 md:col-start-auto">
-        <CategoryChip name={transaction.category?.name} />
+        <CategoryChip name={(transaction.refundCategory ?? transaction.category)?.name} />
+        {transaction.refundCategory ? <ToneChip tone="brand" icon={<Undo2 aria-hidden="true" />}>Estorno</ToneChip> : null}
         {transaction.isGeneratedByFunding ? <ToneChip tone="warning">Automático</ToneChip> : transaction.fundingSource === "investments" ? <ToneChip tone="brand">Investimentos</ToneChip> : null}
         <TransactionDestinationButton transaction={transaction} />
       </div>
@@ -69,7 +78,13 @@ export function TransactionListRow({ transaction, accounts, categories, filters,
               afterCategorization={afterLastCategorization}
               trigger={<Button variant="ghost" size="icon-sm" aria-label="Editar lançamento"><Pencil className="size-4" /></Button>}
             />
-            <DeleteTransactionDialog id={transaction.id} />
+            <ConfirmActionDialog
+              eyebrow="Lançamentos"
+              title="Excluir lançamento"
+              description="O registro sai dos seus totais. Dá para desfazer pelo histórico de alterações, exceto em investimentos, faturas e despesas pagas com investimentos."
+              successMessage="Lançamento removido."
+              onConfirm={() => deleteTransactionAction(transaction.id)}
+            />
           </>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { transactionStatusLabels, transactionTypeLabels } from "@/lib/finance-ui";
-import type { ChangeAction, ChangeEntity, ChangeFieldKind, ChangeOrigin } from "@/lib/interfaces/change-history";
+import type { ChangeAction, ChangeEntity, ChangeFieldKind, ChangeOrigin, UndoRefusal } from "@/lib/interfaces/change-history";
 
 type FieldInfo = { label: string; kind: ChangeFieldKind; isReference?: boolean };
 
@@ -38,6 +38,17 @@ const choices: Record<string, Record<string, string>> = {
 export function choiceLabel(field: string, value: string) {
   return choices[field]?.[value] ?? value;
 }
+
+/** Shown when a change points at an account or category that no longer exists. */
+export const DELETED_REFERENCE = "Excluída";
+
+export const undoRefusalLabels: Record<NonNullable<UndoRefusal>, string> = {
+  card: "Compras no cartão são só para consulta.",
+  undone: "Já foi desfeita.",
+  investment: "Investimentos não são desfeitos aqui.",
+  linked: "Está ligada a uma fatura ou a um resgate.",
+  changed: "O registro mudou depois.",
+};
 
 export const changeEntityLabels: Record<ChangeEntity, string> = { transaction: "Lançamento", transfer: "Transferência", credit_card_charge: "Compra no cartão" };
 export const changeActionLabels: Record<ChangeAction, string> = { create: "Criação", update: "Edição", delete: "Exclusão" };

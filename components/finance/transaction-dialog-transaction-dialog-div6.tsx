@@ -1,8 +1,8 @@
 "use client";
 
 import { FormSelect } from "@/components/finance/form-select";
+import { TransactionCategoryFields } from "@/components/finance/transaction-category-fields";
 import { TransactionDialogDiv2 } from "@/components/finance/transaction-dialog-transaction-dialog-div2";
-import { TransactionDialogDiv3 } from "@/components/finance/transaction-dialog-transaction-dialog-div3";
 import { TransactionDialogDiv4 } from "@/components/finance/transaction-dialog-transaction-dialog-div4";
 import { TransactionDialogDiv5 } from "@/components/finance/transaction-dialog-transaction-dialog-div5";
 import { TransactionDialogFieldset1 } from "@/components/finance/transaction-dialog-transaction-dialog-fieldset1";
@@ -14,7 +14,7 @@ import { SelectItem } from "@/components/ui/select";
 import type { TransactionDialogDiv6Props } from "@/lib/interfaces/render/transaction-dialog-transaction-dialog-div6";
 import { fieldClassName,labelClassName,selectClassName } from "@/lib/utils/components/transaction-dialog";
 
-export function TransactionDialogDiv6({ formId, selectedType, handleTypeChange, transaction, isManualExpense, fundingSource, setFundingSource, isInvestmentExpense, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, categoryRequired, filteredCategories, transactionDate, setTransactionDate, competenceMonth, setCompetenceMonth }: TransactionDialogDiv6Props) {
+export function TransactionDialogDiv6({ formId, categories, selectedType, handleTypeChange, transaction, isManualExpense, fundingSource, setFundingSource, isInvestmentExpense, selectedAccountId, setSelectedAccountId, filteredAccounts, selectedCategoryId, setSelectedCategoryId, categoryRequired, filteredCategories, transactionDate, setTransactionDate, competenceMonth, setCompetenceMonth }: TransactionDialogDiv6Props) {
   return (
 <div className="grid gap-4 md:grid-cols-2">
                 <TransactionDialogDiv5 formId={formId} transaction={transaction} />
@@ -41,7 +41,7 @@ export function TransactionDialogDiv6({ formId, selectedType, handleTypeChange, 
                   <TransactionDialogFieldset1 fundingSource={fundingSource} setFundingSource={setFundingSource} />
                 ) : null}
                 <TransactionDialogDiv2 formId={formId} isInvestmentExpense={isInvestmentExpense} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} filteredAccounts={filteredAccounts} />
-                <TransactionDialogDiv3 formId={formId} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} categoryRequired={categoryRequired} filteredCategories={filteredCategories} />
+                <TransactionCategoryFields formId={formId} transaction={transaction} categories={categories} selectedType={selectedType} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} categoryRequired={categoryRequired} filteredCategories={filteredCategories} />
                 <div className="space-y-2">
                   <Label htmlFor={`${formId}-date`} className={labelClassName}>
                     Data

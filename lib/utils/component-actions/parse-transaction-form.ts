@@ -2,11 +2,12 @@ import {
 moneyInputToCents
 } from "@/lib/finance-ui";
 import type { TransactionDialogOnSubmitContext } from "@/lib/interfaces/component-actions/transaction-dialog-on-submit";
+import type { CategoryScope } from "@/lib/interfaces/category-scope";
 import type { TransactionFundingSource } from "@/lib/interfaces/transaction-funding";
 import type {
 TransactionMutationPayload
 } from "@/lib/interfaces/transactions";
-import { NO_CATEGORY_VALUE,investmentType } from "@/lib/utils/components/transaction-dialog";
+import { NO_CATEGORY_VALUE,NOT_A_REFUND_VALUE,investmentType } from "@/lib/utils/components/transaction-dialog";
 
 export function parseTransactionForm({ showError, transaction }: Pick<TransactionDialogOnSubmitContext, "showError" | "transaction">, formData: FormData) {
 const accountId = String(formData.get("accountId") ?? "").trim();
@@ -57,6 +58,8 @@ if (investmentType(type) && !categoryId) {
       showError("Aportes e resgates exigem uma categoria.");
       return;
     }
+const refundCategoryId = formData.get("refundCategoryId");
+const categoryScope = formData.get("categoryScope");
 const payload: TransactionMutationPayload = {
       accountId,
       categoryId,
@@ -71,6 +74,9 @@ const payload: TransactionMutationPayload = {
         type === "expense" && !transaction?.recurringTemplateId
           ? requestedFundingSource
           : "account",
+      // Only an income shows this field, and only a bank entry with a new category asks for the scope.
+      ...(refundCategoryId ? { refundCategoryId: refundCategoryId === NOT_A_REFUND_VALUE ? null : String(refundCategoryId) } : {}),
+      ...(categoryScope ? { categoryScope: categoryScope as CategoryScope } : {}),
     };
 return payload;
 }

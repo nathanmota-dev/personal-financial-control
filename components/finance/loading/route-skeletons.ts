@@ -3,6 +3,8 @@ import { AccountSkeleton } from "./account-skeleton";
 import { AssetSkeleton } from "./asset-skeleton";
 import { BudgetsSkeleton } from "./budgets-skeleton";
 import { CalculatorsSkeleton } from "./calculators-skeleton";
+import { CategoryRulesSkeleton } from "./category-rules-skeleton";
+import { ChangeHistorySkeleton } from "./change-history-skeleton";
 import { CompoundInterestSkeleton } from "./compound-interest-skeleton";
 import { CreditCardSkeleton } from "./credit-card-skeleton";
 import { DashboardSkeleton } from "./dashboard-skeleton";
@@ -39,5 +41,7 @@ export const FINANCE_ROUTE_SKELETONS: FinanceRouteSkeletonEntry[] = [
   { prefix: "/calculators/net-salary", Skeleton: CompoundInterestSkeleton },
   { prefix: "/calculators/pj-income", Skeleton: CompoundInterestSkeleton },
   { prefix: "/settings", Skeleton: SettingsSkeleton },
+  { prefix: "/settings/rules", Skeleton: CategoryRulesSkeleton },
+  { prefix: "/settings/history", Skeleton: ChangeHistorySkeleton },
   { prefix: "/account", Skeleton: AccountSkeleton },
 ];
