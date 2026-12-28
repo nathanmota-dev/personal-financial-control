@@ -44,8 +44,9 @@ openssl rand -base64 32   # gera o valor de DATA_ENCRYPTION_KEY
 | `BRAPI_API_TOKEN` | Opcional | Cotações automáticas. Sem ele, informe as cotações à mão |
 | `BROWSER_BIN` | Opcional | Navegador do app Linux (padrão: Google Chrome) |
 
-Guarde a `DATA_ENCRYPTION_KEY` e não a troque: outra chave não consegue ler os
-dados já gravados. Não versione o `.env`.
+Guarde a `DATA_ENCRYPTION_KEY`: outra chave não consegue ler os dados já gravados.
+Se ela vazar, siga o [passo a passo da troca](docs/troca-de-chave.md). Não versione
+o `.env`.
 
 **Firebase:** em Authentication, habilite o login Google e autorize `localhost`,
 `127.0.0.1` e o domínio de produção, se houver.

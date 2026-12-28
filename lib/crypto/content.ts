@@ -1,12 +1,9 @@
-import { getEncryptionKey } from "@/lib/crypto/money";
-import { createCipheriv,createDecipheriv,createHmac,hkdfSync,randomBytes } from "node:crypto";
+import { derivedKey,encryptionKeyId,getEncryptionKey,getPreviousEncryptionKey } from "@/lib/crypto/keys";
+import type { ContentType,ContentValue } from "@/lib/interfaces/encryption";
+import { createCipheriv,createDecipheriv,createHmac,randomBytes } from "node:crypto";
 
-export type ContentType = "text" | "integer" | "boolean" | "timestamp";
-export type ContentValue = string | number | boolean | Date;
+export type { ContentType,ContentValue };
 
-function derivedKey(purpose: string, key: Buffer) {
-  return Buffer.from(hkdfSync("sha256", key, "pfc:v2", purpose, 32));
-}
 function validate(value: unknown, type: ContentType): asserts value is ContentValue {
   const valid = type === "text" ? typeof value === "string"
     : type === "boolean" ? typeof value === "boolean"
@@ -23,34 +20,66 @@ function decode(value: string) {
   if (bytes.toString("base64url") !== value) throw new Error("Malformed encrypted content.");
   return bytes;
 }
+// Payloads written before key rotation existed have no key id, neither in the text nor here.
+function associatedData(context: string, type: ContentType, keyId?: string) {
+  return Buffer.from(JSON.stringify(["pfc:v2", context, type, ...(keyId ? [keyId] : [])]));
+}
+/** `pfc:v2:<key id>:<nonce>:<ciphertext>:<tag>`. The prefix is the one that the CHECK constraints of the database require. */
 export function encryptContent(value: ContentValue, context: string, type: ContentType, key = getEncryptionKey()) {
   const plaintext = canonical(value, type);
   const nonce = randomBytes(12);
+  const keyId = encryptionKeyId(key);
   const cipher = createCipheriv("aes-256-gcm", derivedKey("content", key), nonce);
-  cipher.setAAD(Buffer.from(JSON.stringify(["pfc:v2", context, type])));
+  cipher.setAAD(associatedData(context, type, keyId));
   const ciphertext = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()]);
-  return ["pfc", "v2", nonce.toString("base64url"), ciphertext.toString("base64url"), cipher.getAuthTag().toString("base64url")].join(":");
+  return ["pfc", "v2", keyId, nonce.toString("base64url"), ciphertext.toString("base64url"), cipher.getAuthTag().toString("base64url")].join(":");
 }
-export function decryptContent(payload: string, context: string, type: ContentType, key = getEncryptionKey()): ContentValue {
-  if (typeof payload !== "string") throw new Error("Malformed encrypted content.");
-  const parts = payload.split(":");
-  if (parts.length !== 5 || parts[0] !== "pfc" || parts[1] !== "v2") throw new Error("Malformed encrypted content.");
-  const [nonce, ciphertext, tag] = parts.slice(2).map(decode);
-  if (nonce.length !== 12 || tag.length !== 16 || !ciphertext.length) throw new Error("Malformed encrypted content.");
-  try {
-    const decipher = createDecipheriv("aes-256-gcm", derivedKey("content", key), nonce);
-    decipher.setAAD(Buffer.from(JSON.stringify(["pfc:v2", context, type])));
-    decipher.setAuthTag(tag);
-    const plaintext = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
-    const parsed = JSON.parse(plaintext);
-    const value = type === "timestamp" ? new Date(parsed) : parsed;
-    validate(value, type);
-    if (canonical(value, type) !== plaintext) throw new Error("Invalid encrypted content.");
-    return value;
-  } catch {
-    throw new Error(`Encrypted content could not be authenticated: ${context} (${type}).`);
+function parsePayload(payload: string) {
+  const parts = typeof payload === "string" ? payload.split(":") : [];
+  if (parts[0] !== "pfc" || parts[1] !== "v2" || (parts.length !== 5 && parts.length !== 6)) throw new Error("Malformed encrypted content.");
+  const keyId = parts.length === 6 ? parts[2] : undefined;
+  const [nonce, ciphertext, tag] = parts.slice(-3).map(decode);
+  if (keyId === "" || nonce.length !== 12 || tag.length !== 16 || !ciphertext.length) throw new Error("Malformed encrypted content.");
+  return { keyId, nonce, ciphertext, tag };
+}
+/** The key that wrote a payload, or undefined when it was written before payloads carried one. */
+export function contentKeyId(payload: string) {
+  return parsePayload(payload).keyId;
+}
+function* availableKeys(keys?: Buffer | readonly Buffer[]) {
+  if (keys) { yield* Buffer.isBuffer(keys) ? [keys] : keys; return; }
+  yield getEncryptionKey();
+  const previous = getPreviousEncryptionKey();
+  if (previous) yield previous;
+}
+function open({ keyId, nonce, ciphertext, tag }: ReturnType<typeof parsePayload>, context: string, type: ContentType, key: Buffer) {
+  const decipher = createDecipheriv("aes-256-gcm", derivedKey("content", key), nonce);
+  decipher.setAAD(associatedData(context, type, keyId));
+  decipher.setAuthTag(tag);
+  const plaintext = Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString("utf8");
+  const parsed = JSON.parse(plaintext);
+  const value = type === "timestamp" ? new Date(parsed) : parsed;
+  validate(value, type);
+  if (canonical(value, type) !== plaintext) throw new Error("Invalid encrypted content.");
+  return value;
+}
+/** Reads with `keys`, or with the configured ones: the current key and, during a rotation, the previous one. */
+export function decryptContent(payload: string, context: string, type: ContentType, keys?: Buffer | readonly Buffer[]): ContentValue {
+  const content = parsePayload(payload);
+  let known = false;
+  for (const candidate of availableKeys(keys)) {
+    if (content.keyId && content.keyId !== encryptionKeyId(candidate)) continue;
+    known = true;
+    try { return open(content, context, type, candidate); } catch { /* A payload without a key id may belong to the next key. */ }
   }
+  throw new Error(known
+    ? `Encrypted content could not be authenticated: ${context} (${type}).`
+    : `Encrypted content uses a key that is not configured: ${context} (${type}).`);
 }
 export function contentIndex(values: unknown[], context: string, key = getEncryptionKey()) {
   return createHmac("sha256", derivedKey("indexes", key)).update(JSON.stringify(["pfc:v2", context, values])).digest("hex");
+}
+/** Every index that a value may have in the database: during a rotation, some rows still have the one of the previous key. */
+export function storedContentIndexes(values: unknown[], context: string) {
+  return [...availableKeys()].map((key) => contentIndex(values, context, key));
 }

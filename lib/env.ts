@@ -44,6 +44,8 @@ const serverEnvSchema = z.object({
   TURSO_REPLICA_PATH: optionalCredential,
   TURSO_SYNC_INTERVAL: z.coerce.number().int().min(1).max(86400).default(30),
   DATA_ENCRYPTION_KEY: z.string().min(1).optional(),
+  // Only during a key rotation: reads what the new key has not rewritten yet. See docs/troca-de-chave.md.
+  DATA_ENCRYPTION_KEY_PREVIOUS: optionalCredential,
   BRAPI_API_TOKEN: z.string().min(1).optional(),
   INVESTMENT_QUOTE_MIN_INTERVAL_MINUTES: z.coerce.number().int().nonnegative().default(30),
   PLUGGY_CLIENT_ID: optionalCredential,
