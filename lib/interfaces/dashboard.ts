@@ -10,13 +10,17 @@ import type { ReactNode } from "react";
 export type DashboardPageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
-export type DashboardTransaction = typeof transactions.$inferSelect;
+/** A refund arrives here already as a negative expense of the category it gives back, marked with `isRefund`. */
+export type DashboardTransaction = typeof transactions.$inferSelect & { isRefund?: boolean };
 export type DashboardExpense = {
   id: string;
   amountCents: number;
   description: string;
   expenseDate: string;
   competenceMonth: string;
+  /** Tied to a recurrence, generated or linked. It counts as fixed whatever its category group is. */
+  isRecurring?: boolean;
+  isRefund?: boolean;
   category: ReturnType<typeof serializeTimestamps<typeof categories.$inferSelect>> | null;
   account: ReturnType<typeof serializeTimestamps<typeof accounts.$inferSelect>> | null;
 };

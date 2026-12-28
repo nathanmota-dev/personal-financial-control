@@ -1,3 +1,5 @@
+import type { ExpenseGroupKey } from "@/lib/interfaces/expense-groups";
+
 export type SpendingEntryType = "income" | "expense" | "investment_contribution" | "investment_withdrawal";
 
 /** One movement as the reports count it: an active transaction, or a card installment in its invoice month. */
@@ -16,6 +18,10 @@ export type SpendingEntry = {
   categoryName: string;
   categoryGroup: string | null;
   isUncategorized: boolean;
+  /** Only on expenses. A recurrence makes it fixed, whatever the category group is. */
+  expenseGroup: ExpenseGroupKey | null;
+  /** Income that gives back an expense: it is listed as a negative expense of that category. */
+  isRefund: boolean;
 };
 
 export type SpendingTotals = {

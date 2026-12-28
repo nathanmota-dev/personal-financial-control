@@ -69,9 +69,9 @@ describe("expense groups interface", () => {
   });
   it("uses the plural recurring warning and formats chart tooltips", async () => {
     const data = report();
-    data.recurringInVariableCount = 2;
+    data.recurringAsFixedCount = 2;
     const view = renderUI(<ExpenseGroupsView report={data} mode="monthly" />);
-    expect(screen.getByText(/2 gastos recorrentes estão em categorias variáveis/)).toBeVisible();
+    expect(screen.getByText(/2 gastos recorrentes contam como fixos/)).toBeVisible();
     const sector = view.container.querySelector(".recharts-pie-sector")!;
     fireEvent.mouseOver(sector);
     fireEvent.mouseMove(sector, { clientX: 160, clientY: 120 });

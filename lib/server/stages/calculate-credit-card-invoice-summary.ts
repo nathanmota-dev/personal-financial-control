@@ -29,12 +29,16 @@ const activeTransactions = monthTransactions.filter(
   );
 
 const incomeCents = activeTransactions
-    .filter((row) => row.type === "income")
+    .filter((row) => row.type === "income" && !row.refundCategoryId)
+    .reduce((total, row) => total + row.amountCents, 0);
+
+const refundCents = activeTransactions
+    .filter((row) => row.type === "income" && row.refundCategoryId)
     .reduce((total, row) => total + row.amountCents, 0);
 
 const nonCardExpenseCents = activeTransactions
     .filter((row) => row.type === "expense" && row.account?.type !== "credit")
-    .reduce((total, row) => total + row.amountCents, 0);
+    .reduce((total, row) => total + row.amountCents, 0) - refundCents;
 
 const investmentContributionCents = activeTransactions
     .filter((row) => row.type === "investment_contribution")

@@ -33,7 +33,7 @@ export async function getReportInitial(selection: ReportPeriod, database?: AppDb
     }),
     partial: selection.period === today.slice(0, selection.mode === "monthly" ? 7 : 4),
     entryCount: entries.length + records.installments.filter((row) => selectedMonths.includes(row.invoiceMonth)).length,
-    pending: { count: pending.length, amountCents: pending.reduce((sum, row) => sum + row.amountCents, 0) },
+    pending: { count: pending.length, amountCents: pending.reduce((sum, row) => sum + Math.abs(row.amountCents), 0) },
   };
 }
 

@@ -24,7 +24,8 @@ export function aggregateBudgets(categories: BudgetCategory[], limits: BudgetLim
     row.committedCents = row.postedCents + row.pendingCents;
     if (row.limit) {
       row.remainingCents = row.limit.amountCents - row.committedCents;
-      row.percent = row.committedCents / row.limit.amountCents * 100;
+      // Refunds can pass the spending of the month. The limit is then simply unused.
+      row.percent = Math.max(0, row.committedCents / row.limit.amountCents * 100);
       row.state = row.percent >= 100 ? "reached" : row.percent >= 80 ? "warning" : "below";
     }
   }

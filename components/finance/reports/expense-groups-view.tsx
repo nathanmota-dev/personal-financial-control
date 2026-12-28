@@ -12,7 +12,7 @@ export function ExpenseGroupsView({ report, mode }: ExpenseGroupsViewProps) {
     <ExpenseGroupsCards totals={report.totals} />
     {hasExpenses ? <>
       <ExpenseGroupsChart totals={report.totals} series={report.series} mode={mode} />
-      <ExpenseGroupsWarning count={report.recurringInVariableCount} />
+      <ExpenseGroupsWarning count={report.recurringAsFixedCount} />
       {expenseGroupDefinitions.filter((group) => group.key !== "unclassified" || report.groups.unclassified.length > 0).map((group) =>
         <ExpenseGroupTable key={group.key} title={group.label} items={report.groups[group.key]} totalCents={report.totals[group.amountKey]} groupByCategory={mode === "annual"} />)}
     </> : <FinanceEmptyState title="Sem despesas no período" description="Escolha outra competência ou registre despesas para acompanhar a divisão entre fixos e variáveis." />}

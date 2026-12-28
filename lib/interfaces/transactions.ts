@@ -4,6 +4,7 @@ CategoryGroup,
 TransactionStatus,
 TransactionType,
 } from "@/lib/db/schema";
+import type { CategoryScope } from "@/lib/interfaces/category-scope";
 import type { InvestmentReductionSelection } from "@/lib/interfaces/investment-reconciliation";
 import type {
 TransactionFundingLink,
@@ -17,6 +18,8 @@ export type { TransactionFundingLink,TransactionFundingSource } from "@/lib/inte
 export type TransactionMutationPayload = {
   accountId: string;
   categoryId: string | null;
+  categoryScope?: CategoryScope;
+  refundCategoryId?: string | null;
   type: TransactionType;
   status: TransactionStatus;
   amountCents: number;
@@ -58,6 +61,10 @@ export type TransactionRow = {
   isGeneratedByFunding: boolean;
   account: { id: string; name: string } | null;
   category: { id: string; name: string; group: CategoryGroup } | null;
+  /** The expense category that an income entry gives back. */
+  refundCategoryId?: string | null;
+  refundCategory?: { id: string; name: string } | null;
+  importFingerprint?: string | null;
   /** `pending` on a bank contribution that waits for its reserve destination. */
   investmentOrigin?: "reserve" | "portfolio" | "pending" | null;
   reserveShareCents?: number | null;

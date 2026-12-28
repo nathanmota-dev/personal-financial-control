@@ -10,7 +10,7 @@ ProjectedBalanceResult
 import {
 calculateDailyProjection
 } from "@/lib/projected-balance";
-import { and,eq,gte,inArray } from "drizzle-orm";
+import { and,eq,gte,inArray,isNull } from "drizzle-orm";
 import { calculateInitialBalance,resolveProjectionAccounts } from "./accounts";
 import { listCreditCardEvents } from "./card-invoices";
 import { listTransferEvents } from "./commitments";
@@ -33,6 +33,7 @@ export async function findNextTransactionIncomeDate(
     where: and(
       inArray(transactions.accountId, ids),
       eq(transactions.type, "income"),
+      isNull(transactions.refundCategoryId),
       inArray(transactions.status, ["pending", "posted"]),
       gte(transactions.transactionDate, startDate)
     ),

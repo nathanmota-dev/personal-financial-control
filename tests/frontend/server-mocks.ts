@@ -1,4 +1,4 @@
-import { beforeEach, vi } from "vitest";
+import { beforeEach, vi, type Mock } from "vitest";
 import fixtures from "./fixtures/finance.json";
 import { dashboardFixture } from "./fixtures/dashboard";
 import * as accounts from "@/lib/server/accounts";
@@ -126,9 +126,9 @@ beforeEach(() => {
   vi.mocked(getOnboarding).mockReset().mockResolvedValue({ step: 1, completedAt: null });
   vi.stubEnv("DEMO_MODE", "true");
   for (const action of Object.values(actions))
-    vi.mocked(action)
+    (action as unknown as Mock)
       .mockReset()
-      .mockResolvedValue({ ok: true, data: null } as never);
+      .mockResolvedValue({ ok: true, data: null });
   vi.mocked(requirePageSession)
     .mockReset()
     .mockResolvedValue({ name: "Visitante demo", picture: null } as never);
