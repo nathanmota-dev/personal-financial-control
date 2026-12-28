@@ -1,6 +1,6 @@
 import type { AiPendingGroup } from "@/lib/interfaces/ai-categorization";
 import {
-  BUSINESS_WORDS, CONNECTORS, FINANCE_WORDS, INSTITUTIONS, LEGAL_SUFFIXES, SAFE_WORDS, TRANSFER_DETAILS, TRANSFER_WORDS,
+  BUSINESS_WORDS, CONNECTORS, FINANCE_WORDS, GIVEN_NAMES, INSTITUTIONS, LEGAL_SUFFIXES, SAFE_WORDS, TRANSFER_DETAILS, TRANSFER_WORDS,
 } from "./transfer-vocabulary";
 
 /** Stands for a hidden name in the prompt. */
@@ -23,6 +23,7 @@ function tokenize(text: string) {
 }
 
 const isTransfer = (tokens: string[]) => tokens.some((token) => TRANSFER_WORDS.has(token));
+const startsWithPerson = (tokens: string[]) => GIVEN_NAMES.has(tokens[0] ?? "");
 const isBankTerm = (token: string) => TRANSFER_WORDS.has(token) || TRANSFER_DETAILS.has(token) || FINANCE_WORDS.has(token);
 
 /** Proof that the other side is a company: a legal suffix of its own, or a name that starts with a kind of business. */
@@ -54,15 +55,18 @@ function maskDocuments(text: string) {
 }
 
 /**
- * Prepares one description for a provider outside this machine. Outside transfers only documents are hidden. In a
- * transfer the text stays only when it clearly names a company; when in doubt the name is hidden, and the words that
- * help to choose a category are kept.
+ * Prepares one description for a provider outside this machine. The text of a transfer, or of anything with a CPF or a
+ * first name in front, stays only when it clearly names a company; when in doubt the name is hidden, and the words that
+ * help to choose a category are kept. Elsewhere only documents are hidden.
  */
 export function maskPeople(text: string, evidence = text): string {
   const tokens = tokenize(text);
   const evidenceTokens = tokenize(evidence);
-  if (!isTransfer(tokens) && !isTransfer(evidenceTokens)) return maskDocuments(text);
-  const company = !PERSON_DOCUMENT.test(evidence) && !PERSON_DOCUMENT.test(text) && namesCompany(tokens) && namesCompany(evidenceTokens);
+  const transfer = isTransfer(tokens) || isTransfer(evidenceTokens);
+  const document = PERSON_DOCUMENT.test(text) || PERSON_DOCUMENT.test(evidence);
+  if (!transfer && !document && !startsWithPerson(tokens)) return maskDocuments(text);
+  // A company never comes with a CPF in a transfer, but a purchase can show other numbers of the same length.
+  const company = !(transfer && document) && namesCompany(tokens) && namesCompany(evidenceTokens);
   return company ? maskDocuments(text) : maskTokens(tokens);
 }
 

@@ -16,6 +16,9 @@ describe("hiding people in transfers", () => {
     ["TED 341 0001 JOSE CARLOS", "TED [pessoa]"],
     ["Valor recebido de Ana Lima", "VALOR RECEBIDO [pessoa]"],
     ["PIX MARIA DE SÁ", "PIX [pessoa]"],
+    ["Maria da Silva", "[pessoa]"],
+    ["Keila Souza 123.456.789-09", "[pessoa]"],
+    ["MARIA SILVA FARMACIA", "[pessoa] FARMACIA"],
     ["Transferência enviada pelo Pix - MARIA SILVA - •••.123.456-•• - NU PAGAMENTOS - IP (0260) Agência: 1 Conta: 1234567-8", "TRANSFERENCIA ENVIADA PELO PIX [pessoa] BANCO IP AGENCIA CONTA"],
   ])("masks %j", (text, expected) => {
     expect(maskPeople(text)).toBe(expected);
@@ -50,7 +53,8 @@ describe("hiding people in transfers", () => {
   });
 
   it("hides documents everywhere", () => {
-    expect(maskPeople("UBER TRIP 123.456.789-09")).toBe("UBER TRIP [documento]");
+    expect(maskPeople("POSTO CENTRAL 11987654321")).toBe("POSTO CENTRAL [documento]");
+    expect(maskPeople("UBER TRIP 4002123456")).toBe("UBER TRIP [documento]");
     expect(maskPeople("PIX MERCADO SOL LTDA 12.345.678/0001-90")).toBe("PIX MERCADO SOL LTDA [documento]");
   });
 });
