@@ -73,11 +73,11 @@ export function protectContentPersistence<T extends object>(database: T, insideT
         }
         const predicate = parsePredicate(where);
         const rows = (await db.query[name].findMany({ where: indexedPredicate(predicate, table) })).filter((row: any) => matches(predicate, row));
-        const updated = operation === "update" ? rows.map((row: any) => withContentIndexes(table, { ...row, ...values })) : [];
-        await adoptPreviousIndexes(db, table, updated);
         // Started together: the remote client sends them in a single request, in this order.
-        const changes = await Promise.all(rows.map(async (row: any, index: number) => {
-          let statement = operation === "delete" ? db.delete(table) : db.update(table).set(updated[index]);
+        const changes = await Promise.all(rows.map(async (row: any) => {
+          const next = operation === "update" ? withContentIndexes(table, { ...row, ...values }) : undefined;
+          if (next) await adoptPreviousIndexes(db, table, [next]);
+          let statement = next ? db.update(table).set(next) : db.delete(table);
           const primaryKey = Object.entries(columns).find(([, column]) => column.primary);
           if (!primaryKey) throw new Error("Content mutations require a primary key.");
           statement = statement.where(eq(primaryKey[1], row[primaryKey[0]]));
