@@ -7,6 +7,8 @@ import { archiveAccount, createAccount } from "@/lib/server/accounts";
 import { archiveCategory, createCategory } from "@/lib/server/categories";
 import { listChangeHistory } from "@/lib/server/change-history/list";
 import { undoChange } from "@/lib/server/change-history/undo";
+import { createCreditCardBillPayment } from "@/lib/server/credit-card-bills";
+import { configureInvestmentPortfolio } from "@/lib/server/investments";
 import { createCreditCardCharge } from "@/lib/server/credit-card";
 import { createRecurringTemplate } from "@/lib/server/recurring";
 import { createTransaction, deleteTransaction, updateTransaction } from "@/lib/server/transactions";
@@ -126,6 +128,21 @@ describe("undoing a transaction change", () => {
     await createCreditCardCharge({ accountId: card, categoryId: food, description: "Loja", purchaseDate: "2026-07-02", totalAmountCents: 3000, installmentCount: 1, firstInvoiceMonth: "2026-08" }, db());
     expect(await latest()).toMatchObject({ entityType: "credit_card_charge", refusal: "card" });
     await expect(undoLatest()).rejects.toMatchObject({ code: "UNDO_CARD_CHARGE" });
+  });
+
+  it("refuses entries that pay a card bill or were paid with investments", async () => {
+    const card = (await createAccount({ name: "Cartão", type: "credit", initialBalanceCents: 0, creditClosingDay: 25, creditDueDay: 5 }, db())).id;
+    await createCreditCardBillPayment({ accountId: card, invoiceMonth: "2026-07", paymentAccountId: checking, amountCents: 1000, paymentDate: "2026-07-05", kind: "unlinked", idempotencyKey: "k" }, db());
+    expect(await latest()).toMatchObject({ refusal: "linked" });
+    await expect(undoLatest()).rejects.toMatchObject({ code: "UNDO_LINKED" });
+
+    await configureInvestmentPortfolio({ checkpointBalanceCents: 80000, expectedMonthlyRateBps: 0, checkpointDate: "2026-07-31" }, db());
+    const funded = await expense({ fundingSource: "investments" });
+    expect((await changes(funded.id))[0]).toMatchObject({ refusal: "linked" });
+    await deleteTransaction(funded.id, db());
+    expect((await changes(funded.id))[0]).toMatchObject({ action: "delete", refusal: "linked" });
+    await expect(undoChange((await changes(funded.id))[0].id, db())).rejects.toMatchObject({ code: "UNDO_LINKED" });
+    expect((await rows()).filter((row) => row.type === "investment_withdrawal" || row.id === funded.id)).toEqual([]);
   });
 
   it("changes nothing when the undo cannot be recorded", async () => {

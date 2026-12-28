@@ -32,6 +32,9 @@ export type ChangeRecord = Pick<ChangeHistoryRow, "id" | "entityType" | "entityI
   after: ChangeSnapshot | null;
 };
 
+/** `isLinked` is about the entry as it is now: it pays a card bill or was paid with investments. */
+export type UndoState = { isUndone: boolean; isLinked: boolean };
+
 /** Why a change cannot be undone. Null means that nothing seen so far prevents it. */
 export type UndoRefusal = "card" | "undone" | "investment" | "linked" | "changed" | null;
 

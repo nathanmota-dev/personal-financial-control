@@ -4,12 +4,12 @@ import type { AppDb } from "@/lib/db";
 import { getFinanceDatabase } from "@/lib/db";
 import { changedFields } from "@/lib/change-fields";
 import { runAsUndo } from "@/lib/db/change-origin";
-import { changeHistory, creditCardBillPayments, recurringOccurrenceLinks, transactions, transfers } from "@/lib/db/schema";
+import { changeHistory, recurringOccurrenceLinks, transactions, transfers } from "@/lib/db/schema";
 import type { ChangeRecord, UndoRefusal } from "@/lib/interfaces/change-history";
 import { DomainError, invariant } from "@/lib/server/errors";
 import { currentTimestamp } from "@/lib/server/finance";
 import { deleteTransactionInTransaction, updateTransactionInTransaction } from "@/lib/server/transactions/mutations";
-import { getFundingLinkForTransaction } from "@/lib/server/transactions/queries";
+import { listSettlementTransactionIds } from "@/lib/server/transactions/settlement-ids";
 import type { TransactionDbTransaction } from "@/lib/server/transactions/validation";
 import { deleteTransferInTransaction, updateTransferInTransaction } from "@/lib/server/transfers";
 import { readChange, undoRefusal } from "./record";
@@ -68,11 +68,6 @@ function previousFields({ entityType, before, after }: ChangeRecord) {
 
 async function undoTransaction(tx: TransactionDbTransaction, change: ChangeRecord) {
   const { before, entityId: id } = change;
-  const [funding, payment] = await Promise.all([
-    getFundingLinkForTransaction(id, tx),
-    tx.query.creditCardBillPayments.findFirst({ where: eq(creditCardBillPayments.transactionId, id) }),
-  ]);
-  if (funding || payment) refuse("linked");
   if (!before) return deleteTransactionInTransaction(id, tx);
   await assertUsable(tx, [before.accountId], [before.categoryId, before.refundCategoryId]);
   if (change.after) await updateTransactionInTransaction({ id, ...previousFields(change) }, tx);
@@ -94,8 +89,12 @@ export async function undoChange(id: string, database?: AppDb) {
     const row = await tx.query.changeHistory.findFirst({ where: eq(changeHistory.id, id) });
     invariant(row, "CHANGE_NOT_FOUND", "Esta alteração não existe mais.", 404);
     const change = readChange(row);
-    const revert = await tx.query.changeHistory.findFirst({ where: eq(changeHistory.revertsId, id) });
-    refuse(undoRefusal(change, await findCurrent(tx, change) ?? null, Boolean(revert)));
+    const [revert, linked, current] = await Promise.all([
+      tx.query.changeHistory.findFirst({ where: eq(changeHistory.revertsId, id) }),
+      listSettlementTransactionIds(tx, { withdrawals: true }),
+      findCurrent(tx, change),
+    ]);
+    refuse(undoRefusal(change, current ?? null, { isUndone: Boolean(revert), isLinked: linked.has(change.entityId) }));
     await runAsUndo(change, async () => change.entityType === "transfer" ? undoTransfer(tx, change) : undoTransaction(tx, change));
     return { id, entityType: change.entityType, entityId: change.entityId };
   });

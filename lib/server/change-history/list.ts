@@ -6,6 +6,7 @@ import { changeFields, changedFields } from "@/lib/change-fields";
 import { changeFieldInfoOf, choiceLabel } from "@/lib/change-field-labels";
 import { transactions, transfers } from "@/lib/db/schema";
 import type { ChangeFieldView, ChangeHistoryFilters, ChangeHistoryPage, ChangeHistoryRow, ChangeHistoryView, ChangeRecord, ChangeValue } from "@/lib/interfaces/change-history";
+import { listSettlementTransactionIds } from "@/lib/server/transactions/settlement-ids";
 import { readChange, undoRefusal } from "./record";
 
 export const CHANGES_PER_PAGE = 30;
@@ -60,7 +61,7 @@ export async function listChangeHistory(filters: ChangeHistoryFilters, database?
   const pageCount = Math.max(1, Math.ceil(matching.length / CHANGES_PER_PAGE));
   const page = Math.min(Math.max(1, filters.page), pageCount);
   const rows = matching.slice((page - 1) * CHANGES_PER_PAGE, page * CHANGES_PER_PAGE);
-  const current = await readCurrentRows(db, rows);
+  const [current, linked] = await Promise.all([readCurrentRows(db, rows), listSettlementTransactionIds(db, { withdrawals: true })]);
   const changes = rows.map((row): ChangeHistoryView => {
     const change = readChange(row);
     return {
@@ -69,7 +70,7 @@ export async function listChangeHistory(filters: ChangeHistoryFilters, database?
       description: String((change.after ?? change.before)?.description ?? ""),
       fields: fieldViews(change, names),
       isUndo: row.revertsId !== null,
-      refusal: undoRefusal(change, current.get(row.entityId) ?? null, undone.has(row.id)),
+      refusal: undoRefusal(change, current.get(row.entityId) ?? null, { isUndone: undone.has(row.id), isLinked: linked.has(row.entityId) }),
     };
   });
   return { changes, total: matching.length, page, pageCount };
