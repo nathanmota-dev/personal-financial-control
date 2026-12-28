@@ -87,7 +87,7 @@ describe("refunds", () => {
     await entry("expense", 10000, { categoryId: food });
     await entry("income", 3000, { refundCategoryId: food });
     const overview = await getCreditCardOverview(MONTH, db(), { accountId: card });
-    expect(overview.budgetSummary).toMatchObject({ incomeCents: 50000, nonCardExpenseCents: 7000, availableForInvoiceCents: 43000 });
+    expect(overview).toMatchObject({ budgetSummary: { incomeCents: 50000, nonCardExpenseCents: 7000, availableForInvoiceCents: 43000 } });
   });
 
   it("is listed with its category and never as waiting for one", async () => {

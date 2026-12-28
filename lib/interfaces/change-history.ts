@@ -26,3 +26,30 @@ export type DeletedTransactionLinks = {
 export type ChangeSnapshot = Record<string, string | number | boolean | null> & { id: string };
 /** The previous value of a deleted transaction also keeps what it was attached to. */
 export type DeletedTransactionSnapshot = { links?: DeletedTransactionLinks };
+
+export type ChangeRecord = Pick<ChangeHistoryRow, "id" | "entityType" | "entityId" | "action"> & {
+  before: (ChangeSnapshot & DeletedTransactionSnapshot) | null;
+  after: ChangeSnapshot | null;
+};
+
+/** Why a change cannot be undone. Null means that nothing seen so far prevents it. */
+export type UndoRefusal = "card" | "undone" | "investment" | "linked" | "changed" | null;
+
+export type ChangeFieldKind = "money" | "date" | "month" | "count" | "text" | "choice";
+export type ChangeValue = string | number | null;
+export type ChangeFieldView = { field: string; label: string; kind: ChangeFieldKind; previous: ChangeValue; next: ChangeValue };
+export type ChangeHistoryView = {
+  id: string;
+  entityType: ChangeEntity;
+  entityId: string;
+  action: ChangeAction;
+  origin: ChangeOrigin;
+  changedAt: string;
+  description: string;
+  fields: ChangeFieldView[];
+  /** This change undid another one. */
+  isUndo: boolean;
+  refusal: UndoRefusal;
+};
+export type ChangeHistoryFilters = { entityType?: ChangeEntity; origin?: ChangeOrigin; recordId?: string; page: number };
+export type ChangeHistoryPage = { changes: ChangeHistoryView[]; total: number; page: number; pageCount: number };

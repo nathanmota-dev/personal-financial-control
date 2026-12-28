@@ -1,4 +1,4 @@
-import type { pluggyImportLedger, transactions, transfers } from "@/lib/db/schema";
+import type { pluggyImportLedger, pluggyTransferHolds, transactions, transfers } from "@/lib/db/schema";
 import type {
   PluggyAttentionItem,
   PluggyLinkRecord,
@@ -38,6 +38,8 @@ export type BankLedgerBaseline = Pick<LedgerRow, "bankAmountCents" | "bankTransa
 export type BankImportLedgerEntry = Pick<LedgerRow, "fingerprint" | "outcome" | "localTable" | "localId"> & Partial<BankLedgerBaseline>;
 export type BankImportLocalRow = typeof transactions.$inferSelect;
 export type BankImportParkedTransfer = Pick<typeof transfers.$inferSelect, "id" | "fromAccountId" | "toAccountId" | "amountCents" | "transferDate">;
+/** The bank's own values of a transfer that the user changed before its other side arrived. */
+export type BankImportHeldTransfer = typeof pluggyTransferHolds.$inferSelect;
 export type BankImportOwnLeg = { accountId: string; row: PluggyBankRow };
 /** What the bank reports about a record, including one that cannot be imported. A null value cannot be compared. */
 export type BankReportedState = { amountCents: number | null; transactionDate: string | null; direction: PluggyDirection | null };
@@ -55,6 +57,7 @@ export type BankImportRunState = {
   links: PluggyLinkRecord[];
   ledger: Map<string, BankImportLedgerEntry>;
   parkedTransfers: BankImportParkedTransfer[];
+  heldTransfers: BankImportHeldTransfer[];
   ownLegs: Map<string, Promise<BankImportOwnLeg[]>>;
   /** Per connection: whether it reports investment positions linked to holdings. */
   trackedItems: Map<string, Promise<boolean>>;

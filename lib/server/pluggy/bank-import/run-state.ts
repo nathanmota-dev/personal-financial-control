@@ -21,14 +21,17 @@ async function parkedTransfers(db: AppDb, ledgerIds: Set<string>, otherOwnAccoun
 }
 
 async function loadRunState({ db }: PluggySyncStepContext): Promise<BankImportRunState> {
-  const [own, links, ledgerRows, categoryId, categoryRules] = await Promise.all([
+  const [own, links, ledgerRows, categoryId, categoryRules, heldTransfers] = await Promise.all([
     loadOwnIdentityForImport(db),
     db.query.pluggyAccountLinks.findMany(),
     db.query.pluggyImportLedger.findMany(),
     investmentCategoryId(db),
     loadCategoryRuleIndex(db),
+    db.query.pluggyTransferHolds.findMany(),
   ]);
-  const transferIds = new Set(ledgerRows.flatMap((row) => row.localTable === "transfers" && row.localId ? [row.localId] : []));
+  // A held transfer is matched by what the bank reported, never by the values the user gave it.
+  const heldIds = new Set(heldTransfers.map((hold) => hold.transferId));
+  const transferIds = new Set(ledgerRows.flatMap((row) => row.localTable === "transfers" && row.localId && !heldIds.has(row.localId) ? [row.localId] : []));
   return {
     ...own,
     investmentCategoryId: categoryId,
@@ -36,6 +39,7 @@ async function loadRunState({ db }: PluggySyncStepContext): Promise<BankImportRu
     links: links.filter((link) => link.isEnabled && link.kind === "bank"),
     ledger: new Map(ledgerRows.map((row) => [row.fingerprint, row])),
     parkedTransfers: await parkedTransfers(db, transferIds, own.otherOwnAccountId),
+    heldTransfers,
     ownLegs: new Map(),
     trackedItems: new Map(),
     listedCorrections: new Set(),
