@@ -27,6 +27,35 @@ test("dashboard shows the forecast and updates confirmed income", async ({
   await expect(income).toContainText("15.123,45");
 });
 
+test("a bill paid early leaves the bills and the current balance, keeping the forecast, and can be undone", async ({ page }) => {
+  await page.goto("/dashboard?month=2026-07");
+  const forecast = page.getByRole("region", { name: "Saldo previsto" });
+  const part = (label: string) => forecast.locator("dl > div").filter({ has: page.getByText(label, { exact: true }) }).locator("dd");
+  await expect(part("Contas fixas")).toContainText(/R\$\s*\d/);
+  const before = { bills: await part("Contas fixas").innerText(), current: await part("Saldo hoje").innerText(), final: await forecast.locator("p, span").filter({ hasText: "R$" }).first().innerText() };
+  const pay = page.getByRole("checkbox", { name: /^Marcar .+ como paga$/ }).first();
+  const name = (await pay.getAttribute("aria-label"))!;
+  await pay.click();
+  await expect(page.getByText("Conta marcada como paga.")).toBeVisible();
+  await expect(page.getByRole("checkbox", { name, exact: true })).toHaveCount(0);
+  await expect(part("Contas fixas")).not.toHaveText(before.bills);
+  await expect(part("Saldo hoje")).not.toHaveText(before.current);
+  await expect(forecast.locator("p, span").filter({ hasText: "R$" }).first()).toHaveText(before.final);
+  await page.getByRole("button", { name: "Desfazer" }).click();
+  await expect(page.getByRole("checkbox", { name, exact: true })).toBeVisible();
+  await expect(part("Contas fixas")).toHaveText(before.bills);
+  await expect(part("Saldo hoje")).toHaveText(before.current);
+});
+
+test("closed and distant months say what the balance is, or that there is none", async ({ page }) => {
+  await page.goto("/dashboard?month=2026-06");
+  await expect(page.getByRole("region", { name: "Saldo no fim de junho de 2026" })).toContainText(/R\$\s*\d/);
+  await page.goto("/dashboard?month=2020-01");
+  await expect(page.getByText("Sem lançamentos até este mês")).toBeVisible();
+  await page.goto("/dashboard?month=2029-01");
+  await expect(page.getByText("Mês distante demais")).toBeVisible();
+});
+
 test("dashboard changes competence while keeping the current consolidated portfolio", async ({ page }) => {
   await page.goto("/dashboard?month=2026-07");
   const portfolio = page.locator("section").filter({ has: page.getByRole("heading", { name: "Investimentos", exact: true }) });
@@ -94,7 +123,7 @@ test("category distribution tooltip follows the hovered segment outside the donu
 
 test("wide dashboard fits the forecast and bills row without scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1000 });
-  await page.goto("/dashboard?month=2026-06");
+  await page.goto("/dashboard?month=2026-07");
   await expect(page.getByRole("button", { name: "Ocultar valores", exact: true })).toBeVisible();
   for (const name of ["Saldo previsto", "Contas a pagar"]) {
     const card = page.locator("section").filter({ has: page.getByRole("heading", { name }) }).first();

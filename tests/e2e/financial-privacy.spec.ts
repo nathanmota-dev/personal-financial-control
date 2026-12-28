@@ -4,7 +4,7 @@ import { financialPrivacyKey } from "../../lib/financial-privacy";
 
 const routes = [
   "/dashboard?month=2026-07", "/transactions?month=2026-07", "/credit-card?month=2026-07",
-  "/recurring?month=2026-07", "/predictability", "/projected-balance", "/investments", "/investments/portfolio",
+  "/recurring?month=2026-07", "/predictability", "/projected-balance", "/net-worth", "/investments", "/investments/portfolio",
   "/reserve", "/goals", "/settings", "/budgets?month=2026-07", "/reports?month=2026-07",
 ];
 

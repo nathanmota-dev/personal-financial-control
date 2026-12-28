@@ -4,7 +4,7 @@ import { DashboardCategoryCharts } from "@/components/finance/dashboard-category
 import { DashboardDetails } from "@/components/finance/dashboard-details";
 import { DashboardChartSummary } from "@/components/finance/dashboard-chart-summary";
 import { compareDashboardMetric } from "@/lib/dashboard-comparisons";
-import { dashboardFixture } from "@/tests/frontend/fixtures/dashboard";
+import { dashboardFixture, openForecastFixture } from "@/tests/frontend/fixtures/dashboard";
 import { renderUI } from "@/tests/frontend/helpers";
 
 describe("dashboard sections", () => {
@@ -19,7 +19,7 @@ describe("dashboard sections", () => {
   });
   it("shows successful empty data without a misleading positive accumulated result", () => {
     renderUI(<><DashboardCategoryCharts categorySpending={[]} />
-      <DashboardDetails dashboard={{ ...dashboardFixture.dashboard, accountBalances: [] }} cards={[]} bills={{ today: "2026-07-11", daysLeft: 20, paidCount: 0, totalCount: 0, bills: [] }} housing={{ totalCents: 0, incomeCents: 0, sharePercent: null, items: [] }} month="2026-07" investmentOverview={{ ...dashboardFixture.investmentOverview, totalCents: 0, reserve: { configured: false, purposeId: null, amountCents: 0 }, portfolioCents: 0, distribution: [] }} />
+      <DashboardDetails forecast={openForecastFixture} variableEstimate={dashboardFixture.variableEstimate} cards={[]} bills={{ today: "2026-07-11", daysLeft: 20, paidCount: 0, totalCount: 0, bills: [] }} housing={{ totalCents: 0, incomeCents: 0, sharePercent: null, items: [] }} month="2026-07" investmentOverview={{ ...dashboardFixture.investmentOverview, totalCents: 0, reserve: { configured: false, purposeId: null, amountCents: 0 }, portfolioCents: 0, distribution: [] }} />
       <DashboardChartSummary summary={{ averageIncomeCents: 0, accumulatedCents: 0, resultLabel: "neutro", balanceComparison: compareDashboardMetric(0, 0, false) }} />
     </>);
     expect(screen.getByText("Nenhum investimento")).toBeVisible();

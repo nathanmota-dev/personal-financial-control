@@ -274,6 +274,15 @@ describe("bill payment linking", () => {
     expect(await ledgerOf("pluggy:bank:old")).toMatchObject({ outcome: "matched" });
   });
 
+  it("reports an unlinked payment again on later runs, while it is recent", async () => {
+    billFeeds = { "remote-card": [bill("2026-04", 100)] };
+    const today = new Date().toISOString().slice(0, 10);
+    feeds = { "remote-bank": [bankPayment("new", today, 80), bankPayment("old", "2026-02-10", 70)] };
+    expect((await sync()).summary?.attention).toHaveLength(2);
+    expect((await sync()).summary?.attention).toMatchObject([{ reason: "card_payment_unlinked", amountCents: 8000 }]);
+    expect(await payments()).toHaveLength(2);
+  });
+
   it("resolves the card from the bill when there are several", async () => {
     const second = await addSecondCard();
     feeds = { "remote-bank": [bankPayment("pay", "2026-04-10", 200)] };

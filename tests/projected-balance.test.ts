@@ -222,6 +222,7 @@ describe("projected balance", () => {
     const consolidated = await getProjectedBalance(
       buildProjectedBalanceRequest({
         endDate: "2026-07-05",
+        includeSavings: true,
       }),
       db
     );
