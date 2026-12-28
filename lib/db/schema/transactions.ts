@@ -24,6 +24,9 @@ export const recurringTemplates = sqliteTable(
     endMonth: encryptedText("end_month", "recurring_templates.end_month"),
     lastGeneratedMonth: encryptedText("last_generated_month", "recurring_templates.last_generated_month"),
     description: encryptedText("description", "recurring_templates.description").notNull(),
+    /** Payment recognition tolerance. Null uses the default of `lib/recurring-matching.ts`. */
+    matchAmountPercent: encryptedInteger("match_amount_percent", "recurring_templates.match_amount_percent"),
+    matchDayWindow: encryptedInteger("match_day_window", "recurring_templates.match_day_window"),
     ...timestampColumns("recurring_templates"),
   },
   (table) => [

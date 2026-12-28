@@ -32,6 +32,12 @@ export const pluggyAccountLinks = sqliteTable("pluggy_account_links", {
   kind: encryptedText("kind", "pluggy_account_links.kind", { enum: pluggyAccountKinds }).notNull(),
   cutoffDate: encryptedText("cutoff_date", "pluggy_account_links.cutoff_date").notNull(),
   isEnabled: encryptedBoolean("is_enabled", "pluggy_account_links.is_enabled").notNull().$defaultFn(() => true),
+  /** Last balance the bank reported, only on bank accounts. A sync without a balance keeps the previous one. */
+  balanceCents: encryptedInteger("balance_cents", "pluggy_account_links.balance_cents"),
+  /** When the bank says the balance was read. */
+  balanceCollectedAt: encryptedTimestamp("balance_collected_at", "pluggy_account_links.balance_collected_at"),
+  /** When the app stored it, which tells entries of the reading day already in the balance from later ones. */
+  balanceSavedAt: encryptedTimestamp("balance_saved_at", "pluggy_account_links.balance_saved_at"),
   ...timestampColumns("pluggy_account_links"),
 }, (table) => [
   ...encryptionChecks(table),

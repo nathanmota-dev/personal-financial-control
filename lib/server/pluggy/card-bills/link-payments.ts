@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import type { PluggyAttentionItem, PluggyLinkRecord, PluggySyncStepContext, PluggySyncStepResult } from "@/lib/interfaces/pluggy";
 import type { BankImportRunState, PluggyBankRow } from "@/lib/interfaces/pluggy-bank-import";
 import type { CardBillRunState, PluggyBillPaymentEntry, PluggyCardBillTarget } from "@/lib/interfaces/pluggy-card-bills";
+import { financeDayOf } from "@/lib/utils/finance-date";
 import { createCreditCardBillPayment } from "@/lib/server/credit-card-bills";
 import { bankImportRunState, readBankRows } from "../bank-import/run-state";
 import { bump, dayDistance } from "../bank-import/scope";
@@ -14,6 +15,7 @@ type PaymentWrite = { accountId: string; invoiceMonth: string; kind: "settlement
 
 const KEY_PREFIX = "pluggy:bill-payment:";
 const MAX_KEY_LENGTH = 255;
+const UNLINKED_REMINDER_DAYS = 30;
 
 export function billPaymentKey(fingerprint: string) {
   const key = `${KEY_PREFIX}${fingerprint}`;
@@ -104,12 +106,22 @@ async function linkPayment(scope: PaymentScope, row: PluggyBankRow) {
   flag(scope, "card_payment_ambiguous", row);
 }
 
+/** A payment stored without its invoice still needs a look, so every run reports it again while it is recent. */
+function flagStillUnlinked(scope: PaymentScope, row: PluggyBankRow) {
+  const { localTable, localId } = scope.run.ledger.get(row.fingerprint) ?? {};
+  if (localTable !== "credit_card_bill_payments" || !localId) return;
+  if (dayDistance(row.transactionDate, financeDayOf(scope.context.now)) > UNLINKED_REMINDER_DAYS) return;
+  if (scope.state.localPayments.some((payment) => payment.id === localId && payment.kind === "unlinked")) flag(scope, "card_payment_unlinked", row);
+}
+
 export async function linkBankBillPayments(context: PluggySyncStepContext, link: PluggyLinkRecord): Promise<PluggySyncStepResult> {
   const [run, state, { rows }] = await Promise.all([bankImportRunState(context), cardBillRunState(context), readBankRows(context, link)]);
   const scope: PaymentScope = { context, link, run, state, counts: {}, attention: [] };
   // Oldest first: a bill settled before an earlier payment was linked would refuse it.
   for (const row of [...rows].sort((left, right) => left.transactionDate.localeCompare(right.transactionDate))) {
-    if (row.status === "posted" && run.ledger.get(row.fingerprint)?.outcome === "pending_card_payment") await linkPayment(scope, row);
+    if (row.status !== "posted") continue;
+    if (run.ledger.get(row.fingerprint)?.outcome === "pending_card_payment") await linkPayment(scope, row);
+    else flagStillUnlinked(scope, row);
   }
   state.processedBankLinks.add(link.id);
   return { counts: scope.counts, attention: scope.attention };

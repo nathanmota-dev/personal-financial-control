@@ -56,6 +56,7 @@ export type PluggyBillPaymentMatch =
 export type PluggyLocalBillPayment = {
   id: string;
   billId: string | null;
+  kind: "pre_statement" | "settlement" | "unlinked";
   amountCents: number;
   paymentDate: string;
   accountId: string;
