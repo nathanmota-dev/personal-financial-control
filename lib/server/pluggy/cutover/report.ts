@@ -1,3 +1,4 @@
+import { accountBalances } from "@/lib/account-balance";
 import type { AppDb } from "@/lib/db";
 import type { PluggyApi } from "@/lib/interfaces/pluggy";
 import type { CutoverAccountReport, CutoverBalanceRow, CutoverInvoiceRow, CutoverMonthTotals, CutoverReport, CutoverWindow } from "@/lib/interfaces/pluggy-cutover";
@@ -91,10 +92,7 @@ function accountInvoices(data: CutoverData, window: CutoverWindow, bank: BankSta
 }
 
 function appBalance({ accounts, transactions, transfers }: CutoverData, accountId: string) {
-  const initial = accounts.find((account) => account.id === accountId)?.initialBalanceCents ?? 0;
-  const ledger = transactions.filter((row) => row.accountId === accountId && row.status === "posted").reduce((total, row) => total + (row.type === "income" || row.type === "investment_withdrawal" ? row.amountCents : -row.amountCents), 0);
-  const moved = transfers.reduce((total, row) => total + (row.toAccountId === accountId ? row.amountCents : 0) - (row.fromAccountId === accountId ? row.amountCents : 0), 0);
-  return initial + ledger + moved;
+  return accountBalances(accounts.filter((account) => account.id === accountId), { transactions, transfers }).get(accountId) ?? 0;
 }
 
 function bankBalance(data: CutoverData, window: CutoverWindow, bank: BankState | null) {

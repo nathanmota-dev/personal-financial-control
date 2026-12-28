@@ -1,3 +1,4 @@
+import type { AccountBankInfo } from "@/lib/interfaces/account-balance";
 import type { SecuritySettingsProps } from "@/lib/interfaces/local-auth";
 
 export type AccountRow = {
@@ -20,6 +21,7 @@ export type CategoryRow = {
 
 export type SettingsViewProps = {
   accounts: AccountRow[];
+  bankInfo?: Record<string, AccountBankInfo>;
   categories: CategoryRow[];
   security?: SecuritySettingsProps;
   openFinance?: { configured: boolean };

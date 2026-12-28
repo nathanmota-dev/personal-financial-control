@@ -30,8 +30,12 @@ export function ProjectionFiltersUpdateFilters({ filters, startTransition, route
       params.set("includeCreditCard", "false");
     }
 
-    if (!merged.includeInvestments) {
-      params.set("includeInvestments", "false");
+    if (merged.includeInvestments) {
+      params.set("includeInvestments", "true");
+    }
+
+    if (merged.includeSavings && !merged.accountId) {
+      params.set("includeSavings", "true");
     }
 
     if (!merged.includeTransfers) {

@@ -16,7 +16,7 @@ import type { ProjectedBalanceViewDiv1Props } from "@/lib/interfaces/render/proj
 import { Landmark } from "lucide-react";
 import Link from "next/link";
 
-export function ProjectedBalanceViewDiv1({ hasProjectableAccounts, accounts, creditAccounts, filters, loadError, visibleProjection, selectedAccount, addSimulation, removeSimulation }: ProjectedBalanceViewDiv1Props) {
+export function ProjectedBalanceViewDiv1({ hasProjectableAccounts, accounts, creditAccounts, filters, loadError, visibleProjection, balanceSource, selectedAccount, addSimulation, removeSimulation }: ProjectedBalanceViewDiv1Props) {
   return (
 <div className="space-y-6 min-[100.0625rem]:space-y-5">
       <PageHeader
@@ -44,6 +44,7 @@ export function ProjectedBalanceViewDiv1({ hasProjectableAccounts, accounts, cre
             <div className="grid gap-6 min-[100.0625rem]:gap-5 xl:grid-cols-[minmax(0,704fr)_minmax(0,390fr)]">
               <ProjectionSummaryCards
                 summary={visibleProjection.summary}
+                balanceSource={balanceSource}
                 selectedAccountName={selectedAccount?.name}
               />
               <ProjectionMarginCard summary={visibleProjection.summary} />

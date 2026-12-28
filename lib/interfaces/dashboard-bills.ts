@@ -1,9 +1,13 @@
+/** `balance`: subtracted from the forecast. `card`: already inside the invoice. `other`: paid from an account outside the forecast. */
+export type DashboardBillSource = "balance" | "card" | "other";
+
 export type DashboardBill = {
   id: string;
   description: string;
   amountCents: number;
   /** ISO date (yyyy-mm-dd) of the due day inside the current month. */
   dueDate: string;
+  source: DashboardBillSource;
 };
 
 export type DashboardBillDay = {
@@ -34,19 +38,24 @@ export type DashboardBillsDayTabsProps = {
 export type DashboardBillsListProps = {
   bills: DashboardBill[];
   disabled?: boolean;
-  onPay: (id: string) => void;
+  onPay: (bill: DashboardBill) => void;
+};
+
+export type DashboardBillTemplate = {
+  id: string;
+  description: string;
+  amountCents: number;
+  dayOfMonth: number;
+  startMonth: string;
+  endMonth?: string | null;
+  source?: DashboardBillSource;
 };
 
 export type BuildDashboardBillsInput = {
   today: string;
-  templates: {
-    id: string;
-    description: string;
-    amountCents: number;
-    dayOfMonth: number;
-    startMonth: string;
-    endMonth?: string | null;
-  }[];
-  /** Template ids already paid (posted transaction) in the month of `today`. */
+  templates: DashboardBillTemplate[];
+  /** Template ids already paid in the month of `today`: a posted or card entry, or the user's own mark. */
   paidTemplateIds: Set<string>;
+  /** Entries still pending, whose amount and date replace the ones of the rule. */
+  pendingEntries?: ReadonlyMap<string, { amountCents: number; date: string }>;
 };

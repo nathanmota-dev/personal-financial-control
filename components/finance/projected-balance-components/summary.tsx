@@ -14,6 +14,7 @@ import { AlertListItem } from "@/components/finance/ds/alert-list-item";
 import { StatGrid } from "@/components/finance/ds/stat-grid";
 import { useFinancialFormatter } from "@/components/finance/privacy/privacy-context";
 import { formatDateLabel } from "@/lib/finance-ui";
+import { formatReadingDate } from "@/lib/utils/bank-reading";
 import { cn } from "@/lib/utils";
 
 import { formatAlertDetail, formatAlertTitle } from "./labels";
@@ -24,12 +25,12 @@ const statusCopy = {
   negative: { label: "Saldo negativo previsto", tone: "danger" },
 } as const;
 
-export function ProjectionSummaryCards({ summary, selectedAccountName }: ProjectionSummaryCardsProps) {
+export function ProjectionSummaryCards({ summary, balanceSource, selectedAccountName }: ProjectionSummaryCardsProps) {
   const { formatCurrency } = useFinancialFormatter();
   const status = statusCopy[summary.status];
   const scope = selectedAccountName ?? "Consolidado das contas";
   const stats = [
-    { label: "Saldo atual", value: formatCurrency(summary.initialBalanceCents), hint: scope, icon: Wallet },
+    { label: "Saldo atual", value: formatCurrency(summary.currentBalanceCents), hint: balanceSource?.collectedAt ? `Banco em ${formatReadingDate(balanceSource.collectedAt)}` : "Pelos lançamentos do app", icon: Wallet },
     { label: "Menor saldo projetado", value: formatCurrency(summary.minimumProjectedBalanceCents), hint: formatDateLabel(summary.minimumProjectedBalanceDate), icon: TrendingDown, className: summary.minimumProjectedBalanceCents < 0 ? "text-destructive" : undefined },
     { label: summary.nextIncomeDate ? "Próxima receita" : "Fim do período", value: formatDateLabel(summary.nextIncomeDate ?? summary.endDate), hint: summary.nextIncomeDate ? "Primeira entrada encontrada" : "Sem receita futura no período", icon: CalendarClock },
     { label: "Reserva mínima", value: formatCurrency(summary.minimumReserveCents), hint: "Piso de segurança do caixa", icon: ShieldCheck },
@@ -52,9 +53,9 @@ export function ProjectionSummaryCards({ summary, selectedAccountName }: Project
 }
 
 export function ProjectionMarginCard({ summary }: ProjectionMarginCardProps) {
-  const delta = summary.finalProjectedBalanceCents - summary.initialBalanceCents;
+  const delta = summary.finalProjectedBalanceCents - summary.currentBalanceCents;
   const DeltaIcon = delta >= 0 ? TrendingUp : TrendingDown;
-  const { formatCurrency } = useFinancialFormatter();
+  const { formatCurrencyText } = useFinancialFormatter();
   return (
     <section aria-label="Disponível por dia" className="@container relative flex min-w-0 flex-col rounded-[20px] border border-border bg-card p-[23px] min-[100.0625rem]:p-5">
       <h2 className="text-sm font-semibold text-content-strong">Disponível por dia</h2>
@@ -68,7 +69,7 @@ export function ProjectionMarginCard({ summary }: ProjectionMarginCardProps) {
       <p className="mt-2 text-xs text-content">{summary.availablePerDayCents <= 0 ? "Sem margem segura até o fim do período" : "Margem para gastar por dia até o fim do período"}</p>
       <p className={cn("mt-3 flex items-center gap-1.5 text-xs font-semibold", delta < 0 ? "text-destructive" : "text-success")}>
         <DeltaIcon aria-hidden className="size-3.5" />
-        {`${formatCurrency(delta)} no período`}
+        {`${formatCurrencyText(delta)} no período`}
       </p>
       <p className="mt-6 text-[10px] font-bold tracking-wider text-content uppercase">Alertas</p>
       <ProjectionAlerts alerts={summary.alerts} />

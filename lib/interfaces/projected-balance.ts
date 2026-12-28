@@ -87,6 +87,8 @@ export type ProjectionSummary = {
   startDate: string;
   endDate: string;
   initialBalanceCents: number;
+  /** Money available today, with everything already settled today. Independent of the period chosen. */
+  currentBalanceCents: number;
   finalProjectedBalanceCents: number;
   minimumProjectedBalanceCents: number;
   minimumProjectedBalanceDate: string;
@@ -103,6 +105,8 @@ export type ProjectionCalculationInput = {
   startDate: string;
   endDate: string;
   initialBalanceCents: number;
+  /** Defaults to `initialBalanceCents`, which is the same money before today's entries. */
+  currentBalanceCents?: number;
   minimumReserveCents: number;
   events: ProjectionEvent[];
 };

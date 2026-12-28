@@ -6,6 +6,7 @@ import {
 moneyInputToCents
 } from "@/lib/finance-ui";
 import { isValidDayOfMonth } from "@/lib/day-of-month";
+import { MAX_MATCH_AMOUNT_PERCENT, MAX_MATCH_DAY_WINDOW, readMatchTolerance } from "@/lib/recurring-matching";
 import { resetRecurringGeneration } from "@/lib/recurring-generation-session";
 import type { RecurringDialogOnSubmitContext } from "@/lib/interfaces/component-actions/recurring-dialog-on-submit";
 import type {
@@ -60,6 +61,14 @@ export async function RecurringDialogOnSubmit({ setFormError, template, setOpen,
       return;
     }
 
+    const tolerance = readMatchTolerance(formData);
+    if (!tolerance) {
+      const message = `Use de 0 a ${MAX_MATCH_AMOUNT_PERCENT}% de diferença de valor e de 0 a ${MAX_MATCH_DAY_WINDOW} dias, em números inteiros.`;
+      setFormError(message);
+      toast.error(message);
+      return;
+    }
+
     const payload = {
       accountId,
       categoryId,
@@ -70,6 +79,7 @@ export async function RecurringDialogOnSubmit({ setFormError, template, setOpen,
       startMonth: String(formData.get("startMonth") ?? ""),
       endMonth: String(formData.get("endMonth") ?? "") || undefined,
       name,
+      ...tolerance,
     };
 
     const result = template

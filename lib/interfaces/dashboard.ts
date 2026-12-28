@@ -4,6 +4,7 @@ import type { InvestmentOverview } from "@/lib/interfaces/investment-operations"
 import type { serializeTimestamps } from "@/lib/server/finance";
 import type { DashboardCardsData } from "@/lib/interfaces/dashboard-cards";
 import type { DashboardBillsData } from "@/lib/interfaces/dashboard-bills";
+import type { DashboardForecastData, VariableSpendingEstimate } from "@/lib/interfaces/dashboard-forecast";
 import type { DashboardHousingData } from "@/lib/interfaces/dashboard-housing";
 import type { ReactNode } from "react";
 
@@ -70,6 +71,7 @@ export type DashboardData = {
   cards: DashboardCardsData;
   bills: DashboardBillsData;
   housing: DashboardHousingData;
+  variableEstimate: VariableSpendingEstimate;
 };
 export type MetricCardProps = {
   label: string;
@@ -96,7 +98,7 @@ export type CategorySpendingChartsProps = {
   size?: "default" | "expanded";
 };
 export type DashboardActionsProps = { month: string };
-export type DashboardDetailsProps = Pick<DashboardData, "dashboard" | "cards" | "bills" | "housing" | "investmentOverview"> & { month: string };
+export type DashboardDetailsProps = Pick<DashboardData, "cards" | "bills" | "housing" | "investmentOverview" | "variableEstimate"> & Pick<DashboardForecastData, "forecast"> & { month: string };
 export type DashboardBalancesProps = { accounts: DashboardAccountBalance[] };
 export type DashboardPortfolioProps = Pick<DashboardData, "investmentOverview">;
 export type DashboardCategoryDistribution = ReturnType<typeof import("@/lib/dashboard-categories").buildDashboardCategoryDistribution>;

@@ -6,6 +6,9 @@ import type { PluggyLatestRun, PluggySyncRunStatus, PluggySyncRunView, PluggySyn
 import { pluggyDayOf } from "@/lib/pluggy-ui";
 import { pluggyRuntime } from "./config";
 
+/** Attention items kept on a run. */
+export const MAX_ATTENTION_ITEMS = 50;
+
 type RunRow = typeof pluggySyncRuns.$inferSelect;
 
 function runView(row: RunRow): PluggySyncRunView {
@@ -48,8 +51,18 @@ export async function getLatestPluggyRun(db: AppDb): Promise<PluggyLatestRun> {
   return { run: row ? runView(row) : null, running: pluggyRuntime().syncRunning };
 }
 
-/** A failed run imported nothing, so it does not count as the day's sync. */
+/** A failed run imported nothing, so it does not count as a sync. */
+function isCompleted(row: RunRow) {
+  return row.status === "success" || row.status === "partial";
+}
+
 export async function hasCompletedPluggyRunOn(db: AppDb, day: string) {
   const rows = await listPluggyRuns(db);
-  return rows.some((row) => (row.status === "success" || row.status === "partial") && pluggyDayOf(row.startedAt) === day);
+  return rows.some((row) => isCompleted(row) && pluggyDayOf(row.startedAt) === day);
+}
+
+/** The run whose attention list is still current: one that failed or was interrupted says nothing about the entries. */
+export async function getLatestCompletedPluggyRun(db: AppDb) {
+  const row = (await listPluggyRuns(db)).find(isCompleted);
+  return row ? runView(row) : null;
 }

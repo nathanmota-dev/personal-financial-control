@@ -12,12 +12,13 @@ import {
 } from "@/components/finance/recurring-actions";
 import { RecurringDialog } from "@/components/finance/recurring-dialog";
 import { RecurringOccurrenceStatus } from "@/components/finance/recurring-occurrence-status";
+import { RecurringPaidControl } from "@/components/finance/recurring-paid-control";
 import { Button } from "@/components/ui/button";
 import { formatBillDay } from "@/lib/dashboard-bills";
 import { effectiveDayInMonth } from "@/lib/day-of-month";
 import { formatMonthLabel, recurringStatusLabels } from "@/lib/finance-ui";
 import type { RecurringCardProps } from "@/lib/interfaces/recurring";
-import { isRecurringRecorded } from "@/lib/recurring-status";
+import { canMarkRecurringPaid, isRecurringMarkedPaid, isRecurringRecorded } from "@/lib/recurring-status";
 import { cn } from "@/lib/utils";
 
 const statusTones = { active: "success", paused: "warning", ended: "neutral" } as const;
@@ -25,6 +26,9 @@ const statusTones = { active: "success", paused: "warning", ended: "neutral" } a
 export function RecurringCard({ template, accounts, categories, month, occurrences }: RecurringCardProps) {
   const { formatCurrency } = useFinancialFormatter();
   const day = effectiveDayInMonth(month, template.dayOfMonth);
+  const isRecorded = isRecurringRecorded(occurrences, template.id, month);
+  const isMarked = isRecurringMarkedPaid(occurrences, template.id, month);
+  const accountType = accounts.find((account) => account.id === template.accountId)?.type;
   const inactive = template.status !== "active";
   return (
     <li
@@ -44,7 +48,8 @@ export function RecurringCard({ template, accounts, categories, month, occurrenc
           <span data-user-content>{template.account?.name ?? "—"}</span> · desde {formatMonthLabel(template.startMonth)}
           {template.endMonth ? ` até ${formatMonthLabel(template.endMonth)}` : ""}
         </p>
-        <RecurringOccurrenceStatus template={template} month={month} isRecorded={isRecurringRecorded(occurrences, template.id, month)} occurrence={occurrences.byTemplate[template.id]} />
+        <RecurringOccurrenceStatus template={template} month={month} isRecorded={isRecorded} isMarked={isMarked} occurrence={occurrences.byTemplate[template.id]} />
+        {isMarked || (!isRecorded && canMarkRecurringPaid(template, accountType, month)) ? <RecurringPaidControl template={template} month={month} isMarked={isMarked} /> : null}
       </div>
       <p className={cn("text-right text-[13px] font-semibold whitespace-nowrap tabular-nums text-content-strong md:order-4", inactive && "opacity-70")}>
         {formatCurrency(template.amountCents)}

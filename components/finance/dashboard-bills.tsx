@@ -1,26 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
-import { toast } from "sonner";
-
-import { markRecurringExpensePaidAction } from "@/app/actions/finance";
+import { useState } from "react";
 
 import { DashboardBillsDayTabs } from "@/components/finance/dashboard-bills-day-tabs";
 import { DashboardBillsList } from "@/components/finance/dashboard-bills-list";
 import { DashboardCardsMoney } from "@/components/finance/dashboard-cards-money";
 import { FinanceEmptyState } from "@/components/finance/empty-state";
+import { useBillPayment } from "@/hooks/finance/use-bill-payment";
 import { describeBillsDistance, formatBillDay, groupBillsByDay } from "@/lib/dashboard-bills";
 import type { DashboardBillsProps } from "@/lib/interfaces/dashboard-bills";
 
 export function DashboardBills({ data }: DashboardBillsProps) {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const { isPending, isPaid, pay } = useBillPayment();
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  // Paid bills leave the list at once; the refreshed data then stops sending them.
-  const [paidIds, setPaidIds] = useState<string[]>([]);
-  const bills = data.bills.filter((bill) => !paidIds.includes(bill.id));
+  const month = data.today.slice(0, 7);
+  const bills = data.bills.filter((bill) => !isPaid(bill.id, month));
   const days = groupBillsByDay(bills);
   const active = days.find((day) => day.dueDate === selectedDate) ?? days[0];
 
@@ -35,18 +30,6 @@ export function DashboardBills({ data }: DashboardBillsProps) {
     );
   }
 
-  const payBill = (id: string) => {
-    setPaidIds((current) => [...current, id]);
-    startTransition(async () => {
-      const result = await markRecurringExpensePaidAction(id, data.today.slice(0, 7));
-      if (!result.ok) {
-        setPaidIds((current) => current.filter((item) => item !== id));
-        toast.error(result.error.message);
-        return;
-      }
-      router.refresh();
-    });
-  };
   const totalCents = bills.reduce((sum, bill) => sum + bill.amountCents, 0);
   const paidCount = data.paidCount + data.bills.length - bills.length;
   return (
@@ -63,7 +46,7 @@ export function DashboardBills({ data }: DashboardBillsProps) {
       </div>
       <p className="mt-2 text-xs text-content">{`${describeBillsDistance(data.daysLeft)} · ${paidCount} de ${data.totalCount} pagas`}</p>
       <DashboardBillsDayTabs days={days} selected={active.dueDate} onSelect={setSelectedDate} />
-      <DashboardBillsList bills={active.bills} disabled={isPending} onPay={payBill} />
+      <DashboardBillsList bills={active.bills} disabled={isPending} onPay={(bill) => pay({ templateId: bill.id, month, description: bill.description })} />
     </section>
   );
 }

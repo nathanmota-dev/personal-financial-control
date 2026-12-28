@@ -1,5 +1,5 @@
 import { Card,CardContent,CardHeader } from "@/components/ui/card";
-import { LoadingPanel, LoadingRows } from "./primitives";
+import { LoadingBar, LoadingPanel, LoadingRows } from "./primitives";
 
 export function DashboardSkeleton() {
   return (
@@ -15,20 +15,26 @@ export function DashboardSkeleton() {
         </div>
       </header>
 
-      <div className="grid gap-[14px] sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <Card key={index} className="h-[154px] gap-0 rounded-[20px] border-border bg-card pt-[19px] pb-[28px] min-[100.0625rem]:h-[138px] min-[100.0625rem]:pb-5 min-[100.0625rem]:pt-4">
-            <CardContent className="space-y-3 px-[18px]">
-              <div className="flex items-center justify-between">
-                <div className="h-4 w-24 animate-pulse rounded-full bg-surface-elevated" />
-                <div className="size-4 animate-pulse rounded-full bg-brand/15" />
-              </div>
-              <div className="h-9 w-32 animate-pulse rounded-full bg-surface-elevated/90" />
-              <div className="h-3 w-full animate-pulse rounded-full bg-surface-raised" />
-            </CardContent>
-          </Card>
-        ))}
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,704fr)_minmax(0,390fr)]">
+        <div className="grid grid-rows-[auto_1fr] gap-6">
+          <LoadingPanel>
+            <LoadingBar className="h-4 w-28" />
+            <LoadingBar className="h-[52px] w-64" />
+            <LoadingRows count={1} columns={4} />
+            <div className="space-y-2 border-t border-border pt-4"><LoadingBar className="h-3 w-4/5" /><LoadingBar className="h-3 w-3/5" /><LoadingBar className="h-3 w-full" /></div>
+          </LoadingPanel>
+          <div className="grid gap-6 xl:grid-cols-[calc(329/704*100%)_minmax(0,1fr)]">
+            <LoadingPanel><LoadingBar className="h-10 w-40" /><LoadingBar className="h-[172px] w-full rounded-[14px]" /></LoadingPanel>
+            <LoadingPanel><LoadingBar className="h-10 w-40" /><LoadingRows count={3} columns={2} /></LoadingPanel>
+          </div>
+        </div>
+        <div className="grid grid-rows-[1fr_1fr] gap-6">
+          <LoadingPanel><LoadingBar className="h-10 w-40" /><LoadingRows count={4} columns={2} /></LoadingPanel>
+          <LoadingPanel><LoadingBar className="h-10 w-40" /><LoadingRows count={3} columns={2} /></LoadingPanel>
+        </div>
       </div>
+
+      <LoadingPanel><LoadingBar className="h-4 w-36" /><LoadingBar className="h-10 w-56" /><LoadingBar className="h-2.5 w-full" /><LoadingRows count={1} columns={5} /></LoadingPanel>
 
       <div className="grid gap-6 min-[100.0625rem]:gap-5 xl:grid-cols-[minmax(0,658fr)_minmax(0,436fr)]">
         <Card className="min-w-0 rounded-[20px] border-border bg-card xl:h-[704px] min-[100.0625rem]:h-[600px] min-[100.0625rem]:py-5">
@@ -82,13 +88,6 @@ export function DashboardSkeleton() {
               </div>
             </CardContent>
           </Card>
-        </div>
-      </div>
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,658fr)_minmax(0,436fr)]">
-        <LoadingPanel><LoadingRows count={5} columns={4} /></LoadingPanel>
-        <div className="grid content-start gap-6">
-          <LoadingPanel><LoadingRows count={3} columns={2} /></LoadingPanel>
-          <LoadingPanel><LoadingRows count={2} columns={2} /></LoadingPanel>
         </div>
       </div>
     </div>

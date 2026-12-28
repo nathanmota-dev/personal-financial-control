@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import type { AccountBankInfo, BankBalanceCheck } from "@/lib/interfaces/account-balance";
 import type { CategoryCatalogEntry, CategoryMarker } from "@/lib/interfaces/category-catalog";
 import type { AccountRow, CategoryRow } from "@/lib/interfaces/components/settings-view";
 import type { CardBrandId, DashboardCard } from "@/lib/interfaces/dashboard-cards";
@@ -20,9 +21,12 @@ export type SettingsAccountsPanelProps = {
   illustrationSrc: string;
   accounts: AccountRow[];
   allowedTypes: AccountRow["type"][];
+  bankInfo?: Record<string, AccountBankInfo>;
 };
 
-export type SettingsAccountRowProps = { account: AccountRow; allowedTypes: AccountRow["type"][] };
+export type SettingsAccountRowProps = { account: AccountRow; allowedTypes: AccountRow["type"][]; bank?: AccountBankInfo };
+
+export type SettingsAccountBankCheckProps = { check: BankBalanceCheck | null };
 
 export type SettingsCardsPanelProps = { cards: AccountRow[] };
 

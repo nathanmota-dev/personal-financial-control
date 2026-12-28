@@ -29,6 +29,8 @@ export function ProjectionFilters({
   const [isStartDatePickerOpen, setIsStartDatePickerOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const selectedAccountId = filters.accountId;
+  const hasSavings = accounts.some((account) => account.type === "savings");
+  const savingsDisabled = Boolean(selectedAccountId) || !hasSavings;
   const creditDisabled = Boolean(selectedAccountId) || creditAccounts.length === 0;
   const creditChecked = !creditDisabled && filters.includeCreditCard;
 
@@ -50,6 +52,13 @@ export function ProjectionFilters({
         <div>
           <p className="text-[10px] font-bold tracking-wider text-content uppercase">Entra no cálculo</p>
           <div className="mt-2 divide-y divide-border">
+            <ToggleFilter
+              label="Reserva"
+              description={selectedAccountId ? "Disponível apenas no consolidado" : hasSavings ? "Saldo das contas poupança" : "Nenhuma conta poupança"}
+              checked={!savingsDisabled && filters.includeSavings}
+              disabled={savingsDisabled}
+              onCheckedChange={(checked) => updateFilters({ includeSavings: checked })}
+            />
             <ToggleFilter
               label="Investimentos"
               description="Aportes previstos"

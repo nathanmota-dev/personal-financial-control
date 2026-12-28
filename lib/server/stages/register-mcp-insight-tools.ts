@@ -39,7 +39,7 @@ export function registerMcpInsightTools({ server, handler, database }: RegisterM
   }, handler(async ({ invoiceMonth, accountId }) => getCreditCardInvoiceDigests(invoiceMonth, accountId, await resolveDb())));
 
   server.registerTool("get_spending_capacity", {
-    description: "Answer \"can I still spend this month?\" / \"are my accounts full?\": the projected balance from today until the next income (status, lowest balance and date, available per day), the month's budget limits against what is committed with the categories over their limit, and the open card invoices. Numbers come from the projected balance, budget and invoice pages.",
+    description: "Answer \"can I still spend this month?\" / \"are my accounts full?\": the projected balance from today until the next income (status, lowest balance and date, available per day), the balance forecast for the end of the month (current balance plus income still to come, minus open fixed bills and open invoices; the savings reserve, investments and expected variable spending are not in it), the month's budget limits against what is committed with the categories over their limit, and what is still unpaid of the card invoices. Numbers come from the dashboard, projected balance, budget and invoice pages.",
     inputSchema: spendingCapacityInputSchema,
     annotations: readAnnotations,
   }, handler(async (input) => getSpendingCapacity(input, await resolveDb())));

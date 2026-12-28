@@ -125,6 +125,7 @@ function buildSummary(input: {
   startDate: string;
   endDate: string;
   initialBalanceCents: number;
+  currentBalanceCents: number;
   minimumReserveCents: number;
   daily: DailyProjection[];
   events: ProjectionEvent[];
@@ -148,12 +149,12 @@ function buildSummary(input: {
       : "safe";
   const alerts: ProjectionSummaryAlert[] = [];
 
-  if (input.initialBalanceCents < 0) {
+  if (input.currentBalanceCents < 0) {
     alerts.push({
       code: "CURRENT_BALANCE_NEGATIVE",
       message: "Current balance is already negative.",
       date: input.startDate,
-      amountCents: input.initialBalanceCents,
+      amountCents: input.currentBalanceCents,
     });
   }
 
@@ -186,6 +187,7 @@ function buildSummary(input: {
     startDate: input.startDate,
     endDate: input.endDate,
     initialBalanceCents: input.initialBalanceCents,
+    currentBalanceCents: input.currentBalanceCents,
     finalProjectedBalanceCents: finalDay.projectedBalanceCents,
     minimumProjectedBalanceCents: minimumDay.projectedBalanceCents,
     minimumProjectedBalanceDate: minimumDay.date,
@@ -197,6 +199,11 @@ function buildSummary(input: {
     status,
     alerts,
   };
+}
+
+/** Already in today's balance: a transfer or a posted entry dated up to `today`. Everything else is still expected. */
+export function isSettledEvent(event: ProjectionEvent, today: string) {
+  return event.date <= today && (event.source === "transfer" || event.metadata?.status === "posted");
 }
 
 export function calculateDailyProjection(
@@ -256,6 +263,7 @@ export function calculateDailyProjection(
       startDate: input.startDate,
       endDate: input.endDate,
       initialBalanceCents: input.initialBalanceCents,
+      currentBalanceCents: input.currentBalanceCents ?? input.initialBalanceCents,
       minimumReserveCents: input.minimumReserveCents,
       daily,
       events,
@@ -294,6 +302,7 @@ export function recalculateProjectionWithSimulations(
     startDate: projection.summary.startDate,
     endDate: projection.summary.endDate,
     initialBalanceCents: projection.summary.initialBalanceCents,
+    currentBalanceCents: projection.summary.currentBalanceCents,
     minimumReserveCents: projection.summary.minimumReserveCents,
     events: [
       ...baseEvents,
