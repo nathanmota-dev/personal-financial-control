@@ -19,7 +19,7 @@ export function DashboardBalanceForecastLegend({ incomeCents, segments }: Dashbo
             {segment.key === "free" ? `= ${segment.label}` : segment.label}
           </dt>
           <dd className="mt-1 text-[15px] font-semibold text-content-strong">
-            {segment.key === "free" ? null : "− "}
+            {segment.key === "free" ? null : segment.amountCents < 0 ? "+ " : "− "}
             {formatCurrency(segment.key === "free" ? segment.amountCents : Math.abs(segment.amountCents))}
             {segment.percent !== null && <span className="ml-1.5 text-[11px] font-normal text-content-subtle">{protect(`${segment.percent}%`)}</span>}
           </dd>

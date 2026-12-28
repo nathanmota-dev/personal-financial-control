@@ -16,11 +16,11 @@ import { extractErrorMessage } from "@/lib/finance-ui";
 import type { CategoryRuleFormProps } from "@/lib/interfaces/components/category-rules";
 import type { CategoryRuleMatchType } from "@/lib/interfaces/pluggy-category-rules";
 import { categoryRuleMatchLabels } from "@/lib/pluggy-ui";
-import { compatibleCategories } from "@/lib/utils/components/transaction-dialog";
+import { classifiedCategories } from "@/lib/utils/components/transaction-dialog";
 
 export function CategoryRuleForm({ rule, categories, onSaved }: CategoryRuleFormProps) {
   const router = useRouter();
-  const options = compatibleCategories(categories, rule.direction);
+  const options = classifiedCategories(categories, rule.direction);
   const [text, setText] = useState(rule.normalizedDescription);
   const [matchType, setMatchType] = useState(rule.matchType);
   const [categoryId, setCategoryId] = useState(options.some((category) => category.id === rule.categoryId) ? rule.categoryId : "");

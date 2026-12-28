@@ -120,7 +120,7 @@ async function saveBaselines({ context }: BankImportScope, baselines: Map<string
   }));
 }
 
-/** Lists what the bank changed or removed after importing it. Nothing is changed locally, because there is no history to undo from. */
+/** Lists what the bank changed or removed after importing it. Nothing is changed locally, because the user may have edited the entry. */
 export async function reportBankCorrections(scope: BankImportScope, reported: Map<string, BankReportedState>) {
   const { run, link } = scope;
   const candidates = [...reported].flatMap(([fingerprint, state]) => {

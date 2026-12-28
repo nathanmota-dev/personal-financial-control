@@ -23,15 +23,17 @@ import { Input } from "@/components/ui/input";
 import { MonthPickerField } from "@/components/ui/month-picker-field";
 import { SelectItem } from "@/components/ui/select";
 import { centsToMoneyInput } from "@/lib/finance-ui";
+import { submitInTransition } from "@/lib/submit-in-transition";
+import { withCurrentOption } from "@/lib/utils/account-choice";
 import type { TransferDialogDialog1Props } from "@/lib/interfaces/render/transaction-actions-transfer-dialog-dialog1";
 import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 
 export function TransferDialogDialog1({ open, setOpen, canTransfer, startTransition, onSubmit, accounts, month, isPending, transfer, trigger }: TransferDialogDialog1Props) {
-  const accountOptions = accounts.map((account) => (
+  const [fromOptions, toOptions] = [transfer?.fromAccount, transfer?.toAccount].map((current) => withCurrentOption(accounts, current).map((account) => (
     <SelectItem key={account.id} value={account.id}>
       <span data-user-content>{account.name}</span>
     </SelectItem>
-  ));
+  )));
   return (
 <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -47,15 +49,13 @@ export function TransferDialogDialog1({ open, setOpen, canTransfer, startTransit
         </DialogHeader>
         {canTransfer ? (
           <form
-            action={(formData) =>
-              startTransition(() => void onSubmit(formData))
-            }
+            onSubmit={submitInTransition(startTransition, onSubmit)}
             className="grid gap-4"
           >
             <div className="grid gap-4 md:grid-cols-2">
               <FinanceField label="Conta de origem">
                 <FormSelect name="fromAccountId" defaultValue={transfer?.fromAccountId ?? accounts[0]?.id}>
-                  {accountOptions}
+                  {fromOptions}
                 </FormSelect>
               </FinanceField>
               <FinanceField label="Conta de destino">
@@ -63,7 +63,7 @@ export function TransferDialogDialog1({ open, setOpen, canTransfer, startTransit
                   name="toAccountId"
                   defaultValue={transfer?.toAccountId ?? accounts[1]?.id ?? accounts[0]?.id}
                 >
-                  {accountOptions}
+                  {toOptions}
                 </FormSelect>
               </FinanceField>
               <FinanceField label="Valor (R$)">

@@ -22,4 +22,10 @@ describe("dashboard balance forecast", () => {
     renderUI(<DashboardBalanceForecast totals={{ ...totals, incomeCents: 0, netResultCents: -50000 }} />);
     expect(screen.queryByText(/da receita livre/)).toBeNull();
   });
+
+  it("adds a group whose refunds passed its expenses, instead of taking it away", () => {
+    renderUI(<DashboardBalanceForecast totals={{ ...totals, variableExpenseCents: -5000 }} />);
+    expect(screen.getByText("Gastos variáveis").closest("div")).toHaveTextContent(/\+ R\$\s50,00/);
+    expect(screen.getByText("Gastos fixos").closest("div")).toHaveTextContent(/− R\$\s3\.000,00/);
+  });
 });

@@ -15,7 +15,7 @@ export function CategoryScopeField({ descriptions, count = 1, value, onChange, d
   const isPlural = count > 1;
   const options: Array<{ value: CategoryScope; label: string; description: string }> = [
     { value: "single", label: isPlural ? "Só estes" : "Só este", description: "Não cria regra para os próximos." },
-    { value: "future", label: isPlural ? "Estes e os próximos" : "Este e os próximos", description: "Cria uma regra para a mesma descrição do banco." },
+    { value: "future", label: isPlural ? "Estes e os próximos" : "Este e os próximos", description: "Cria uma regra, que também vale para os pendentes com a mesma descrição." },
   ];
   return (
     <div className="space-y-2">

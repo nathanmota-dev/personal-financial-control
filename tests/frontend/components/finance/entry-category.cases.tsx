@@ -42,6 +42,25 @@ describe("category of an entry", () => {
     expect(await save()).toMatchObject({ categoryScope: "future" });
   });
 
+  it("keeps what was typed when the server refuses the change", async () => {
+    vi.mocked(updateTransactionAction).mockResolvedValueOnce({ ok: false, error: { code: "VALIDATION", message: "Recusado." } } as never);
+    const { user, dialog, save } = await edit(market);
+    const description = dialog.getByLabelText("Descrição");
+    await user.clear(description);
+    await user.type(description, "Texto novo");
+    await save();
+    expect(await dialog.findByText("Recusado.")).toBeVisible();
+    expect(description).toHaveValue("Texto novo");
+  });
+
+  it("offers no rule for the category that marks an entry as not classified", async () => {
+    const pending = { id: "pending", name: "A classificar", group: "variable_expense", isActive: true };
+    const { user } = renderUI(<TransactionDialog accounts={accounts} categories={[...categories as never[], pending as never]} month="2026-07" transaction={market as never} trigger={<button>Editar</button>} />);
+    await user.click(screen.getByRole("button", { name: "Editar" }));
+    await chooseOption(user, screen.getByLabelText("Categoria"), "A classificar");
+    expect(screen.queryByText("Aplicar a categoria a")).toBeNull();
+  });
+
   it("does not ask about an entry typed by hand", async () => {
     const { user, dialog, save } = await edit({ ...market, importFingerprint: null });
     await chooseOption(user, dialog.getByLabelText("Categoria"), "Lazer");

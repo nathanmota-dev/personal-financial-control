@@ -17,7 +17,7 @@ import { DIALOG_ILLUSTRATIONS } from "@/lib/dialog-illustrations";
 import { extractErrorMessage } from "@/lib/finance-ui";
 import type { CategoryScope } from "@/lib/interfaces/category-scope";
 import type { BulkCategoryDialogProps } from "@/lib/interfaces/transactions";
-import { compatibleCategories } from "@/lib/utils/components/transaction-dialog";
+import { classifiedCategories } from "@/lib/utils/components/transaction-dialog";
 
 export function BulkCategoryDialog({ transactions, categories, onSaved }: BulkCategoryDialogProps) {
   const router = useRouter();
@@ -69,7 +69,7 @@ export function BulkCategoryDialog({ transactions, categories, onSaved }: BulkCa
           <div className="space-y-2">
             <Label htmlFor="bulk-category" className="text-xs font-medium text-content">Nova categoria</Label>
             <FormSelect id="bulk-category" value={categoryId} onValueChange={setCategoryId} placeholder="Selecione uma categoria" disabled={isPending}>
-              {type ? compatibleCategories(categories, type).map((category) => <SelectItem key={category.id} value={category.id}><CategoryOptionLabel category={category} /></SelectItem>) : null}
+              {type ? classifiedCategories(categories, type).map((category) => <SelectItem key={category.id} value={category.id}><CategoryOptionLabel category={category} /></SelectItem>) : null}
             </FormSelect>
           </div>
         )}

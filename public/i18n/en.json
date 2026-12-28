@@ -2705,7 +2705,7 @@
         "This one and the next ones",
         "These and the next ones",
         "Creates no rule for the next ones.",
-        "Creates a rule for the same bank description.",
+        "Creates a rule, which also applies to the pending ones with the same description.",
         "The same person can receive or pay for different reasons, so a Pix or TED only becomes a rule if you choose it.",
         "Apply category",
         "Choose the category of the pending entries with the same description and decide if it also applies to the next ones.",
@@ -2819,6 +2819,7 @@
         "One of the entries no longer exists. Refresh the page and select again.",
         "A refund already counts in the expense category. Remove it from the selection.",
         "Linked recurrence",
+        "Reversal",
         "category rules",
         "change history"
       ]

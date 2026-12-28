@@ -14,7 +14,7 @@ export function registerMcpInsightTools({ server, handler, database }: RegisterM
   const resolveDb = async () => database ?? getFinanceDatabase();
 
   server.registerTool("get_spending_summary", {
-    description: "Answer questions such as \"how much did I spend on groceries?\": totals per category and per month for a range of competence months, counted like the reports page (card purchases in their invoice month, cancelled entries and card bill payments left out). Filter by type, categories, account, uncategorized or description text; includeEntries also returns the matching entries, largest first.",
+    description: "Answer questions such as \"how much did I spend on groceries?\": totals per category and per month for a range of competence months, counted like the reports page (card purchases in their invoice month, cancelled entries and card bill payments left out). Refunds lower the category they give back, so an expense total can be negative. An expense linked to a recurrence counts as fixed whatever its category group. Filter by type, categories, account, uncategorized or description text; includeEntries also returns the matching entries, largest first.",
     inputSchema: spendingSummaryInputSchema,
     annotations: readAnnotations,
   }, handler(async (input) => getSpendingSummary(input, await resolveDb())));

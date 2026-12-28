@@ -4,6 +4,7 @@ TransactionAccountOption,
 TransactionCategoryOption,
 TransactionRow
 } from "@/lib/interfaces/transactions";
+import { isPendingCategory } from "@/lib/pending-category";
 import { selectAccountId } from "@/lib/utils/account-choice";
 
 export const NO_CATEGORY_VALUE = "__no-category__";
@@ -23,6 +24,11 @@ export function compatibleCategories(
   return categories.filter((category) =>
     isTransactionCategoryCompatible(category.group, type),
   );
+}
+
+/** Leaves out the placeholder of entries not classified yet, which no rule or refund can point at. */
+export function classifiedCategories(categories: TransactionCategoryOption[], type: TransactionRow["type"]) {
+  return compatibleCategories(categories, type).filter((category) => !isPendingCategory(category));
 }
 
 export function categoryValue(

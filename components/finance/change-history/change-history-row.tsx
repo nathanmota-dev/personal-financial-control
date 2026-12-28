@@ -35,7 +35,7 @@ export function ChangeHistoryRow({ change }: ChangeHistoryRowProps) {
       </div>
       <div className="flex w-full shrink-0 flex-wrap items-center gap-2 pl-[52px] sm:w-auto sm:flex-col sm:items-end sm:pl-0">
         <span className="flex gap-1.5">
-          {change.isUndo ? <ToneChip tone="brand" icon={<Undo2 aria-hidden="true" />}>Desfazer</ToneChip> : null}
+          {change.isUndo ? <ToneChip tone="brand" icon={<Undo2 aria-hidden="true" />}>Reversão</ToneChip> : null}
           <ToneChip>{changeOriginLabels[change.origin]}</ToneChip>
         </span>
         {change.refusal ? <p className="max-w-[230px] text-xs text-content-muted sm:text-right">{undoRefusalLabels[change.refusal]}</p> : (

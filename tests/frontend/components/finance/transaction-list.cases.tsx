@@ -129,6 +129,16 @@ describe("rows", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
+  it("keeps an archived account in the transfer, so saving never moves it to another one", async () => {
+    const transfer = { ...fixtures.transfers[0], toAccountId: "archived", toAccount: { id: "archived", name: "Conta antiga" } };
+    const { user } = view({ filters: { month: "2026-07", section: "transfers" }, transfers: [transfer] as never });
+    await user.click(screen.getByRole("button", { name: "Editar transferência" }));
+    const dialog = within(screen.getByRole("dialog", { name: "Editar transferência" }));
+    expect(dialog.getByLabelText("Conta de destino")).toHaveTextContent("Conta antiga");
+    await user.click(dialog.getByRole("button", { name: "Salvar alterações" }));
+    await waitFor(() => expect(updateTransferAction).toHaveBeenCalledWith(expect.objectContaining({ toAccountId: "archived" })));
+  });
+
   it("edits and deletes a transfer", async () => {
     const [transfer] = fixtures.transfers;
     const { user } = view({ filters: { month: "2026-07", section: "transfers" }, transfers: [transfer] as never });

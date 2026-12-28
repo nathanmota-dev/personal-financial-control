@@ -2705,7 +2705,7 @@
         "Este e os próximos",
         "Estes e os próximos",
         "Não cria regra para os próximos.",
-        "Cria uma regra para a mesma descrição do banco.",
+        "Cria uma regra, que também vale para os pendentes com a mesma descrição.",
         "A mesma pessoa pode receber ou pagar por motivos diferentes, então Pix e TED só viram regra se você escolher.",
         "Aplicar categoria",
         "Escolha a categoria dos lançamentos pendentes com a mesma descrição e decida se ela também vale para os próximos.",
@@ -2819,6 +2819,7 @@
         "Um dos lançamentos não existe mais. Atualize a página e selecione de novo.",
         "Um estorno já conta na categoria do gasto. Tire-o da seleção.",
         "Recorrência vinculada",
+        "Reversão",
         "regras de categoria",
         "histórico de alterações"
       ]

@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label";
 import { SelectItem } from "@/components/ui/select";
 import { defaultCategoryScope, isBankImported } from "@/lib/category-scope";
 import type { TransactionCategoryFieldsProps } from "@/lib/interfaces/transactions";
-import { compatibleCategories, labelClassName, NO_CATEGORY_VALUE, NOT_A_REFUND_VALUE, selectClassName } from "@/lib/utils/components/transaction-dialog";
+import { withCurrentOption } from "@/lib/utils/account-choice";
+import { classifiedCategories, labelClassName, NOT_A_REFUND_VALUE, selectClassName } from "@/lib/utils/components/transaction-dialog";
 
 /** What the entry counts as: its category, if an income is a refund, and if the choice becomes a rule. */
 export function TransactionCategoryFields({ transaction, categories, selectedType, ...categoryProps }: TransactionCategoryFieldsProps) {
@@ -19,8 +20,8 @@ export function TransactionCategoryFields({ transaction, categories, selectedTyp
   const [scope, setScope] = useState(() => defaultCategoryScope([transaction?.description ?? ""]));
   const isIncome = selectedType === "income";
   const isRefund = isIncome && refundCategoryId !== NOT_A_REFUND_VALUE;
-  const isNewCategory = selectedCategoryId !== NO_CATEGORY_VALUE && selectedCategoryId !== transaction?.categoryId;
-  const asksScope = transaction && isBankImported(transaction.importFingerprint) && (isIncome || selectedType === "expense") && isNewCategory && !isRefund;
+  const canBeRule = (isIncome || selectedType === "expense") && classifiedCategories(categories, selectedType).some((category) => category.id === selectedCategoryId);
+  const asksScope = transaction && isBankImported(transaction.importFingerprint) && canBeRule && selectedCategoryId !== transaction.categoryId && !isRefund;
   return (
     <>
       {isRefund ? <input type="hidden" name="categoryId" value={selectedCategoryId} /> : <TransactionDialogDiv3 {...categoryProps} />}
@@ -29,7 +30,7 @@ export function TransactionCategoryFields({ transaction, categories, selectedTyp
           <Label htmlFor={`${formId}-refund`} className={labelClassName}>Estorno</Label>
           <FormSelect id={`${formId}-refund`} name="refundCategoryId" value={refundCategoryId} onValueChange={setRefundCategoryId} className={selectClassName}>
             <SelectItem value={NOT_A_REFUND_VALUE}>Não é estorno</SelectItem>
-            {compatibleCategories(categories, "expense").map((category) => (
+            {withCurrentOption(classifiedCategories(categories, "expense"), transaction?.refundCategory).map((category) => (
               <SelectItem key={category.id} value={category.id}><CategoryOptionLabel category={category} /></SelectItem>
             ))}
           </FormSelect>

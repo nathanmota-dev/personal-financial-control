@@ -17,6 +17,7 @@ DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { submitInTransition } from "@/lib/submit-in-transition";
 import type { TransactionDialogDialog7Props } from "@/lib/interfaces/render/transaction-dialog-transaction-dialog-dialog7";
 import { labelClassName } from "@/lib/utils/components/transaction-dialog";
 import { Plus } from "lucide-react";
@@ -47,9 +48,7 @@ export function TransactionDialogDialog7({ open, handleOpenChange, trigger, tran
           {accounts.length ? (
             <form
               key={`${transaction?.id ?? "new"}-${open}`}
-              action={(formData) =>
-                startTransition(() => void onSubmit(formData))
-              }
+              onSubmit={submitInTransition(startTransition, onSubmit)}
               className="grid gap-5"
             >
               <TransactionDialogDiv6 formId={formId} categories={categories} selectedType={selectedType} handleTypeChange={handleTypeChange} transaction={transaction} isManualExpense={isManualExpense} fundingSource={fundingSource} setFundingSource={setFundingSource} isInvestmentExpense={isInvestmentExpense} selectedAccountId={selectedAccountId} setSelectedAccountId={setSelectedAccountId} filteredAccounts={filteredAccounts} selectedCategoryId={selectedCategoryId} setSelectedCategoryId={setSelectedCategoryId} categoryRequired={categoryRequired} filteredCategories={filteredCategories} transactionDate={transactionDate} setTransactionDate={setTransactionDate} competenceMonth={competenceMonth} setCompetenceMonth={setCompetenceMonth} />

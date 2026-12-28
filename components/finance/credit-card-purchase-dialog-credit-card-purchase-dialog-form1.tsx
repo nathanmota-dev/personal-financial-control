@@ -11,15 +11,14 @@ DialogFooter
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { submitInTransition } from "@/lib/submit-in-transition";
 import type { CreditCardPurchaseDialogForm1Props } from "@/lib/interfaces/render/credit-card-purchase-dialog-credit-card-purchase-dialog-form1";
 import { centsToInputValue } from "@/lib/utils/components/credit-card-purchase-dialog";
 
 export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defaultCategoryId, categories, purchaseDateFieldId, purchaseDate, setPurchaseDate, charge, isPending, isEditing }: CreditCardPurchaseDialogForm1Props) {
   return (
 <form
-            action={(formData) =>
-              startTransition(() => void onSubmit(formData))
-            }
+            onSubmit={submitInTransition(startTransition, onSubmit)}
             className="grid gap-4"
           >
             <div className="grid gap-4 md:grid-cols-2">
