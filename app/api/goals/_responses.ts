@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
 import { DomainError } from "@/lib/server/errors";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 
 export function revalidateGoalViews() {
   [
@@ -63,13 +64,20 @@ export function goalApiError(
     );
   }
 
+  if (error instanceof SyntaxError) {
+    return NextResponse.json(
+      { ok: false, error: { code: fallback.invalidCode, message: fallback.invalidMessage } },
+      { status: 400 }
+    );
+  }
+
+  logUnexpectedError(fallback.code, error);
   return NextResponse.json(
     {
       ok: false,
       error: {
         code: fallback.code,
-        message:
-          error instanceof Error && error.message ? error.message : fallback.message,
+        message: fallback.message,
       },
     },
     { status: 500 }

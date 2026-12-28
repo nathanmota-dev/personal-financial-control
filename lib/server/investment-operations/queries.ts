@@ -11,7 +11,8 @@ investmentQuotes
 import { getServerEnv } from "@/lib/env";
 import type { InvestmentQuoteRefreshResult,MarketDataProvider } from "@/lib/interfaces/market-data";
 import { BrapiMarketDataProvider } from "@/lib/server/brapi";
-import { invariant } from "@/lib/server/errors";
+import { DomainError,invariant } from "@/lib/server/errors";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 import { currentTimestamp,serializeTimestamps } from "@/lib/server/finance";
 import { deductReserveFromClasses } from "@/lib/bank-reserve";
 import { getInvestmentProjection,listPendingReserveWithdrawals,listReserveDestinations } from "@/lib/server/investments";
@@ -121,7 +122,8 @@ export async function refreshInvestmentQuotes(options: { provider?: MarketDataPr
       items.push({ holdingId: holding.id, symbol, status: "updated" });
     } catch (error) {
       if (latest) await db.update(investmentQuotes).set({ isStale: true, updatedAt: currentTimestamp() }).where(eq(investmentQuotes.id, latest.id));
-      items.push({ holdingId: holding.id, symbol, status: "failed", message: error instanceof Error ? error.message : "Falha desconhecida." });
+      if (!(error instanceof DomainError)) logUnexpectedError("investment-quotes", error);
+      items.push({ holdingId: holding.id, symbol, status: "failed", message: error instanceof DomainError ? error.message : "Não foi possível atualizar a cotação." });
     }
   }
   return { updated: items.filter((item) => item.status === "updated").length, skippedByCooldown: items.filter((item) => item.status === "cooldown").length, failed: items.filter((item) => item.status === "failed").length, refreshedAt: now.toISOString(), snapshotDate: items.some((item) => item.status === "updated") ? getFinanceToday() : null, items };

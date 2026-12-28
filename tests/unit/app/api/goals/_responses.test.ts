@@ -40,13 +40,15 @@ it("preserves domain and validation details and chooses safe fallbacks", async (
     message: "invalid",
     issues: [],
   });
-  for (const [error, message] of [
-    [new Error("offline"), "offline"],
-    [new Error(""), "fallback"],
-    ["unknown", "fallback"],
-  ]) {
+  const malformed = goalApiError(new SyntaxError("Unexpected token R in R$ 10"), fallback);
+  expect(malformed.status).toBe(400);
+  expect((await malformed.json()).error).toEqual({ code: "INVALID", message: "invalid" });
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+  for (const error of [new Error("offline"), new Error(""), "unknown"]) {
     const response = goalApiError(error, fallback);
     expect(response.status).toBe(500);
-    expect((await response.json()).error.message).toBe(message);
+    expect((await response.json()).error.message).toBe("fallback");
   }
+  expect(log).toHaveBeenCalledTimes(3);
+  log.mockRestore();
 });

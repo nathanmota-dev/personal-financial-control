@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
 import { DomainError } from "@/lib/server/errors";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 
 export function creditCardApiError(error: unknown, fallbackMessage: string) {
   if (error instanceof DomainError) {
@@ -24,6 +25,7 @@ export function creditCardApiError(error: unknown, fallbackMessage: string) {
     );
   }
 
+  logUnexpectedError("credit-card", error);
   return NextResponse.json(
     { ok: false, error: { code: "CREDIT_CARD_API_ERROR", message: fallbackMessage } },
     { status: 500 }

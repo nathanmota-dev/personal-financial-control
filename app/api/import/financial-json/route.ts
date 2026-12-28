@@ -1,8 +1,8 @@
-import { databaseErrorResponse } from "@/lib/server/database-error-response";
 import { apiGuard } from "@/lib/auth/server";
 import { flattenPayload,importPayloadSchema } from "@/lib/server/financial-json";
 import { privateRoute,rejectRouteMethod } from "@/lib/server/route-response";
 import { importFinancialRows } from "@/lib/server/stages/import-financial-rows";
+import { textErrorResponse } from "@/lib/server/text-error-response";
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
@@ -58,15 +58,7 @@ async function handlePOST(request: Request) {
       skippedTransactions,
     });
   } catch (error) {
-    const databaseFailure = databaseErrorResponse(error);
-    if (databaseFailure) return databaseFailure;
-    return NextResponse.json(
-      {
-        ok: false,
-        error: error instanceof Error ? error.message : "Unknown import error",
-      },
-      { status: 400 }
-    );
+    return textErrorResponse(error, "import", "Unknown import error");
   }
 }
 
