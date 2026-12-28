@@ -71,6 +71,14 @@ describe("page policy", () => {
   });
 });
 
+it("keeps Zod from probing eval in the browser, which the policy would report", async () => {
+  await import("@/instrumentation-client");
+  const { z } = await import("zod");
+  expect(z.config().jitless).toBe(true);
+  expect(z.object({ a: z.number() }).parse({ a: 1 })).toEqual({ a: 1 });
+  z.config({ jitless: undefined });
+});
+
 describe("proxy", () => {
   it("gives a page a fresh nonce and hands the same policy to the render", async () => {
     const [first, second] = [await get("/login"), await get("/login", { "x-nonce": "forged", "content-security-policy": "script-src *" })];

@@ -12,8 +12,11 @@ export function createNonce() {
   return Buffer.from(crypto.randomUUID()).toString("base64");
 }
 
-/** The project's sign-in domain, which the SDK opens in a hidden frame. Anything but a plain host is ignored. */
-export function firebaseAuthOrigin(domain = process.env["NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN"]): string | null {
+/**
+ * The project's sign-in domain, which the SDK opens in a hidden frame. Anything but a plain host is ignored.
+ * The build fixes this value, here and in the browser bundle, so the policy always matches what the page opens.
+ */
+export function firebaseAuthOrigin(domain = process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN): string | null {
   const host = domain?.trim().toLowerCase();
   return host && /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?$/.test(host) ? `https://${host}` : null;
 }

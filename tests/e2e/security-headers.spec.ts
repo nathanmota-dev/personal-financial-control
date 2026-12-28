@@ -1,8 +1,11 @@
-import type { Page } from "@playwright/test";
+import { test as base, type Page } from "@playwright/test";
 
 import { test, expect } from "./helpers/fixture";
 import { loginWithPin } from "./helpers/local-auth";
 import { startFinanceServer } from "./helpers/server";
+
+// Demo mode has no login, so refusals need an authenticated server.
+const authenticated = base.extend({ locale: "pt-BR" });
 
 const routes = [
   "/dashboard", "/transactions", "/credit-card", "/recurring", "/projected-balance", "/predictability", "/budgets", "/reports", "/goals", "/housing",
@@ -68,7 +71,7 @@ test("API, files and redirects carry the headers and load nothing", async ({ req
   }
 });
 
-test("refusals, login redirects and the locked app are protected too", async ({ page, context }) => {
+authenticated("refusals, login redirects and the locked app are protected too", async ({ page, context }) => {
   test.setTimeout(120_000);
   const server = await startFinanceServer(true);
   try {
@@ -81,7 +84,7 @@ test("refusals, login redirects and the locked app are protected too", async ({ 
     expect(refused.headers()).toMatchObject(common);
     const violations = await recordViolations(page);
     const login = (await page.goto(`${server.url}/login`))!;
-    expect(login.headers()["content-security-policy"]).toContain("frame-src https://test.firebaseapp.com");
+    expect(login.headers()["content-security-policy"]).toContain("script-src 'self' 'nonce-");
     await loginWithPin(context, server.url);
     await page.goto(`${server.url}/settings`);
     await expect(page.getByRole("dialog")).toBeVisible();
