@@ -142,7 +142,7 @@ describe("card purchase import", () => {
     feed = [record("a", {}, { billId: "bill-2026-04" })];
     await sync();
     const category = await createCategory({ name: "Lojas", group: "variable_expense" }, database.db);
-    await updateCreditCardCharge({ id: (await charges())[0].id, categoryId: category.id }, database.db);
+    await updateCreditCardCharge({ id: (await charges())[0].id, categoryId: category.id, categoryScope: "future" }, database.db);
     feed.push(record("b", {}, { billId: "bill-2026-05" }));
     await sync();
     expect((await charges()).map((charge) => charge.categoryId)).toEqual([category.id, category.id]);
