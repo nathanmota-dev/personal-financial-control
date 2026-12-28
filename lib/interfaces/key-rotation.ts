@@ -1,6 +1,7 @@
 import type { Client, ResultSet } from "@libsql/client";
 import type { BaseSQLiteDatabase, SQLiteColumn, SQLiteTable } from "drizzle-orm/sqlite-core";
 
+import type { Predicate } from "@/lib/db/content-query";
 import type { EncryptedColumn } from "./encryption";
 
 /** The Drizzle connection below the content adapter, or one of its transactions. */
@@ -23,7 +24,8 @@ export type RotationTable = {
   table: SQLiteTable;
   primaryKey: string;
   columns: RotationColumn[];
-  uniqueIndexes: { name: string; properties: string[] }[];
+  /** `condition` is the one of a partial index, which only compares the rows that meet it. */
+  uniqueIndexes: { name: string; properties: string[]; condition?: Predicate }[];
 };
 
 /** Names the place, never the value. */
@@ -35,8 +37,8 @@ export type RotationRow = {
   stored: Record<string, string | null>;
   /** The columns to rewrite with the current key. Empty when the row is up to date. */
   changes: Record<string, string>;
-  /** The indexes that the row has with the current key, by property name. */
-  indexes: Record<string, unknown>;
+  /** The values of the row and the indexes that it has with the current key, by property name. */
+  values: Record<string, unknown>;
   problems: RotationProblem[];
 };
 

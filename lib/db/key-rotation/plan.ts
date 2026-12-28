@@ -1,3 +1,4 @@
+import { parsePredicate } from "@/lib/db/content-query";
 import { encryptedColumn } from "@/lib/db/encrypted-content";
 import * as schema from "@/lib/db/schema";
 import type { RotationTable } from "@/lib/interfaces/key-rotation";
@@ -22,6 +23,7 @@ function rotationTable(table: SQLiteTable): RotationTable | undefined {
   const uniqueIndexes = getTableConfig(table).indexes.filter((index) => index.config.unique).map((index) => ({
     name: index.config.name,
     properties: index.config.columns.map((column) => column instanceof Column ? property.get(column.name)! : ""),
+    condition: parsePredicate(index.config.where),
   })).filter((index) => index.properties.every(Boolean));
   return { name, table, primaryKey, columns, uniqueIndexes };
 }

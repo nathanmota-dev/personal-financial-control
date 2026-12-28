@@ -1,15 +1,18 @@
 import { createClient, type Client } from "@libsql/client";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import { sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { readFile } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { decryptContent, encryptContent } from "@/lib/crypto/content";
+import { contentIndex, decryptContent, encryptContent } from "@/lib/crypto/content";
 import { encryptionKeyId } from "@/lib/crypto/keys";
+import { encryptedText } from "@/lib/db/encrypted-content";
 import inventory from "@/lib/db/encryption-inventory.json";
 import { runKeyRotation } from "@/lib/db/key-rotation/cli";
 import { reserveLocalFile } from "@/lib/db/key-rotation/database";
+import { inspectDatabase } from "@/lib/db/key-rotation/inspect";
 import { buildRotationPlan } from "@/lib/db/key-rotation/plan";
-import { accounts, categories, investmentHoldings, pluggyCategoryRules, pluggyImportLedger, transactions } from "@/lib/db/schema";
+import { accounts, categories, investmentHoldings, monthlyBudgets, pluggyImportLedger, transactions } from "@/lib/db/schema";
 import type { RotationKeys } from "@/lib/interfaces/key-rotation";
 import { getAccountById, listAccounts } from "@/lib/server/accounts";
 import { createTestDatabase } from "@/tests/helpers/database";
@@ -66,11 +69,28 @@ describe("key rotation plan", () => {
     const { rows } = await fixture.db.$client.execute("SELECT t.name AS t, c.name AS c FROM sqlite_master t JOIN pragma_table_info(t.name) c WHERE t.type = 'table' AND c.name LIKE '%\\_hash' ESCAPE '\\' AND t.name != 'authorized_users'");
     expect(plan.flatMap((table) => table.columns.filter((column) => column.isIndex).map((column) => `${table.name}.${column.name}`)).sort()).toEqual(rows.map((row) => `${row.t}.${row.c}`).sort());
   });
-  it("refuses a table whose hashes it cannot explain", async () => {
-    const { sqliteTable, text } = await import("drizzle-orm/sqlite-core");
-    const { encryptedText } = await import("@/lib/db/encrypted-content");
+  it("refuses a table whose hashes it cannot explain", () => {
     expect(() => buildRotationPlan([sqliteTable("tokens", { id: text("id").primaryKey(), valueHash: text("value_hash") })])).toThrow("tokens");
     expect(() => buildRotationPlan([sqliteTable("notes", { value: encryptedText("value", "notes.value") })])).toThrow("primary key");
+  });
+});
+
+describe("duplicates under a partial unique index", () => {
+  it("compares only the rows that the index covers", async () => {
+    const rules = sqliteTable("rules", { id: text("id").primaryKey(), name: encryptedText("name", "rules.name").notNull(), nameHash: text("name_hash"), kind: encryptedText("kind", "rules.kind") },
+      (table) => [uniqueIndex("rules_exact_unique").on(table.nameHash).where(sql`${table.kind} IS NULL`)]);
+    const client = createClient({ url: "file::memory:" });
+    await client.execute("CREATE TABLE rules (id TEXT PRIMARY KEY, name TEXT, name_hash TEXT, kind TEXT)");
+    const add = (id: string, key: Buffer, kind: string | null) => client.execute({ sql: "INSERT INTO rules VALUES (?, ?, ?, ?)", args: [
+      id, encryptContent("Market", "rules.name", "text", key), contentIndex(["Market"], "rules.name", key), kind && encryptContent(kind, "rules.kind", "text", key),
+    ] });
+    await add("1", oldKey, null);
+    await add("2", oldKey, "contains");
+    const inspect = () => inspectDatabase(client, buildRotationPlan([rules]), { current: newKey, previous: oldKey });
+    expect((await inspect()).problems).toEqual([]);
+    await add("3", newKey, null);
+    expect((await inspect()).problems).toEqual([{ table: "rules", column: "rules_exact_unique", rowId: "3", reason: "Another row has the same unique value." }]);
+    client.close();
   });
 });
 
@@ -235,11 +255,11 @@ describe("the app with both keys configured", () => {
     const entry = { fingerprint: "fingerprint 0 ção 日本", outcome: "created" as const, lastSeenAt: new Date() };
     await fixture.db.insert(pluggyImportLedger).values(entry).onConflictDoNothing({ target: pluggyImportLedger.fingerprint });
     expect(await fixture.db.query.pluggyImportLedger.findMany()).toHaveLength(3);
-    await fixture.db.insert(pluggyCategoryRules).values({ normalizedDescription: "normalized_description 0 ção 日本", direction: "direction 0 ção 日本" as never, categoryId: "categories-1" })
-      .onConflictDoUpdate({ target: [pluggyCategoryRules.normalizedDescription, pluggyCategoryRules.direction], set: { categoryId: "categories-1" } });
-    const rules = await fixture.db.query.pluggyCategoryRules.findMany();
-    expect(rules).toHaveLength(3);
-    expect(rules.find((rule) => rule.id === "pluggy_category_rules-0")?.categoryId).toBe("categories-1");
+    await fixture.db.insert(monthlyBudgets).values({ categoryId: "categories-0", competenceMonth: "competence_month 0 ção 日本", amountCents: 777 })
+      .onConflictDoUpdate({ target: [monthlyBudgets.categoryId, monthlyBudgets.competenceMonth], set: { amountCents: 777 } });
+    const budgets = await fixture.db.query.monthlyBudgets.findMany();
+    expect(budgets).toHaveLength(3);
+    expect(budgets.find((budget) => budget.id === "monthly_budgets-0")?.amountCents).toBe(777);
     await run(true);
   });
 });
