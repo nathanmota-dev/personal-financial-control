@@ -4,7 +4,7 @@ import {
 categories,
 transactionFundingLinks
 } from "@/lib/db/schema";
-import { categoryScopes } from "@/lib/category-scope";
+import { scopedUpdateFields } from "@/lib/server/scoped-update-fields";
 import { isPendingCategory } from "@/lib/pending-category";
 import { invariant } from "@/lib/server/errors";
 import { investmentReductionSelectionSchema } from "@/lib/server/investment-reconciliation";
@@ -37,11 +37,7 @@ export const transactionSchema = z.object({
   sources: z.array(investmentReductionSelectionSchema).optional(),
 });
 
-export const updateTransactionSchema = transactionSchema.partial().extend({
-  id: z.string().uuid(),
-  /** Whether a new category is only for this entry or also for the next ones the bank sends. Absent means only this one. */
-  categoryScope: z.enum(categoryScopes).optional(),
-});
+export const updateTransactionSchema = transactionSchema.partial().extend(scopedUpdateFields);
 
 export type TransactionValues = z.infer<typeof transactionSchema>;
 
@@ -94,6 +90,18 @@ export async function findInvestmentFundingCategory(database: TransactionDb) {
   );
 
   return category;
+}
+
+/** What a create and an update write the same way. */
+export function transactionColumns(values: TransactionValues) {
+  const { accountId, type, status, amountCents, transactionDate, competenceMonth, description } = values;
+  return {
+    accountId, type, status, amountCents, transactionDate, competenceMonth, description,
+    categoryId: values.categoryId ?? null,
+    refundCategoryId: values.refundCategoryId ?? null,
+    notes: values.notes ?? null,
+    recurringTemplateId: values.recurringTemplateId ?? null,
+  };
 }
 
 /** A refund lowers what was spent in a category, so it needs a real expense category to lower. */

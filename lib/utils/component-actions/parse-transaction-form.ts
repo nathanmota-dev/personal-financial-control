@@ -1,8 +1,8 @@
+import { chosenCategoryScope } from "@/lib/category-scope";
 import {
 moneyInputToCents
 } from "@/lib/finance-ui";
 import type { TransactionDialogOnSubmitContext } from "@/lib/interfaces/component-actions/transaction-dialog-on-submit";
-import type { CategoryScope } from "@/lib/interfaces/category-scope";
 import type { TransactionFundingSource } from "@/lib/interfaces/transaction-funding";
 import type {
 TransactionMutationPayload
@@ -59,7 +59,6 @@ if (investmentType(type) && !categoryId) {
       return;
     }
 const refundCategoryId = formData.get("refundCategoryId");
-const categoryScope = formData.get("categoryScope");
 const payload: TransactionMutationPayload = {
       accountId,
       categoryId,
@@ -76,7 +75,7 @@ const payload: TransactionMutationPayload = {
           : "account",
       // Only an income shows this field, and only a bank entry with a new category asks for the scope.
       ...(refundCategoryId ? { refundCategoryId: refundCategoryId === NOT_A_REFUND_VALUE ? null : String(refundCategoryId) } : {}),
-      ...(categoryScope ? { categoryScope: categoryScope as CategoryScope } : {}),
+      ...chosenCategoryScope(formData),
     };
 return payload;
 }

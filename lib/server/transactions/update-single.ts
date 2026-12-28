@@ -18,7 +18,7 @@ import { z } from "zod";
 import { applyReductionIfEffective } from "./creation";
 import { isEffectiveInvestmentWithdrawal } from "./mutations";
 import { getTransactionById } from "./queries";
-import { TransactionDbTransaction,TransactionLinkRow,TransactionValues,investmentCheckpointFlag,isImportedInvestmentMovement,updateTransactionSchema,validateTransactionDependencies } from "./validation";
+import { TransactionDbTransaction,TransactionLinkRow,TransactionValues,investmentCheckpointFlag,isImportedInvestmentMovement,transactionColumns,updateTransactionSchema,validateTransactionDependencies } from "./validation";
 
 /** Changing the type of a refund drops the mark. Sending a mark with a type that cannot hold it is refused later. */
 function resolvedRefundCategory(existing: typeof transactions.$inferSelect, rawValues: Omit<z.infer<typeof updateTransactionSchema>, "id">) {
@@ -102,17 +102,7 @@ export async function updateSingleTransactionInTransaction(
   const [updated] = await database
     .update(transactions)
     .set({
-      accountId: values.accountId,
-      categoryId: values.categoryId ?? null,
-      refundCategoryId: values.refundCategoryId ?? null,
-      type: values.type,
-      status: values.status,
-      amountCents: values.amountCents,
-      transactionDate: values.transactionDate,
-      competenceMonth: values.competenceMonth,
-      description: values.description,
-      notes: values.notes ?? null,
-      recurringTemplateId: values.recurringTemplateId ?? null,
+      ...transactionColumns(values),
       isIncludedInInvestmentCheckpoint,
       updatedAt: currentTimestamp(),
     })

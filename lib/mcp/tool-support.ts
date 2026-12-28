@@ -79,6 +79,12 @@ export async function requireCommonTransaction(id: string, database?: AppDb) {
 export const categoryScopeField = z.enum(categoryScopes).optional()
   .describe("single (default) changes only these records; future also creates or updates the rule for the next bank entries with the same description.");
 
+/** The scope says how far a new category goes, so alone it changes nothing. */
+export const changesSomething = (values: object) =>
+  Object.entries(values).some(([key, value]) => key !== "id" && key !== "categoryScope" && value !== undefined);
+
+export const nothingChanged = { message: "At least one field must be changed." };
+
 export const transactionFields = {
   accountId: z.string().uuid(),
   categoryId: z.string().uuid().nullable().optional(),

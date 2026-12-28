@@ -10,6 +10,12 @@ export function isPersonTransfer(description: string) {
   return PERSON_TRANSFER.test(description.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase());
 }
 
+/** The form only has the field when it asked the question. */
+export function chosenCategoryScope(formData: FormData): { categoryScope?: CategoryScope } {
+  const categoryScope = formData.get("categoryScope");
+  return categoryScope ? { categoryScope: categoryScope as CategoryScope } : {};
+}
+
 export function isBankImported(importFingerprint: string | null | undefined) {
   return Boolean(importFingerprint?.startsWith("pluggy:"));
 }
