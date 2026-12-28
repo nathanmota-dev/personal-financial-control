@@ -37,6 +37,10 @@
     "fieldsLabel": "Identificação"
   },
   "ui": {
+    "aiSettings": {
+      "description": "Sugere categorias para os lançamentos pendentes do Open Finance. Vão só as descrições e as suas categorias, nunca valores, datas ou contas. Nomes de pessoas em transferências são ocultados, exceto com o Ollama nesta máquina.",
+      "serverUrlHint": "Onde o Ollama está rodando. Os dados só ficam nesta máquina se a URL for dela e o modelo não for da nuvem."
+    },
     "common": {
       "loading": "Carregando",
       "loadingFinance": "Carregando acesso ao Finance.",

@@ -291,12 +291,15 @@ Depois de sincronizar o Open Finance, a IA configurada sugere categorias para as
 descrições pendentes. Com um provedor externo, o app oculta antes do envio:
 
 - documentos e outros números longos, em qualquer descrição;
-- o nome da outra parte em Pix, TED e transferências, que vira `[pessoa]`.
+- o nome da outra parte em Pix, TED e transferências, que vira `[pessoa]`. Vale também
+  para descrições que trazem um CPF ou começam com um primeiro nome comum, porque alguns
+  bancos descrevem o Pix só com o nome.
 
 O nome só é mantido quando indica claramente uma empresa: começa com um tipo de
 negócio ("Padaria", "Mercado") ou tem `LTDA`, `EIRELI` ou `EPP` antes dos dados do
 banco. Na dúvida, é ocultado. Regras suas com nome de pessoa não são enviadas como
-exemplo. Nomes de pessoas fora de transferências não são detectados. Com o Ollama na
+exemplo. Um nome incomum, sem CPF e
+sem nenhuma palavra de transferência, não é detectado. Com o Ollama na
 própria máquina, as descrições vão completas. A sugestão sempre volta para o
 lançamento original.
 

@@ -19,7 +19,7 @@ export function SettingsAiPanel() {
     <Card className="rounded-xl border-border bg-card">
       <CardHeader>
         <CardTitle>Categorização por IA</CardTitle>
-        <CardDescription>Sugere categorias para os lançamentos pendentes do Open Finance. Vão só as descrições e as suas categorias, nunca valores, datas ou contas. Com o Ollama, tudo roda na sua máquina.</CardDescription>
+        <CardDescription>Sugere categorias para os lançamentos pendentes do Open Finance. Vão só as descrições e as suas categorias, nunca valores, datas ou contas. Nomes de pessoas em transferências são ocultados, exceto com o Ollama nesta máquina.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {error ? <Alert variant="destructive"><AlertDescription>{error}</AlertDescription></Alert> : null}

@@ -37,6 +37,10 @@
     "fieldsLabel": "Identification"
   },
   "ui": {
+    "aiSettings": {
+      "description": "Suggests categories for pending Open Finance entries. Only the descriptions and your categories are sent, never amounts, dates or accounts. Names of people in transfers are hidden, except with Ollama on this machine.",
+      "serverUrlHint": "Where Ollama is running. Data stays on this machine only if the URL points to it and the model is not a cloud one."
+    },
     "common": {
       "loading": "Loading",
       "loadingFinance": "Loading Finance access.",
