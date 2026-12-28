@@ -9,7 +9,7 @@ import type {
 import { listCreditCardExpenseEntries } from "@/lib/server/credit-card";
 import { buildDateInMonth } from "@/lib/utils/finance-month";
 import { inArray } from "drizzle-orm";
-import { listMonths } from "./filters";
+import { addMonths, endOfMonth, listMonths } from "./filters";
 
 const invoiceKey = (accountId: string, month: string) => `${accountId}:${month}`;
 
@@ -126,4 +126,11 @@ export async function listCreditCardEvents(
         },
       };
     });
+}
+
+/** What is still unpaid of the invoices of one month, whatever their due date. A bill can be due in the following months. */
+export async function listOpenInvoices(db: AppDb, invoiceMonth: string, creditAccounts: ProjectedBalanceAccountRow[]) {
+  const startDate = `${invoiceMonth}-01`;
+  const events = await listCreditCardEvents(db, startDate, endOfMonth(`${addMonths(invoiceMonth, 2)}-01`), creditAccounts);
+  return events.filter((event) => event.metadata?.invoiceMonth === invoiceMonth);
 }

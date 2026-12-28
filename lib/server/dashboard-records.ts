@@ -1,4 +1,5 @@
 import { eq, inArray } from "drizzle-orm";
+import { accountBalances } from "@/lib/account-balance";
 import type { AppDb } from "@/lib/db";
 import { accounts, creditCardBills, creditCardInstallments, transactions } from "@/lib/db/schema";
 import { buildDashboardCard, DASHBOARD_CARD_INVOICE_COUNT, resolveOpenInvoiceMonth, shiftMonth } from "@/lib/dashboard-cards";
@@ -49,15 +50,7 @@ export async function readDashboardBalances(month: string, expenses: DashboardEx
     db.query.transfers.findMany(),
     db.query.creditCardBills.findMany({ where: eq(creditCardBills.invoiceMonth, month) }),
   ]);
-  const balances = new Map(rows.map((account) => [account.id, account.initialBalanceCents]));
-  for (const entry of ledger) {
-    const sign = entry.type === "income" || entry.type === "investment_withdrawal" ? 1 : -1;
-    balances.set(entry.accountId, (balances.get(entry.accountId) ?? 0) + sign * entry.amountCents);
-  }
-  for (const transfer of transfers) {
-    balances.set(transfer.fromAccountId, (balances.get(transfer.fromAccountId) ?? 0) - transfer.amountCents);
-    balances.set(transfer.toAccountId, (balances.get(transfer.toAccountId) ?? 0) + transfer.amountCents);
-  }
+  const balances = accountBalances(rows, { transactions: ledger, transfers });
   const invoiceTotals = new Map<string, number>();
   for (const expense of expenses) {
     if (expense.account?.type === "credit") invoiceTotals.set(expense.account.id, (invoiceTotals.get(expense.account.id) ?? 0) + expense.amountCents);

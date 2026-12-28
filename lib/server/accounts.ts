@@ -1,12 +1,16 @@
-import { and,eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { z } from "zod";
 
+import { accountBalances } from "@/lib/account-balance";
 import type { AppDb } from "@/lib/db";
 import { getFinanceDatabase } from "@/lib/db";
-import { accounts,transactions,transfers } from "@/lib/db/schema";
+import { accounts,transactions } from "@/lib/db/schema";
+import type { FinanceDatabase } from "@/lib/interfaces/database";
 import type { TransactionDb } from "@/lib/server/transactions";
+import { accountMetrics } from "@/lib/server/balances/account-metrics";
+import { readBalanceLedger } from "@/lib/server/balances/readings";
 import { invariant } from "@/lib/server/errors";
-import { calculateNetBalance,currentTimestamp,serializeTimestamps } from "@/lib/server/finance";
+import { currentTimestamp,serializeTimestamps } from "@/lib/server/finance";
 
 const dayOfMonthSchema = z.number().int().min(1).max(31);
 
@@ -65,6 +69,20 @@ export async function createAccount(input: z.input<typeof createAccountSchema>, 
   return serializeTimestamps(account);
 }
 
+/** One ledger for every account, instead of three reads for each. */
+async function withBalances(rows: (typeof accounts.$inferSelect)[], db: FinanceDatabase) {
+  const ids = rows.map((row) => row.id);
+  const ledger = await readBalanceLedger(db, ids);
+  const balances = accountBalances(rows, ledger);
+  const metrics = accountMetrics(ids, ledger);
+
+  return rows.map((row) => ({
+    ...serializeTimestamps(row),
+    currentBalanceCents: balances.get(row.id)!,
+    metrics: metrics.get(row.id)!,
+  }));
+}
+
 export async function listAccounts(
   options?: { includeArchived?: boolean },
   database?: AppDb
@@ -75,7 +93,7 @@ export async function listAccounts(
     orderBy: (table, { asc }) => [asc(table.name)],
   });
 
-  return Promise.all(rows.map((row) => getAccountDetails(row.id, db)));
+  return withBalances(rows, db);
 }
 
 export async function getAccountById(id: string, database?: TransactionDb) {
@@ -93,61 +111,9 @@ export async function getAccountDetails(id: string, database?: AppDb) {
   const db = await resolveDb(database);
   const account = await getAccountById(id, db);
 
-  const ledgerEntries = await db.query.transactions.findMany({
-    where: and(eq(transactions.accountId, id), eq(transactions.status, "posted")),
-  });
+  const [details] = await withBalances([account], db);
 
-  const outgoingTransferRows = await db.query.transfers.findMany({
-    where: eq(transfers.fromAccountId, id),
-  });
-
-  const incomingTransferRows = await db.query.transfers.findMany({
-    where: eq(transfers.toAccountId, id),
-  });
-
-  const postedIncomeCents = ledgerEntries
-    .filter((entry) => entry.type === "income")
-    .reduce((total, entry) => total + entry.amountCents, 0);
-  const postedExpenseCents = ledgerEntries
-    .filter((entry) => entry.type === "expense")
-    .reduce((total, entry) => total + entry.amountCents, 0);
-  const postedInvestmentContributionCents = ledgerEntries
-    .filter((entry) => entry.type === "investment_contribution")
-    .reduce((total, entry) => total + entry.amountCents, 0);
-  const postedInvestmentWithdrawalCents = ledgerEntries
-    .filter((entry) => entry.type === "investment_withdrawal")
-    .reduce((total, entry) => total + entry.amountCents, 0);
-  const outgoingTransferCents = outgoingTransferRows.reduce(
-    (total, entry) => total + entry.amountCents,
-    0
-  );
-  const incomingTransferCents = incomingTransferRows.reduce(
-    (total, entry) => total + entry.amountCents,
-    0
-  );
-
-  const currentBalanceCents = calculateNetBalance({
-    initialBalanceCents: account.initialBalanceCents,
-    postedIncomeCents,
-    postedExpenseCents,
-    postedInvestmentContributionCents,
-    postedInvestmentWithdrawalCents,
-    outgoingTransferCents,
-    incomingTransferCents,
-  });
-
-  return {
-    ...serializeTimestamps(account),
-    currentBalanceCents,
-    metrics: {
-      postedIncomeCents,
-      postedExpenseCents,
-      postedInvestmentContributionCents,
-      postedInvestmentWithdrawalCents,
-      outgoingTransferCents,
-      incomingTransferCents,
-    },
-  };
+  return details;
 }
 
 export async function updateAccount(input: z.input<typeof updateAccountSchema>, database?: AppDb) {

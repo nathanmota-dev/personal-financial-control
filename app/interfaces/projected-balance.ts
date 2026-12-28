@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import type { BalanceSource } from "@/lib/interfaces/account-balance";
 import type {
 DailyProjection,
 ProjectedBalancePeriod,
@@ -27,6 +28,8 @@ export type ProjectedBalanceCreditAccountOption = {
 export type ProjectedBalanceProjection = {
   summary: ProjectionSummary;
   daily: DailyProjection[];
+  /** Where the starting balance comes from. */
+  balanceSource?: BalanceSource;
 };
 
 export type ProjectedBalanceFilterState = {
@@ -37,6 +40,7 @@ export type ProjectedBalanceFilterState = {
   minimumReserveCents: number;
   includeCreditCard: boolean;
   includeInvestments: boolean;
+  includeSavings: boolean;
   includeTransfers: boolean;
 };
 
@@ -66,6 +70,7 @@ export type ProjectionFiltersProps = {
 
 export type ProjectionSummaryCardsProps = {
   summary: ProjectionSummary;
+  balanceSource?: BalanceSource;
   selectedAccountName?: string;
 };
 

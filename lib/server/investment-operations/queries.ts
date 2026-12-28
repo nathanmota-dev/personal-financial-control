@@ -24,15 +24,18 @@ import { and,asc,desc,eq } from "drizzle-orm";
 import { calculateInvestmentPosition,recalculateHolding } from "./position";
 import { Db,dbOrDefault } from "./validation";
 
+/** Positions that are the reserve itself. With linked positions the reserve is an amount over all of them, so none is. */
+export async function listReserveHoldingIds(db: Db, holdings: Parameters<typeof isBankReserveMode>[0]) {
+  if (isBankReserveMode(holdings)) return new Set<string>();
+  const reserve = await db.query.investmentPurposes.findFirst({ where: and(eq(investmentPurposes.kind, "emergency_reserve"), eq(investmentPurposes.isArchived, false)) });
+  const allocations = reserve ? await db.query.investmentPurposeAllocations.findMany({ where: eq(investmentPurposeAllocations.purposeId, reserve.id) }) : [];
+  return new Set(allocations.map((item) => item.holdingId));
+}
+
 export async function listLongTermInvestmentPositions(database?: Db) {
   const db = await dbOrDefault(database);
-  const [holdings, reserve] = await Promise.all([
-    db.query.investmentHoldings.findMany({ where: eq(investmentHoldings.isArchived, false), orderBy: [asc(investmentHoldings.name)] }),
-    db.query.investmentPurposes.findFirst({ where: and(eq(investmentPurposes.kind, "emergency_reserve"), eq(investmentPurposes.isArchived, false)) }),
-  ]);
-  const reserveAllocations = reserve ? await db.query.investmentPurposeAllocations.findMany({ where: eq(investmentPurposeAllocations.purposeId, reserve.id) }) : [];
-  // With linked positions the reserve is an amount over all of them, so no holding leaves the portfolio list.
-  const reserveHoldingIds = isBankReserveMode(holdings) ? new Set<string>() : new Set(reserveAllocations.map((item) => item.holdingId));
+  const holdings = await db.query.investmentHoldings.findMany({ where: eq(investmentHoldings.isArchived, false), orderBy: [asc(investmentHoldings.name)] });
+  const reserveHoldingIds = await listReserveHoldingIds(db, holdings);
   const positions = await Promise.all(holdings.filter((holding) => !reserveHoldingIds.has(holding.id)).map(async (holding) => {
     const operations = await db.query.investmentOperations.findMany({ where: eq(investmentOperations.holdingId, holding.id), orderBy: [asc(investmentOperations.operatedOn), asc(investmentOperations.createdAt)] });
     const position = operations.length ? calculateInvestmentPosition(operations) : null;

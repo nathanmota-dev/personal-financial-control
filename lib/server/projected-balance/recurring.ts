@@ -33,8 +33,7 @@ export async function listRecurringEvents(
   startDate: string,
   endDate: string,
   selectedAccounts: ProjectedBalanceAccountRow[],
-  includeInvestments: boolean,
-  options: { includeMaterialized?: boolean } = {}
+  options: { includeMaterialized?: boolean; today?: string } = {}
 ) {
   const ids = selectedAccounts.map((account) => account.id);
 
@@ -63,13 +62,10 @@ export async function listRecurringEvents(
     rows.map((row) => row.id)
   );
   const months = listMonths(startDate, endDate);
+  const firstDate = options.today && options.today > startDate ? options.today : startDate;
   const events: ProjectionEvent[] = [];
 
   for (const row of rows as ProjectedBalanceRecurringTemplateRow[]) {
-    if (!includeInvestments && row.type === "investment_contribution") {
-      continue;
-    }
-
     for (const month of months) {
       if (month < row.startMonth || (row.endMonth && month > row.endMonth)) {
         continue;
@@ -81,7 +77,8 @@ export async function listRecurringEvents(
 
       const date = buildDateInMonth(month, row.dayOfMonth);
 
-      if (date < startDate || date > endDate) {
+      // Without a record, an occurrence of a past day is overdue or was never recognised: a warning, not an expected movement.
+      if (date < firstDate || date > endDate) {
         continue;
       }
 

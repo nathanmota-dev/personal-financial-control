@@ -7,6 +7,7 @@ import { currentTimestamp } from "@/lib/server/finance";
 import { addMonthsToMonth } from "@/lib/utils/finance-month";
 import { linkEntryId, listOccurrenceLinks, listRecurringMatchCandidates } from "./candidates";
 import { listRecordedOccurrenceKeys } from "./occurrences";
+import { clearPaidMarks } from "./paid-marks";
 import { resolveDb } from "./validation";
 
 function isScheduledIn(template: typeof recurringTemplates.$inferSelect, month: string) {
@@ -28,7 +29,7 @@ export async function autoLinkRecurringOccurrences(months: string[], database?: 
     if (!pending.length) continue;
     const taken = new Set(links.filter((link) => link.kind !== "dismissed").map(linkEntryId));
     const dismissed = new Set(links.filter((link) => link.kind === "dismissed").map((link) => `${link.recurringTemplateId}:${linkEntryId(link)}`));
-    const candidates = (await listRecurringMatchCandidates(db, month)).filter((candidate) => !taken.has(candidate.id));
+    const candidates = (await listRecurringMatchCandidates(db, month, pending)).filter((candidate) => !taken.has(candidate.id));
     const matches = findAutoLinks({ month, templates: pending, candidates, dismissed });
     if (!matches.length) continue;
     const rows = await db
@@ -42,6 +43,7 @@ export async function autoLinkRecurringOccurrences(months: string[], database?: 
         updatedAt: currentTimestamp(),
       })))
       .returning();
+    await clearPaidMarks(db, rows.map((row) => row.recurringTemplateId), month);
     links.push(...rows);
     created.push(...rows);
   }

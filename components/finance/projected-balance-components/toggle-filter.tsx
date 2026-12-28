@@ -24,6 +24,7 @@ export function ToggleFilter({
         <p className="text-xs text-content-muted">{description}</p>
       </div>
       <Switch
+        aria-label={label}
         checked={checked}
         disabled={disabled}
         onCheckedChange={onCheckedChange}

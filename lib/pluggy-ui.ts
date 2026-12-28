@@ -36,6 +36,8 @@ export const pluggyBankCountLabels: readonly (readonly [string, string])[] = [
   ["bankCancelled", "cancelados"],
   ["bankCorrections", "correções do banco a conferir"],
   ["bankIgnored", "ignorados"],
+  ["bankBalances", "saldos do banco atualizados"],
+  ["bankBalancesMissing", "contas sem saldo informado"],
 ];
 
 export const pluggyCardCountLabels: readonly (readonly [string, string])[] = [

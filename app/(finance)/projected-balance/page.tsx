@@ -120,6 +120,7 @@ function buildFilterState(
     includeCreditCard: request.accountIds.length ? false : request.includeCreditCard,
     includeInvestments: request.includeInvestments,
     includeTransfers: request.includeTransfers,
+    includeSavings: request.includeSavings ?? false,
   };
 }
 

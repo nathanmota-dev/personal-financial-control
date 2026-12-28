@@ -6,6 +6,8 @@ import { getFinanceDatabase } from "@/lib/db";
 import { synchronizeDatabase } from "@/lib/db/replica";
 import { getPluggyClient, isPluggyConfigured } from "@/lib/server/pluggy/config";
 
+// Outside a request there is nothing to keep alive.
+vi.mock("next/server", async (original) => ({ ...(await original<typeof import("next/server")>()), after: vi.fn() }));
 vi.mock("@/lib/server/pluggy/config", async (original) => ({
   ...(await original<typeof import("@/lib/server/pluggy/config")>()),
   getPluggyClient: vi.fn(),

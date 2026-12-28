@@ -267,6 +267,13 @@
       "when": 1794900000000,
       "tag": "0037_ledger_bank_values",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798500000000,
+      "tag": "0038_bank_balance_and_paid_marks",
+      "breakpoints": true
     }
   ]
 }

@@ -6,6 +6,7 @@ recurringTemplates,
 transactions,
 transfers,
 } from "@/lib/db/schema";
+import type { BalanceSource } from "@/lib/interfaces/account-balance";
 import type {
 ProjectedBalancePeriod,
 ProjectionCalculationResult,
@@ -52,11 +53,19 @@ export type ProjectedBalanceRequest = {
   creditAccountIds: string[];
   minimumReserveCents: number;
   includeCreditCard: boolean;
+  /** Contributions and withdrawals still to happen. What already moved is part of the balance either way. */
   includeInvestments: boolean;
+  /** Adds the reserve (savings accounts) to the default accounts. Ignored when `accountIds` names them. */
+  includeSavings?: boolean;
   includeTransfers: boolean;
+  /** Splits what already happened from what is still expected. Defaults to `startDate`. */
+  today?: string;
 };
 
 export type ProjectedBalanceResult = ProjectionCalculationResult & {
+  /** Contributions minus withdrawals scheduled in the period and left out by `includeInvestments`. */
+  excludedInvestmentCents: number;
+  balanceSource: BalanceSource;
   filters: {
     period: ProjectedBalancePeriod;
     startDate: string;
@@ -66,6 +75,7 @@ export type ProjectedBalanceResult = ProjectionCalculationResult & {
     minimumReserveCents: number;
     includeCreditCard: boolean;
     includeInvestments: boolean;
+    includeSavings: boolean;
     includeTransfers: boolean;
   };
 };

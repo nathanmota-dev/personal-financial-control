@@ -26,18 +26,18 @@ import { autoLinkRecentRecurringOccurrences } from "@/lib/server/recurring/auto-
 import { getFinanceToday } from "@/lib/server/runtime";
 import { pluggyRuntime } from "./config";
 import { accountCheckStep } from "./steps/account-check";
+import { syncBankBalanceStep } from "./steps/bank-balance";
 import { syncCardLimitStep } from "./steps/card-limit";
 import { importBankTransactionsStep } from "./steps/import-bank-transactions";
 import { importCardBillsStep, matchBillPaymentsStep, reportCardBillsStep } from "./steps/import-card-bills";
 import { importCardPurchasesStep } from "./steps/import-card-purchases";
 import { itemStatusStep } from "./steps/item-status";
 import { syncInvestmentPositionsStep } from "./steps/sync-investment-positions";
-import { closePluggyRun, openPluggyRun } from "./sync-runs";
+import { closePluggyRun, MAX_ATTENTION_ITEMS, openPluggyRun } from "./sync-runs";
 
 /** Steps run in this order. Import steps from later issues are appended here, each in its own file. */
-export const pluggySyncSteps: readonly PluggySyncStep[] = [itemStatusStep, accountCheckStep, syncCardLimitStep, importBankTransactionsStep, importCardPurchasesStep, importCardBillsStep, matchBillPaymentsStep, reportCardBillsStep, syncInvestmentPositionsStep];
+export const pluggySyncSteps: readonly PluggySyncStep[] = [itemStatusStep, accountCheckStep, syncCardLimitStep, importBankTransactionsStep, importCardPurchasesStep, importCardBillsStep, matchBillPaymentsStep, reportCardBillsStep, syncBankBalanceStep, syncInvestmentPositionsStep];
 
-const MAX_ATTENTION_ITEMS = 50;
 const MAX_INVOICE_ROWS = 50;
 
 type Pipeline = {
@@ -93,7 +93,7 @@ async function runItemStep(step: Extract<PluggySyncStep, { scope: "item" }>, ite
 async function runAccountStep(step: Extract<PluggySyncStep, { scope: "account" }>, items: PluggyItemRecord[], links: PluggyLinkRecord[], state: Pipeline) {
   const itemsById = new Map(items.map((item) => [item.id, item]));
   for (const link of links) {
-    if (state.failedLinks.has(link.id) || state.failedItems.has(link.itemId)) continue;
+    if ((state.failedLinks.has(link.id) && !step.runsAfterFailure) || state.failedItems.has(link.itemId)) continue;
     const item = itemsById.get(link.itemId);
     try {
       addResult(state.summary, await step.run(state.context, link, item!));

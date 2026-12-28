@@ -5,6 +5,7 @@ import type { AppDb } from "@/lib/db";
 import type { FinanceDatabase } from "@/lib/interfaces/database";
 import type { RecurringMonthOccurrence, RecurringOccurrenceEntry, RecurringOccurrencesData } from "@/lib/interfaces/recurring-occurrences";
 import { normalizeCompetenceMonth } from "@/lib/server/finance";
+import { listPaidMarkKeys } from "./paid-marks";
 import { resolveDb } from "./validation";
 
 type OccurrenceRange = { startMonth?: string; endMonth?: string; includeCancelledGenerated?: boolean };
@@ -53,10 +54,11 @@ export async function listRecurringOccurrences(requestedMonth: string, database?
   const db = await resolveDb(database);
   const month = normalizeCompetenceMonth(requestedMonth);
   const templateIds = (await db.query.recurringTemplates.findMany({ columns: { id: true } })).map((template) => template.id);
-  const [generated, links, keys] = await Promise.all([
+  const [generated, links, keys, marks] = await Promise.all([
     db.query.transactions.findMany({ where: eq(transactions.competenceMonth, month), with: { account: true } }),
     listActiveLinks(db, eq(recurringOccurrenceLinks.competenceMonth, month)),
     listRecordedOccurrenceKeys(db, templateIds, { includeCancelledGenerated: false }),
+    listPaidMarkKeys(db, templateIds),
   ]);
   const byTemplate: Record<string, RecurringMonthOccurrence> = {};
   for (const row of generated) {
@@ -71,21 +73,24 @@ export async function listRecurringOccurrences(requestedMonth: string, database?
     addEntry(byTemplate, link.recurringTemplateId, entry);
   }
   for (const occurrence of Object.values(byTemplate)) occurrence.entries.sort((left, right) => left.date.localeCompare(right.date));
-  return { month, byTemplate, recordedKeys: [...keys].sort() };
+  const markedKeys = [...marks].filter((key) => !keys.has(key)).sort();
+  return { month, byTemplate, recordedKeys: [...keys, ...markedKeys].sort(), markedKeys };
 }
 
-/** Rules of `month` whose payment already happened: a posted generated occurrence or a linked entry that is posted or on the card. */
+/** Rules of `month` already paid: a posted generated occurrence, a linked entry that is posted or on the card, or the user's own mark. */
 export async function listPaidRecurringTemplateIds(db: FinanceDatabase, month: string, templateIds: string[]) {
   if (!templateIds.length) return new Set<string>();
-  const [generated, links] = await Promise.all([
+  const [generated, links, marks] = await Promise.all([
     db.query.transactions.findMany({
       where: and(eq(transactions.competenceMonth, month), inArray(transactions.recurringTemplateId, templateIds)),
       columns: { recurringTemplateId: true, status: true },
     }),
     listActiveLinks(db, and(eq(recurringOccurrenceLinks.competenceMonth, month), inArray(recurringOccurrenceLinks.recurringTemplateId, templateIds))),
+    listPaidMarkKeys(db, templateIds),
   ]);
   return new Set([
     ...generated.filter((row) => row.status === "posted").map((row) => row.recurringTemplateId as string),
     ...links.filter((link) => link.charge || link.transaction?.status === "posted").map((link) => link.recurringTemplateId),
+    ...templateIds.filter((id) => marks.has(`${id}:${month}`)),
   ]);
 }

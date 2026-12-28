@@ -1,4 +1,4 @@
-
+import { isInvestmentType,signedAmountCents } from "@/lib/account-balance";
 import type { AppDb } from "@/lib/db";
 import {
 transactions
@@ -8,8 +8,8 @@ import type {
 ProjectedBalanceAccountRow,
 ProjectedBalanceTransactionRow
 } from "@/lib/interfaces/projected-balance-server";
-import { and,gte,inArray,lte } from "drizzle-orm";
-
+import { readLinkedTemplateIds } from "@/lib/server/recurring/open-occurrences";
+import { and,eq,gte,inArray,lte,or } from "drizzle-orm";
 
 export function mapTransactionToEvent(
   transaction: ProjectedBalanceTransactionRow
@@ -18,80 +18,22 @@ export function mapTransactionToEvent(
     return null;
   }
 
-  if (transaction.type === "income") {
-    return {
-      id: transaction.id,
-      source: "transaction",
-      type: "income",
-      description: transaction.description,
-      amountCents: transaction.amountCents,
-      netImpactCents: transaction.amountCents,
-      date: transaction.transactionDate,
-      accountId: transaction.accountId,
-      ...(transaction.categoryId ? { categoryId: transaction.categoryId } : {}),
-      metadata: {
-        status: transaction.status,
-        competenceMonth: transaction.competenceMonth,
-        accountName: transaction.account?.name ?? null,
-        categoryName: transaction.category?.name ?? null,
-      },
-    };
-  }
-
-  if (transaction.type === "investment_contribution") {
-    return {
-      id: transaction.id,
-      source: "investment",
-      type: "investment",
-      description: transaction.description,
-      amountCents: transaction.amountCents,
-      netImpactCents: -transaction.amountCents,
-      date: transaction.transactionDate,
-      accountId: transaction.accountId,
-      ...(transaction.categoryId ? { categoryId: transaction.categoryId } : {}),
-      metadata: {
-        status: transaction.status,
-        direction: "contribution",
-        competenceMonth: transaction.competenceMonth,
-        accountName: transaction.account?.name ?? null,
-        categoryName: transaction.category?.name ?? null,
-      },
-    };
-  }
-
-  if (transaction.type === "investment_withdrawal") {
-    return {
-      id: transaction.id,
-      source: "investment",
-      type: "investment",
-      description: transaction.description,
-      amountCents: transaction.amountCents,
-      netImpactCents: transaction.amountCents,
-      date: transaction.transactionDate,
-      accountId: transaction.accountId,
-      ...(transaction.categoryId ? { categoryId: transaction.categoryId } : {}),
-      metadata: {
-        status: transaction.status,
-        direction: "withdrawal",
-        competenceMonth: transaction.competenceMonth,
-        accountName: transaction.account?.name ?? null,
-        categoryName: transaction.category?.name ?? null,
-      },
-    };
-  }
+  const isInvestment = isInvestmentType(transaction.type);
 
   return {
     id: transaction.id,
-    source: "transaction",
-    type: "expense",
+    source: isInvestment ? "investment" : "transaction",
+    type: isInvestment ? "investment" : transaction.type === "income" ? "income" : "expense",
     description: transaction.description,
     amountCents: transaction.amountCents,
-    netImpactCents: -transaction.amountCents,
+    netImpactCents: signedAmountCents(transaction.type, transaction.amountCents),
     date: transaction.transactionDate,
     accountId: transaction.accountId,
     ...(transaction.categoryId ? { categoryId: transaction.categoryId } : {}),
     metadata: {
       status: transaction.status,
+      ...(isInvestment ? { direction: transaction.type === "investment_withdrawal" ? "withdrawal" : "contribution" } : {}),
+      ...(transaction.recurringTemplateId ? { templateId: transaction.recurringTemplateId } : {}),
       competenceMonth: transaction.competenceMonth,
       accountName: transaction.account?.name ?? null,
       categoryName: transaction.category?.name ?? null,
@@ -99,12 +41,16 @@ export function mapTransactionToEvent(
   };
 }
 
+/**
+ * Entries of the period. One the bank still shows as pending from an earlier day is not in the balance yet and will leave it
+ * at any moment, so it counts today.
+ */
 export async function listTransactionEvents(
   db: AppDb,
   startDate: string,
   endDate: string,
   selectedAccounts: ProjectedBalanceAccountRow[],
-  includeInvestments: boolean
+  today: string
 ) {
   const ids = selectedAccounts.map((account) => account.id);
 
@@ -112,11 +58,13 @@ export async function listTransactionEvents(
     return [];
   }
 
-  const rows = await db.query.transactions.findMany({
+  const isWaitingAtBank = (row: ProjectedBalanceTransactionRow) =>
+    row.status === "pending" && row.transactionDate < today && row.importFingerprint?.startsWith("pluggy:");
+  const rows: ProjectedBalanceTransactionRow[] = await db.query.transactions.findMany({
     where: and(
       inArray(transactions.accountId, ids),
       inArray(transactions.status, ["pending", "posted"]),
-      gte(transactions.transactionDate, startDate),
+      or(gte(transactions.transactionDate, startDate), eq(transactions.status, "pending")),
       lte(transactions.transactionDate, endDate)
     ),
     with: {
@@ -125,12 +73,13 @@ export async function listTransactionEvents(
     },
   });
 
+  // A pending entry linked to a recurring rule is that bill, whoever created it.
+  const linked = await readLinkedTemplateIds(db, rows.filter((row) => row.status === "pending").map((row) => row.id));
+
   return rows
-    .filter(
-      (row) =>
-        includeInvestments ||
-        (row.type !== "investment_contribution" && row.type !== "investment_withdrawal")
-    )
+    .map((row) => (linked.has(row.id) ? { ...row, recurringTemplateId: linked.get(row.id)! } : row))
+    .map((row) => (isWaitingAtBank(row) ? { ...row, transactionDate: today } : row))
+    .filter((row) => row.transactionDate >= startDate && row.transactionDate <= endDate)
     .map((row) => mapTransactionToEvent(row))
     .filter((event): event is ProjectionEvent => Boolean(event));
 }

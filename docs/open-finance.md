@@ -113,6 +113,28 @@ Cada pagamento de fatura na conta corrente é procurado primeiro em `payments` d
 - Um pagamento listado na fatura sem lançamento em conta vinculada só é informado, sem criar transação. A fatura continua em aberto.
 - Enquanto um cartão ou uma conta não puder ser lido, os pagamentos sem correspondência aguardam a próxima sincronização.
 
+- Um pagamento `unlinked` volta a aparecer em **Itens que precisam de atenção** a cada sincronização, por 30 dias.
+
+## Saldo do banco
+
+A cada sincronização, o app guarda o saldo que a Pluggy informa para cada conta corrente ou poupança vinculada (`balance`) e a data da leitura (`updatedAt`), com a criptografia por campo. Cartões ficam de fora.
+
+- **Configurações > Contas** mostra, por conta, o saldo do **App**, o do **Banco**, a **Diferença** e a data da leitura. É só uma conferência: nada é ajustado.
+- O saldo do app é calculado na mesma data da leitura, para um lançamento posterior não aparecer como diferença. No dia da leitura, conta o que já estava no app quando ela foi gravada.
+- Se o banco não informar o saldo, a última leitura continua valendo. Sem nenhuma leitura, a conta avisa que o banco ainda não informou, em vez de mostrar zero.
+- O **Saldo previsto** e o **Saldo Projetado** partem desse saldo e somam o que foi lançado depois da leitura. Contas sem leitura usam o saldo calculado pelos lançamentos.
+- A conta de **Outras contas próprias** só recebe transferências e fica fora de todos os totais.
+
+O painel mostra a data dos dados do banco, em destaque quando são mais antigos que ontem, e avisa enquanto a última sincronização tiver itens que precisam de atenção, com um atalho para eles.
+
+## Pagamento das recorrências
+
+Em conta vinculada, o lançamento importado paga a recorrência quando o par é único e está dentro da tolerância: 10% de diferença de valor e 7 dias da data, por padrão. Cada recorrência pode ter a própria tolerância, no formulário dela.
+
+- Uma conta fixa vencida sem pagamento reconhecido aparece como aviso no painel e **não** é descontada do saldo previsto, porque o banco pode levar cerca de dois dias para informar.
+- **Marcar como paga** tira a conta da previsão sem criar lançamento, e pode ser desfeito. Quando o lançamento real chega, ele é vinculado à recorrência e toma o lugar da marca.
+- Em conta sem vínculo, o app é o próprio extrato: marcar como paga efetiva o lançamento, com a data de hoje se o vencimento ainda não chegou.
+
 ## Limite do cartão
 
 A cada sincronização, `creditData.creditLimit` e `creditData.availableCreditLimit` de cada cartão vinculado substituem o limite gravado em `credit_card_limits`, com a data em que a Pluggy atualizou a conta. O valor usado é `limite - disponível`. Em **Cartões**, ele é dividido entre a fatura ainda a pagar (calculada com os registros locais; uma fatura paga antes do vencimento não conta) e o restante, mostrado como comprometido com parcelas de faturas futuras. Cartões sem os dois valores aparecem no resumo como **cartões sem limite informado** e não mostram limite.
@@ -209,6 +231,7 @@ npm run pluggy:cutover -- adjust --account-id=<id> --initial-balance-cents=<valo
 - A API key dura 2 horas e é renovada automaticamente antes de expirar, somente em memória.
 - As transações vêm de `GET /v2/transactions` por cursor, com no máximo 500 registros por página.
 - Só uma sincronização roda por processo. A aplicação escuta apenas em loopback, portanto não há webhooks nem sincronização agendada.
+- Ao receber `SIGTERM` ou `SIGINT`, o servidor deixa uma sincronização em andamento terminar antes de sair, por até 25 segundos. Se não der tempo, ou se o processo for morto, a execução fica registrada como interrompida e a próxima sincronização completa o que faltou, sem duplicar.
 - A sincronização fica indisponível no modo demonstração e enquanto a réplica local estiver somente consulta.
 
 ## Segurança

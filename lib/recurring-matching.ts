@@ -3,12 +3,16 @@ import type {
   RecurringAutoLinkInput,
   RecurringMatchCandidate,
   RecurringMatchTemplate,
+  RecurringMatchTolerance,
 } from "@/lib/interfaces/recurring-occurrences";
 import { addMonthsToMonth, buildDateInMonth } from "@/lib/utils/finance-month";
 
-/** An automatic link needs the amount within 10% of the rule and the date within 7 days of its due date. */
-export const AUTO_LINK_AMOUNT_TOLERANCE = 0.1;
-export const AUTO_LINK_DAY_WINDOW = 7;
+/** By default an automatic link needs the amount within 10% of the rule and the date within 7 days of its due date. */
+export const DEFAULT_MATCH_AMOUNT_PERCENT = 10;
+export const DEFAULT_MATCH_DAY_WINDOW = 7;
+/** Beyond half a month the payment of one month would also fit the next one. */
+export const MAX_MATCH_DAY_WINDOW = 15;
+export const MAX_MATCH_AMOUNT_PERCENT = 100;
 
 const DAY_MS = 86_400_000;
 
@@ -20,10 +24,33 @@ function shiftDate(date: string, days: number) {
   return new Date(Date.parse(`${date}T12:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 }
 
-/** Dates whose entries may pay a rule of `month`: the whole month plus the matching window on both sides. */
-export function recurringCandidateWindow(month: string) {
+/** Tolerance of a rule: its own, or the default for what it does not set. */
+export function matchTolerance(template: RecurringMatchTolerance) {
+  return {
+    amountPercent: template.matchAmountPercent ?? DEFAULT_MATCH_AMOUNT_PERCENT,
+    dayWindow: template.matchDayWindow ?? DEFAULT_MATCH_DAY_WINDOW,
+  };
+}
+
+function readLimit(value: FormDataEntryValue | null, max: number) {
+  const text = String(value ?? "").trim();
+  if (!text) return null;
+  const limit = Number(text);
+  return Number.isInteger(limit) && limit >= 0 && limit <= max ? limit : undefined;
+}
+
+/** Tolerance typed in the form, null for a blank field (the default) and undefined when a value is out of range. */
+export function readMatchTolerance(formData: FormData): Required<RecurringMatchTolerance> | undefined {
+  const matchAmountPercent = readLimit(formData.get("matchAmountPercent"), MAX_MATCH_AMOUNT_PERCENT);
+  const matchDayWindow = readLimit(formData.get("matchDayWindow"), MAX_MATCH_DAY_WINDOW);
+  return matchAmountPercent === undefined || matchDayWindow === undefined ? undefined : { matchAmountPercent, matchDayWindow };
+}
+
+/** Dates whose entries may pay the rules of `month`: the whole month plus their widest window, never less than the default. */
+export function recurringCandidateWindow(month: string, templates: RecurringMatchTolerance[] = []) {
+  const dayWindow = Math.max(DEFAULT_MATCH_DAY_WINDOW, ...templates.map((template) => matchTolerance(template).dayWindow));
   const lastDay = shiftDate(`${addMonthsToMonth(month, 1)}-01`, -1);
-  return { start: shiftDate(`${month}-01`, -AUTO_LINK_DAY_WINDOW), end: shiftDate(lastDay, AUTO_LINK_DAY_WINDOW) };
+  return { start: shiftDate(`${month}-01`, -dayWindow), end: shiftDate(lastDay, dayWindow) };
 }
 
 /** A card purchase pays an expense; every other entry must have the rule's own type. */
@@ -36,11 +63,12 @@ function amountGap(template: RecurringMatchTemplate, candidate: RecurringMatchCa
 }
 
 export function isStrongMatch(template: RecurringMatchTemplate, candidate: RecurringMatchCandidate, month: string) {
+  const { amountPercent, dayWindow } = matchTolerance(template);
   return (
     isCompatibleCandidate(template, candidate) &&
     candidate.categoryId === template.categoryId &&
-    amountGap(template, candidate) <= AUTO_LINK_AMOUNT_TOLERANCE &&
-    dayDistance(candidate.date, buildDateInMonth(month, template.dayOfMonth)) <= AUTO_LINK_DAY_WINDOW
+    amountGap(template, candidate) <= amountPercent / 100 &&
+    dayDistance(candidate.date, buildDateInMonth(month, template.dayOfMonth)) <= dayWindow
   );
 }
 

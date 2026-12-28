@@ -44,6 +44,6 @@ export function ProjectedBalanceView({
   }
 
   return (
-    <ProjectedBalanceViewDiv1 hasProjectableAccounts={hasProjectableAccounts} accounts={accounts} creditAccounts={creditAccounts} filters={filters} loadError={loadError} visibleProjection={visibleProjection} selectedAccount={selectedAccount} simulations={simulations} addSimulation={addSimulation} removeSimulation={removeSimulation} clearSimulations={clearSimulations} />
+    <ProjectedBalanceViewDiv1 hasProjectableAccounts={hasProjectableAccounts} accounts={accounts} creditAccounts={creditAccounts} filters={filters} loadError={loadError} visibleProjection={visibleProjection} balanceSource={projection?.balanceSource} selectedAccount={selectedAccount} simulations={simulations} addSimulation={addSimulation} removeSimulation={removeSimulation} clearSimulations={clearSimulations} />
   );
 }

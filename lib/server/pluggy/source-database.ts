@@ -7,6 +7,7 @@ import { getDatabaseSyncStatus, synchronizeDatabase } from "@/lib/db/replica";
 import { databaseUnavailable } from "@/lib/db/replica-errors";
 import { getServerEnv } from "@/lib/env";
 import type { PluggyDeferTask } from "@/lib/interfaces/pluggy";
+import { finishBeforeShutdown } from "@/lib/server/shutdown";
 
 let sourceDatabase: AppDb | undefined;
 
@@ -27,3 +28,8 @@ export const deferPluggyTask: PluggyDeferTask = (task) => after(async () => {
   await task();
   await synchronizeDatabase();
 });
+
+/** Closing the window drops the request, but the run it started still ends before the server stops. */
+export function finishPluggyRun<T>(run: () => Promise<T>): Promise<T> {
+  return finishBeforeShutdown(run(), after);
+}

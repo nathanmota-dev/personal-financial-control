@@ -12,6 +12,9 @@
   "recurring_occurrence_links": [
     "competence_month"
   ],
+  "recurring_paid_marks": [
+    "competence_month"
+  ],
   "credit_card_charges": [
     "import_fingerprint"
   ],

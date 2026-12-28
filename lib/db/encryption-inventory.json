@@ -31,6 +31,8 @@
     "end_month": "text",
     "last_generated_month": "text",
     "description": "text",
+    "match_amount_percent": "integer",
+    "match_day_window": "integer",
     "created_at": "timestamp",
     "updated_at": "timestamp"
   },
@@ -69,6 +71,13 @@
     "transaction_id": "technical",
     "credit_card_charge_id": "technical",
     "kind": "text",
+    "created_at": "timestamp",
+    "updated_at": "timestamp"
+  },
+  "recurring_paid_marks": {
+    "id": "technical",
+    "recurring_template_id": "technical",
+    "competence_month": "text",
     "created_at": "timestamp",
     "updated_at": "timestamp"
   },
@@ -329,6 +338,9 @@
     "kind": "text",
     "cutoff_date": "text",
     "is_enabled": "boolean",
+    "balance_cents": "integer",
+    "balance_collected_at": "timestamp",
+    "balance_saved_at": "timestamp",
     "created_at": "timestamp",
     "updated_at": "timestamp"
   },

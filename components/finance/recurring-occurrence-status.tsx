@@ -10,8 +10,8 @@ import type { RecurringOccurrenceStatusProps } from "@/lib/interfaces/recurring"
 import { cn } from "@/lib/utils";
 
 /** Whether the rule already happened in the month; it opens the entries that paid it, to link or unlink them. */
-export function RecurringOccurrenceStatus({ template, month, isRecorded, occurrence }: RecurringOccurrenceStatusProps) {
-  const { formatCurrency } = useFinancialFormatter();
+export function RecurringOccurrenceStatus({ template, month, isRecorded, isMarked = false, occurrence }: RecurringOccurrenceStatusProps) {
+  const { formatCurrencyText } = useFinancialFormatter();
   const [open, setOpen] = useState(false);
   const recordedCents = occurrence?.recordedCents;
   const monthLabel = formatMonthLabel(month);
@@ -30,13 +30,13 @@ export function RecurringOccurrenceStatus({ template, month, isRecorded, occurre
       >
         <StatusIcon className="size-3 shrink-0" aria-hidden="true" />
         <span className="truncate">
-          {isRecorded ? `Lançado em ${monthLabel}` : `Sem lançamento em ${monthLabel}`}
-          {recordedCents != null ? ` · ${formatCurrency(recordedCents)}` : ""}
+          {isMarked ? `Marcada como paga em ${monthLabel}` : isRecorded ? `Lançado em ${monthLabel}` : `Sem lançamento em ${monthLabel}`}
+          {recordedCents != null ? ` · ${formatCurrencyText(recordedCents)}` : ""}
         </span>
         {recordedCents != null && recordedCents !== template.amountCents ? (
-          <span className="shrink-0 text-content-subtle">{`· previsto ${formatCurrency(template.amountCents)}`}</span>
+          <span className="shrink-0 text-content-subtle">{`· previsto ${formatCurrencyText(template.amountCents)}`}</span>
         ) : null}
-        {isRecorded ? null : <span className="shrink-0 font-medium text-brand">· Vincular</span>}
+        {isRecorded && !isMarked ? null : <span className="shrink-0 font-medium text-brand">· Vincular</span>}
       </button>
       {open ? <RecurringLinkDialog template={template} month={month} open={open} onOpenChange={setOpen} /> : null}
     </>

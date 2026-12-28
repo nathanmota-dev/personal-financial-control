@@ -1,10 +1,14 @@
 import { requirePageSession } from "@/lib/auth/server";
 
+import { BankDataStatusNotice } from "@/components/finance/bank-data-status-notice";
 import { DashboardActions } from "@/components/finance/dashboard-actions";
 import { DashboardCharts } from "@/components/finance/dashboard-charts";
+import { DashboardMonthResult } from "@/components/finance/dashboard-month-result";
+import { OverdueBillsNotice } from "@/components/finance/overdue-bills-notice";
 import { isValidMonth } from "@/lib/finance-ui";
 import type { DashboardPageProps } from "@/lib/interfaces/dashboard";
 import { getDashboardData } from "@/lib/server/dashboard";
+import { getDashboardForecast } from "@/lib/server/dashboard-forecast";
 import { getFinanceDefaultMonth } from "@/lib/server/runtime";
 import { DashboardDetails } from "@/components/finance/dashboard-details";
 
@@ -18,7 +22,7 @@ export default async function DashboardPage({
   const month = isValidMonth(monthParam)
     ? monthParam
     : getFinanceDefaultMonth();
-  const resolved = await getDashboardData(month);
+  const [resolved, ahead] = await Promise.all([getDashboardData(month), getDashboardForecast(month)]);
 
   return (
     <div className="dashboard-page space-y-6 min-[100.0625rem]:space-y-5">
@@ -28,8 +32,7 @@ export default async function DashboardPage({
             Visão mensal
           </h1>
           <p className="mt-2 text-xs text-content">
-            Acompanhe receitas, despesas, investimentos e o saldo disponível do
-            período.
+            Acompanhe o saldo previsto, as contas a pagar e o resultado do mês.
           </p>
         </div>
         <div className="pt-[5px]">
@@ -37,14 +40,20 @@ export default async function DashboardPage({
         </div>
       </header>
 
+      {ahead.bankStatus ? <BankDataStatusNotice status={ahead.bankStatus} /> : null}
+      <OverdueBillsNotice data={ahead.overdue} />
+
       <DashboardDetails
-        dashboard={resolved.dashboard}
+        forecast={ahead.forecast}
+        variableEstimate={resolved.variableEstimate}
         cards={resolved.cards}
         bills={resolved.bills}
         housing={resolved.housing}
         month={month}
         investmentOverview={resolved.investmentOverview}
       />
+
+      <DashboardMonthResult totals={resolved.dashboard.totals} />
 
       <DashboardCharts
         evolution={resolved.evolution.map((item) => ({

@@ -8,6 +8,7 @@ import { isCompatibleCandidate, isStrongMatch, scoreCandidate } from "@/lib/recu
 import { invariant } from "@/lib/server/errors";
 import { currentTimestamp, normalizeCompetenceMonth } from "@/lib/server/finance";
 import { linkEntryId, listOccurrenceLinks, listRecurringMatchCandidates } from "./candidates";
+import { clearPaidMarks } from "./paid-marks";
 import { getRecurringTemplateById } from "./templates";
 import { resolveDb } from "./validation";
 
@@ -27,7 +28,7 @@ export async function listRecurringLinkCandidates(templateId: string, month: str
   const template = await getRecurringTemplateById(templateId, db);
   const [links, entries, generated] = await Promise.all([
     listOccurrenceLinks(db),
-    listRecurringMatchCandidates(db, competenceMonth),
+    listRecurringMatchCandidates(db, competenceMonth, [template]),
     db.query.transactions.findMany({
       where: and(eq(transactions.recurringTemplateId, template.id), eq(transactions.competenceMonth, competenceMonth)),
       with: { account: true },
@@ -90,5 +91,6 @@ export async function saveRecurringLinks(input: SaveRecurringLinksInput, databas
         updatedAt: now,
       })));
     }
+    if (requested.size) await clearPaidMarks(tx, [templateId], month);
   });
 }

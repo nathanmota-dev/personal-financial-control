@@ -20,6 +20,8 @@ services:
     volumes:
       - personal_financial_control_data:/app/.local
     restart: unless-stopped
+    # A running bank sync ends before the server stops (lib/server/shutdown.ts).
+    stop_grace_period: 30s
     healthcheck:
       test:
         - CMD

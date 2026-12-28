@@ -1,13 +1,11 @@
+import { accountBalances,describeBalanceSource,sumBalances } from "@/lib/account-balance";
 import type { AppDb } from "@/lib/db";
-import {
-transactions,
-transfers
-} from "@/lib/db/schema";
 import type {
 ProjectedBalanceAccountRow
 } from "@/lib/interfaces/projected-balance-server";
+import { getOtherOwnAccountId } from "@/lib/server/balances/own-accounts";
+import { readAnchoredAccounts } from "@/lib/server/balances/readings";
 import { invariant } from "@/lib/server/errors";
-import { and,eq,inArray,lt,or } from "drizzle-orm";
 import { projectableAccountTypes } from "./filters";
 
 export function ensureProjectableAccount(
@@ -28,12 +26,34 @@ export function accountIdSet(accountsToProject: ProjectedBalanceAccountRow[]) {
   return new Set(accountsToProject.map((account) => account.id));
 }
 
+/**
+ * Accounts of a projection that names none: checking and cash, the money available to pay bills. The reserve (savings) only
+ * enters when asked for, or when there is nothing else to project. "Outras contas próprias" never enters by itself.
+ */
+export function defaultProjectionAccounts(
+  accounts: ProjectedBalanceAccountRow[],
+  otherOwnAccountId: string | null,
+  includeSavings = false
+) {
+  const eligible = accounts.filter(
+    (account) =>
+      !account.isArchived && account.id !== otherOwnAccountId && projectableAccountTypes.has(account.type)
+  );
+  const available = eligible.filter((account) => account.type !== "savings");
+
+  return includeSavings || !available.length ? eligible : available;
+}
+
 export async function resolveProjectionAccounts(
   db: AppDb,
   requestedAccountIds: string[],
-  requestedCreditAccountIds: string[]
+  requestedCreditAccountIds: string[],
+  options: { includeSavings?: boolean } = {}
 ) {
-  const allAccounts = await db.query.accounts.findMany();
+  const [allAccounts, otherOwnAccountId] = await Promise.all([
+    db.query.accounts.findMany(),
+    getOtherOwnAccountId(db),
+  ]);
   const accountsById = new Map(allAccounts.map((account) => [account.id, account]));
 
   const selectedAccounts = requestedAccountIds.length
@@ -43,10 +63,7 @@ export async function resolveProjectionAccounts(
         ensureProjectableAccount(account, id);
         return account;
       })
-    : allAccounts.filter(
-        (account) =>
-          !account.isArchived && projectableAccountTypes.has(account.type)
-      );
+    : defaultProjectionAccounts(allAccounts, otherOwnAccountId, options.includeSavings);
 
   const selectedCreditAccounts = requestedCreditAccountIds.length
     ? requestedCreditAccountIds.map((id) => {
@@ -70,66 +87,28 @@ export async function resolveProjectionAccounts(
   };
 }
 
-export async function calculateInitialBalance(
+/**
+ * Balance before `startDate` and today's balance, both starting from what the bank reported when there is a reading.
+ * An investment movement dated after today is only a plan, so it stays out unless the projection includes them.
+ */
+export async function readProjectionBalances(
   db: AppDb,
-  startDate: string,
+  { startDate, today, includeInvestments }: { startDate: string; today: string; includeInvestments: boolean },
   selectedAccounts: ProjectedBalanceAccountRow[]
 ) {
-  const ids = selectedAccounts.map((account) => account.id);
+  const { accounts, ledger, checks } = await readAnchoredAccounts(db, selectedAccounts);
+  const balanceWhile = (isWithin: (date: string) => boolean) =>
+    sumBalances(
+      accountBalances(
+        accounts,
+        ledger,
+        ({ date, isInvestment }) => isWithin(date) && (includeInvestments || !isInvestment || date <= today)
+      )
+    );
 
-  if (!ids.length) {
-    return 0;
-  }
-
-  const [transactionRows, transferRows] = await Promise.all([
-    db.query.transactions.findMany({
-      where: and(
-        inArray(transactions.accountId, ids),
-        eq(transactions.status, "posted"),
-        lt(transactions.transactionDate, startDate)
-      ),
-    }),
-    db.query.transfers.findMany({
-      where: and(
-        lt(transfers.transferDate, startDate),
-        or(inArray(transfers.fromAccountId, ids), inArray(transfers.toAccountId, ids))
-      ),
-    }),
-  ]);
-  const selectedAccountIds = accountIdSet(selectedAccounts);
-  const initialBalancesCents = selectedAccounts.reduce(
-    (total, account) => total + account.initialBalanceCents,
-    0
-  );
-  const transactionImpactCents = transactionRows.reduce((total, transaction) => {
-    if (transaction.type === "income") {
-      return total + transaction.amountCents;
-    }
-
-    if (transaction.type === "investment_withdrawal") {
-      return total + transaction.amountCents;
-    }
-
-    return total - transaction.amountCents;
-  }, 0);
-  const transferImpactCents = transferRows.reduce((total, transfer) => {
-    const fromIncluded = selectedAccountIds.has(transfer.fromAccountId);
-    const toIncluded = selectedAccountIds.has(transfer.toAccountId);
-
-    if (fromIncluded && toIncluded) {
-      return total;
-    }
-
-    if (fromIncluded) {
-      return total - transfer.amountCents;
-    }
-
-    if (toIncluded) {
-      return total + transfer.amountCents;
-    }
-
-    return total;
-  }, 0);
-
-  return initialBalancesCents + transactionImpactCents + transferImpactCents;
+  return {
+    initialBalanceCents: balanceWhile((date) => date < startDate),
+    currentBalanceCents: balanceWhile((date) => date <= today),
+    balanceSource: describeBalanceSource(selectedAccounts, checks),
+  };
 }

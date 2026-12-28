@@ -16,6 +16,8 @@ import { z } from "zod";
 
 export const uuidSchema = z.string().uuid();
 
+export const MAX_PROJECTION_DAYS = 366;
+
 export const projectableAccountTypes = new Set<string>(["checking", "savings", "cash"]);
 
 export async function resolveDb(database?: AppDb) {
@@ -140,12 +142,26 @@ export function validateDateRange(startDate: string, endDate: string, period: Pr
 
   if (period === "custom") {
     invariant(
-      daysBetweenInclusive(startDate, endDate) <= 366,
+      daysBetweenInclusive(startDate, endDate) <= MAX_PROJECTION_DAYS,
       "DATE_RANGE_TOO_LONG",
-      "custom period cannot be longer than 366 days."
+      `custom period cannot be longer than ${MAX_PROJECTION_DAYS} days.`
     );
   }
 }
+
+/**
+ * What every view assumes when nothing else is chosen: checking and cash accounts, without the reserve and without planned
+ * investments. The dashboard, Saldo Projetado and the chat start here, so the same question gets the same number.
+ */
+export const projectionDefaults = {
+  accountIds: [] as string[],
+  creditAccountIds: [] as string[],
+  minimumReserveCents: 0,
+  includeCreditCard: true,
+  includeInvestments: false,
+  includeSavings: false,
+  includeTransfers: true,
+};
 
 export function parseProjectedBalanceSearchParams(
   searchParams: URLSearchParams,
@@ -161,7 +177,7 @@ export function parseProjectedBalanceSearchParams(
     ? normalizeDate(searchParams.get("endDate") as string, "endDate")
     : undefined;
   const endDate = resolvePresetEndDate(period, startDate, customEndDate);
-  const minimumReserveCents = Number(searchParams.get("minimumReserveCents") ?? 0);
+  const minimumReserveCents = Number(searchParams.get("minimumReserveCents") ?? projectionDefaults.minimumReserveCents);
 
   invariant(
     Number.isInteger(minimumReserveCents) && minimumReserveCents >= 0,
@@ -180,8 +196,10 @@ export function parseProjectedBalanceSearchParams(
     accountIds: parseRepeatedUuid(searchParams, "accountId"),
     creditAccountIds: parseRepeatedUuid(searchParams, "creditAccountId"),
     minimumReserveCents,
-    includeCreditCard: parseBooleanParam(searchParams, "includeCreditCard", true),
-    includeInvestments: parseBooleanParam(searchParams, "includeInvestments", true),
-    includeTransfers: parseBooleanParam(searchParams, "includeTransfers", true),
+    includeCreditCard: parseBooleanParam(searchParams, "includeCreditCard", projectionDefaults.includeCreditCard),
+    includeInvestments: parseBooleanParam(searchParams, "includeInvestments", projectionDefaults.includeInvestments),
+    includeSavings: parseBooleanParam(searchParams, "includeSavings", projectionDefaults.includeSavings),
+    includeTransfers: parseBooleanParam(searchParams, "includeTransfers", projectionDefaults.includeTransfers),
+    today,
   };
 }

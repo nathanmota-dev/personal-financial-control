@@ -26,9 +26,17 @@ export type RecurringOccurrencesData = {
   month: string;
   byTemplate: Record<string, RecurringMonthOccurrence>;
   recordedKeys: string[];
+  /** The ones among `recordedKeys` that the user marked as paid by hand and still have no entry. */
+  markedKeys?: string[];
 };
 
-export type RecurringMatchTemplate = {
+/** Null or absent uses the default of `lib/recurring-matching.ts`. */
+export type RecurringMatchTolerance = {
+  matchAmountPercent?: number | null;
+  matchDayWindow?: number | null;
+};
+
+export type RecurringMatchTemplate = RecurringMatchTolerance & {
   id: string;
   type: RecurringTransactionType;
   categoryId: string;

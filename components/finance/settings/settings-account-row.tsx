@@ -13,8 +13,9 @@ import { accountTypeLabels } from "@/lib/finance-ui";
 import type { SettingsAccountRowProps } from "@/lib/interfaces/settings";
 import { cn } from "@/lib/utils";
 
+import { SettingsAccountBankCheck } from "./settings-account-bank-check";
 
-export function SettingsAccountRow({ account, allowedTypes }: SettingsAccountRowProps) {
+export function SettingsAccountRow({ account, allowedTypes, bank }: SettingsAccountRowProps) {
   const { formatCurrency } = useFinancialFormatter();
   const Icon = ACCOUNT_TYPE_ICONS[account.type];
   return (
@@ -26,6 +27,7 @@ export function SettingsAccountRow({ account, allowedTypes }: SettingsAccountRow
           {accountTypeLabels[account.type]}
           {account.isArchived ? <ToneChip tone="neutral" className="h-5 px-1.5 text-[11px]">Arquivada</ToneChip> : null}
         </p>
+        {bank?.isTransferDestination ? <p className="mt-0.5 text-[11px] text-content-muted">Só recebe transferências. Fica fora dos totais.</p> : null}
       </div>
       <div className="col-start-3 flex justify-end gap-1 md:order-5 md:col-start-auto">
         <AccountSetupDialog
@@ -43,6 +45,7 @@ export function SettingsAccountRow({ account, allowedTypes }: SettingsAccountRow
         <p className="text-[11px] text-content-muted">Saldo atual</p>
         <p className={cn("text-[13px] font-semibold tabular-nums", account.currentBalanceCents < 0 ? "text-destructive" : "text-content-strong")}>{formatCurrency(account.currentBalanceCents)}</p>
       </div>
+      {bank?.isLinked && !account.isArchived ? <SettingsAccountBankCheck check={bank.check} /> : null}
     </li>
   );
 }

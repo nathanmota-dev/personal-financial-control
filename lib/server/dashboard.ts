@@ -4,6 +4,7 @@ import { buildRecentMonths } from "@/lib/finance-ui";
 import { DASHBOARD_CARD_INVOICE_COUNT, shiftMonth } from "@/lib/dashboard-cards";
 import { aggregateDashboardCategories, aggregateDashboardMonth, selectDashboardTopExpenses, sortDashboardExpenses } from "@/lib/dashboard-aggregation";
 import { buildDashboardChartSummary, buildDashboardComparisons } from "@/lib/dashboard-comparisons";
+import { estimateVariableSpending } from "@/lib/dashboard-variable-estimate";
 import type { DashboardData } from "@/lib/interfaces/dashboard";
 import { buildDashboardHousing } from "@/lib/dashboard-housing";
 import { readDashboardBills } from "@/lib/server/dashboard-bills";
@@ -31,8 +32,8 @@ export async function getDashboardData(month: string, database?: AppDb): Promise
   const comparisons = buildDashboardComparisons(current, previous);
   return {
     dashboard: { ...current, accountBalances: await readDashboardBalances(competenceMonth, expenses, db, accountRows) },
-    previous, comparisons, evolution, investmentOverview, cards: await readDashboardCards(competenceMonth, records.expenses, accountRows, db, today),
-    bills: await readDashboardBills(today, db),
+    previous, comparisons, evolution, investmentOverview, variableEstimate: estimateVariableSpending(evolution, today), cards: await readDashboardCards(competenceMonth, records.expenses, accountRows, db, today),
+    bills: await readDashboardBills(today, db, accountRows),
     housing: buildDashboardHousing({ expenses, incomeCents: current.totals.incomeCents }),
     chartSummary: buildDashboardChartSummary(evolution, comparisons.netResultCents),
     categorySpending: aggregateDashboardCategories(expenses),

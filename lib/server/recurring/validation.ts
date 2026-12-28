@@ -6,6 +6,7 @@ recurringDefaultCategoryNames,
 import type { AppDb } from "@/lib/db";
 import { getFinanceDatabase } from "@/lib/db";
 import { accounts,categories } from "@/lib/db/schema";
+import { MAX_MATCH_AMOUNT_PERCENT,MAX_MATCH_DAY_WINDOW } from "@/lib/recurring-matching";
 import { invariant } from "@/lib/server/errors";
 import { and,eq } from "drizzle-orm";
 import { z } from "zod";
@@ -22,6 +23,8 @@ export const recurringTemplateFields = z.object({
   endMonth: z.string().nullable().optional(),
   description: z.string().trim().min(1).optional(),
   name: z.string().trim().min(1).optional(),
+  matchAmountPercent: z.number().int().min(0).max(MAX_MATCH_AMOUNT_PERCENT).nullable().optional(),
+  matchDayWindow: z.number().int().min(0).max(MAX_MATCH_DAY_WINDOW).nullable().optional(),
 });
 
 export const recurringTemplateSchema = recurringTemplateFields.superRefine((value, context) => {

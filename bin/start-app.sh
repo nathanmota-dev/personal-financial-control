@@ -46,6 +46,7 @@ compute_build_fingerprint() {
     .env.production
     .env.production.local
     proxy.ts
+    instrumentation.ts
     package.json
     package-lock.json
     next.config.ts

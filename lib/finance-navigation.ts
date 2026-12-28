@@ -11,6 +11,7 @@ import {
   ListPlus,
   PiggyBank,
   Repeat2,
+  Scale,
   Settings,
   Target,
 } from "lucide-react";
@@ -65,10 +66,16 @@ export const FINANCE_NAVIGATION: SidebarNavigationItem[] = [
     aliases: ["projeção", "fluxo", "saldo futuro"],
   },
   {
+    href: "/net-worth",
+    label: "Patrimônio líquido",
+    icon: Scale,
+    aliases: ["patrimônio", "quanto tenho", "riqueza", "total"],
+  },
+  {
     href: "/investments",
     label: "Investimentos",
     icon: Landmark,
-    aliases: ["investimento", "patrimônio"],
+    aliases: ["investimento"],
     children: [
       { href: "/investments", label: "Visão geral", aliases: ["investimentos geral"] },
       {
