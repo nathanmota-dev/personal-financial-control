@@ -419,9 +419,13 @@ describe("Open Finance settings", () => {
       const calls = stubApi({ pending: [market, salary], onPost: () => new Promise<Response>((resolve) => { finish = resolve; }) });
       const { user } = open();
       await chooseOption(user, await screen.findByLabelText("Categoria de MERCADO BOM"), "Alimentação");
+      expect(calls).toHaveLength(0);
+      expect(screen.getByRole("radio", { name: "Estes e os próximos" })).toBeChecked();
+      await user.click(screen.getByRole("radio", { name: "Só estes" }));
+      await user.click(screen.getByRole("button", { name: "Aplicar categoria" }));
       expect(await screen.findByText("Aplicando categoria…")).toBeVisible();
       expect(screen.getByLabelText("Categoria de SALARIO EMPRESA")).toBeDisabled();
-      expect(calls).toEqual([{ url: "/api/pluggy/category-rules", method: "POST", body: { normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: "cat-food" } }]);
+      expect(calls).toEqual([{ url: "/api/pluggy/category-rules", method: "POST", body: { normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: "cat-food", categoryScope: "single" } }]);
       finish(json({ ok: true, applied: 2, pending: [salary] }));
       await waitFor(() => expect(screen.queryByLabelText("Categoria de MERCADO BOM")).toBeNull());
       expect(screen.queryByText("Aplicando categoria…")).toBeNull();
@@ -436,7 +440,9 @@ describe("Open Finance settings", () => {
       expect(screen.getByText("Supermercado")).toBeVisible();
       expect(screen.getAllByText(/Sugestão da IA:/)).toHaveLength(1);
       await user.click(screen.getByRole("button", { name: "Aceitar sugestão Alimentação" }));
-      expect(calls).toEqual([{ url: "/api/pluggy/category-rules", method: "POST", body: { normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: "cat-food" } }]);
+      expect(screen.getByLabelText("Categoria de MERCADO BOM")).toHaveTextContent("Alimentação");
+      await user.click(screen.getByRole("button", { name: "Aplicar categoria" }));
+      expect(calls).toEqual([{ url: "/api/pluggy/category-rules", method: "POST", body: { normalizedDescription: "MERCADO BOM", direction: "expense", categoryId: "cat-food", categoryScope: "future" } }]);
       await waitFor(() => expect(screen.queryByText(/Sugestão da IA:/)).toBeNull());
     });
 
@@ -447,10 +453,19 @@ describe("Open Finance settings", () => {
       expect(screen.queryByText(/Sugestão da IA:/)).toBeNull();
     });
 
+    it("starts a Pix as a one-time choice", async () => {
+      stubApi({ pending: [{ ...market, normalizedDescription: "PIX ENVIADO MARIA", occurrences: 1 }] });
+      const { user } = open();
+      await chooseOption(user, await screen.findByLabelText("Categoria de PIX ENVIADO MARIA"), "Alimentação");
+      expect(screen.getByRole("radio", { name: "Só este" })).toBeChecked();
+      expect(screen.getByText(/só viram regra se você escolher/)).toBeVisible();
+    });
+
     it("keeps the row and reports a failure", async () => {
       stubApi({ pending: [market], onPost: () => json({ ok: false, error: { code: "PLUGGY_CATEGORY_RULE_INVALID", message: "Categoria recusada." } }, 400) });
       const { user } = open();
       await chooseOption(user, await screen.findByLabelText("Categoria de MERCADO BOM"), "Alimentação");
+      await user.click(screen.getByRole("button", { name: "Aplicar categoria" }));
       expect(await screen.findByText("Categoria recusada.")).toBeVisible();
       expect(screen.getByLabelText("Categoria de MERCADO BOM")).toBeEnabled();
     });

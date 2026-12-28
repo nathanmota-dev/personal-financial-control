@@ -68,6 +68,8 @@ vi.mock("@/lib/server/predictability", async (original) => ({
   ...(await original<typeof import("@/lib/server/predictability")>()),
   getPredictability: vi.fn(),
 }));
+vi.mock("@/lib/server/pluggy/category-rule-management", () => ({ listCategoryRules: vi.fn() }));
+vi.mock("@/lib/server/change-history/list", () => ({ listChangeHistory: vi.fn() }));
 vi.mock("@/app/actions/finance", () => ({
   createAccountAction: vi.fn(),
   updateAccountAction: vi.fn(),

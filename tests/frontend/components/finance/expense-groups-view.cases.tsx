@@ -11,12 +11,12 @@ const report = () => buildExpenseGroupsReport(expenseGroupRecords(), ["2026-06"]
 
 describe("expense groups interface", () => {
   it("shows amounts, shares, sorted sources, totals and recurring warnings", () => {
-    renderUI(<ExpenseGroupsView report={report()} mode="monthly" />);
+    renderUI(<ExpenseGroupsView report={{ ...report(), recurringAsFixedCount: 1 }} mode="monthly" />);
     const cards = screen.getByRole("region", { name: "Totais por grupo de despesa" });
     expect(cards).toHaveTextContent(/Gastos fixos.*3.200,00.*64,0%/);
     expect(cards).toHaveTextContent(/Gastos variáveis.*1.800,00.*36,0%/);
     expect(cards).toHaveTextContent(/Sem classificação.*0,00.*0,0%/);
-    expect(screen.getByText(/1 gasto recorrente está em categoria variável/)).toBeVisible();
+    expect(screen.getByText(/1 gasto recorrente conta como fixo/)).toBeVisible();
     const fixed = screen.getByRole("region", { name: "Gastos fixos" });
     const variable = screen.getByRole("region", { name: "Gastos variáveis" });
     expect(within(fixed).getByRole("table").querySelector("tfoot")).toHaveTextContent(/Total.*3.200,00/);
@@ -31,7 +31,7 @@ describe("expense groups interface", () => {
   });
   it("shows unclassified details even when their signed amounts cancel out", () => {
     const records = expenseGroupRecords();
-    records.expenses = [{ ...records.expenses[0], category: null, account: null }, { ...records.expenses[0], id: "credit", category: null, amountCents: -320000 }];
+    records.expenses = [{ ...records.expenses[0], isRecurring: false, category: null, account: null }, { ...records.expenses[0], isRecurring: false, id: "credit", category: null, amountCents: -320000 }];
     const data = buildExpenseGroupsReport(records, ["2026-06"]);
     renderUI(<ExpenseGroupsView report={data} mode="monthly" />);
     expect(screen.getByRole("region", { name: "Sem classificação" })).toHaveTextContent(/Sem categoria.*Conta ausente/);

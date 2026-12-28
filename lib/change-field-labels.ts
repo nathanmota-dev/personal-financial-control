@@ -32,7 +32,7 @@ export function changeFieldInfoOf(field: string): FieldInfo {
 const choices: Record<string, Record<string, string>> = {
   type: transactionTypeLabels,
   status: transactionStatusLabels,
-  kind: { purchase: "Compra", adjustment: "Ajuste" },
+  kind: { purchase: "Compra no cartão", adjustment: "Ajuste" },
 };
 
 export function choiceLabel(field: string, value: string) {
