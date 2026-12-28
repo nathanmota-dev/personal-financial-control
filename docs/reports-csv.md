@@ -5,6 +5,8 @@ Em `/reports`, selecione o modo e o período e clique em **Exportar resumo** ou
 na tela e não geram download. Os arquivos usam os mesmos dados e o mesmo regime
 de competência do relatório: incluem pendências, parcelas de cartão e estornos;
 excluem lançamentos cancelados e pagamentos de fatura já representados pelas parcelas.
+Uma receita marcada como estorno reduz a categoria de despesa que ela devolve e não
+entra nas receitas.
 Transferências e valorização patrimonial não entram nos resultados.
 
 ## Formato para planilhas

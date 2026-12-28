@@ -62,10 +62,29 @@ Suporta:
 - despesas sem categoria;
 - observações;
 - filtros por mês, conta, categoria, status e tipo;
-- criação e listagem de transferências entre contas;
+- busca por texto (sem diferenciar acentos nem maiúsculas) e por valor, junto com os filtros e mantida na URL: `45,90` acha esse valor exato e `45` acha de 45,00 a 45,99;
+- troca da categoria de vários lançamentos de uma vez (até 200), tudo ou nada;
+- estorno: uma receita pode ser marcada como devolução de uma categoria de despesa;
+- criação, listagem, edição e exclusão de transferências entre contas;
 - tratamento de despesas financiadas por resgate de investimento.
 
 Contas do tipo cartão de crédito não aparecem nessa tela, pois possuem um fluxo próprio.
+
+#### Só este, ou este e os próximos
+
+Trocar a categoria de um registro que veio do banco pergunta se ela vale para **Só este** ou para **Este e os próximos**. Só a segunda opção cria ou atualiza uma regra. Pix e TED começam em **Só este**, porque a mesma pessoa pode pagar por motivos diferentes; o restante começa em **Este e os próximos**. A pergunta também aparece na edição de compras do cartão, na troca em lote e em **Pendências de categoria**.
+
+#### Estornos
+
+- O estorno reduz o gasto da categoria escolhida no mês de competência em que o dinheiro entrou e deixa de contar como receita. O saldo da conta não muda.
+- Rendimento continua como receita.
+- Quando o estorno é maior que os gastos do mês, a categoria fica com crédito líquido: o total é negativo, e gráficos e percentuais usam só as categorias com gasto positivo.
+- O filtro **Despesa** inclui os estornos, **Receita** não, e **Estorno** mostra só eles.
+- A sincronização não remove a marca.
+
+#### Fixo ou variável
+
+Uma despesa ligada a uma recorrência, seja gerada, automática ou manual, conta como fixa, inclusive compras no cartão e todas as parcelas delas. Sem recorrência, vale o grupo da categoria. Vínculos dispensados não contam. A regra é a mesma no painel, nos relatórios, nos orçamentos, no chat e no MCP, e vale também para os meses passados.
 
 ### `/credit-card`
 
@@ -186,6 +205,20 @@ Suporta:
 - categorias de receita, despesa fixa, despesa variável e investimento;
 - visualização de itens ativos e arquivados.
 
+### `/settings/rules`
+
+Lista, edita e exclui as regras de categoria do Open Finance. A precedência e os limites estão em `open-finance.md`.
+
+### `/settings/history`
+
+Histórico de criações, edições e exclusões de lançamentos, transferências e compras no cartão, com valor anterior, valor novo, data e origem (tela, MCP, Pluggy, importação ou sistema). O conteúdo é gravado criptografado, na mesma transação da mudança. O que a sincronização ou uma importação cria não entra no histórico; o que elas alteram ou excluem, sim.
+
+**Desfazer** funciona para lançamentos e transferências e também fica registrado, então pode ser desfeito. Compras no cartão são só leitura, porque desfazê-las mexeria em parcelas e faturas pagas. O app recusa quando:
+
+- o registro mudou depois, já foi desfeito ou foi substituído;
+- a conta, a categoria ou a recorrência não existe mais ou foi arquivada;
+- o lançamento é um investimento, tem resgate vinculado ou paga uma fatura.
+
 ## Rotas da API
 
 As rotas HTTP estão em `app/api`. Parte das operações da interface também utiliza Server Actions e, por isso, nem toda funcionalidade possui um endpoint REST correspondente.
@@ -281,8 +314,8 @@ As ferramentas disponíveis são:
   mantém as parcelas e funciona mesmo em fatura paga;
 - `list_pending_categories` e `apply_pending_category`: listam os registros
   sincronizados pelo Open Finance que aguardam categoria, agrupados por descrição,
-  e categorizam um grupo inteiro de uma vez, salvando a regra para as próximas
-  sincronizações;
+  e categorizam um grupo inteiro de uma vez; a regra para as próximas sincronizações
+  só é salva com `categoryScope: "future"`;
 - `create_category`: cria uma categoria quando nenhuma existente serve.
 - `get_spending_summary`, `get_budget_overview` e `get_credit_card_invoices`:
   consultas somente leitura de gastos por categoria e mês, orçamento do mês e
