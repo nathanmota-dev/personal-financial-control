@@ -2,23 +2,14 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { ChatContext } from "@/components/finance/chat/chat-context";
-import type { ChatAvailability, ChatPanelState, ChatProviderProps } from "@/lib/interfaces/components/chat";
+import { useChatAvailability } from "@/hooks/use-chat-availability";
+import { CHAT_ENDPOINT } from "@/lib/chat/client";
+import type { ChatPanelState, ChatProviderProps } from "@/lib/interfaces/components/chat";
 
-const endpoint = "/api/ai/chat";
-const transport = new DefaultChatTransport({ api: endpoint });
-
-async function loadAvailability(): Promise<ChatAvailability> {
-  try {
-    const response = await fetch(endpoint, { cache: "no-store" });
-    if (!response.ok) return "unavailable";
-    return (await response.json()).configured ? "ready" : "unconfigured";
-  } catch {
-    return "unavailable";
-  }
-}
+const transport = new DefaultChatTransport({ api: CHAT_ENDPOINT });
 
 /**
  * Conversation state lives only in memory: reloading the page starts a new one, so no financial text is stored.
@@ -27,15 +18,8 @@ async function loadAvailability(): Promise<ChatAvailability> {
  */
 export function ChatProvider({ demoMode, children }: ChatProviderProps) {
   const [open, setOpen] = useState(false);
-  const [availability, setAvailability] = useState<ChatAvailability>(demoMode ? "unconfigured" : "loading");
+  const { availability, local } = useChatAvailability(open, demoMode);
   const { messages, sendMessage, status, stop, setMessages, error, clearError } = useChat({ transport });
-
-  useEffect(() => {
-    if (demoMode || !open || availability === "ready") return;
-    let active = true;
-    loadAvailability().then((next) => { if (active) setAvailability(next); });
-    return () => { active = false; };
-  }, [demoMode, open, availability]);
 
   const send = useCallback((text: string) => {
     const trimmed = text.trim();
@@ -44,10 +28,10 @@ export function ChatProvider({ demoMode, children }: ChatProviderProps) {
   const reset = useCallback(() => { stop(); setMessages([]); clearError(); }, [stop, setMessages, clearError]);
 
   const value = useMemo<ChatPanelState>(() => ({
-    open, setOpen, availability, messages, send, stop, reset,
+    open, setOpen, availability, local, messages, send, stop, reset,
     busy: status === "submitted" || status === "streaming",
     error: error ? "Não foi possível obter a resposta. Tente novamente." : null,
-  }), [open, availability, messages, send, stop, reset, status, error]);
+  }), [open, availability, local, messages, send, stop, reset, status, error]);
 
   return <ChatContext value={value}>{children}</ChatContext>;
 }

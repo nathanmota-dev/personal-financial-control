@@ -15,5 +15,6 @@ export function getIntlMessages(locale: Locale): AbstractIntlMessages {
     metadata: catalog.metadata,
     security: catalog.security,
     accountPreferences: catalog.accountPreferences,
+    chat: catalog.chat,
   };
 }

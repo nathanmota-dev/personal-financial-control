@@ -24,9 +24,13 @@ beforeEach(() => { state.denied = null; state.config = { provider: "openai", mod
 
 describe("/api/ai/chat", () => {
   it("reports whether an AI is configured", async () => {
-    expect(await (await GET(new Request(url))).json()).toEqual({ ok: true, configured: true });
+    expect(await (await GET(new Request(url))).json()).toEqual({ ok: true, configured: true, local: false });
+    state.config = { provider: "ollama", model: "m", connection: { kind: "local", baseUrl: "http://localhost:11434" } };
+    expect(await (await GET(new Request(url))).json()).toEqual({ ok: true, configured: true, local: true });
+    state.config = { provider: "ollama", model: "m", connection: { kind: "local", baseUrl: "http://192.168.0.5:11434" } };
+    expect(await (await GET(new Request(url))).json()).toEqual({ ok: true, configured: true, local: false });
     state.config = null;
-    expect(await (await GET(new Request(url))).json()).toEqual({ ok: true, configured: false });
+    expect(await (await GET(new Request(url))).json()).toEqual({ ok: true, configured: false, local: false });
   });
 
   it("streams through the chat handler", async () => {
