@@ -29,9 +29,11 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/reset.ts",
+    "db:rotate-key": "tsx scripts/rotate-key.ts",
     "import:itau-card": "tsx scripts/import-itau-card.ts",
     "pluggy:cutover": "tsx --conditions=react-server scripts/pluggy-cutover.ts",
     "db:bundle-migrator": "esbuild scripts/migrate.ts --bundle --platform=node --format=esm --packages=external --outfile=scripts/migrate.mjs",
+    "db:bundle-rotation": "esbuild scripts/rotate-key.ts --bundle --platform=node --format=esm --packages=external --outfile=scripts/rotate-key.mjs",
     "test:coverage:target": "npm run test:coverage:ci && tsx tests/coverage/check-target.ts",
     "test:e2e:inspect": "tsx tests/e2e/helpers/inspect.ts",
     "demo:record": "npm run build && playwright test --config playwright.demo.config.ts"

@@ -1,4 +1,4 @@
-import { contentIndex } from "@/lib/crypto/content";
+import { storedContentIndexes } from "@/lib/crypto/content";
 import inventory from "@/lib/db/encryption-inventory.json";
 import { Column,Param,SQL,StringChunk,and,eq,getTableColumns,getTableName,inArray,or } from "drizzle-orm";
 import type { SQLiteTable } from "drizzle-orm/sqlite-core";
@@ -99,8 +99,8 @@ export function indexedPredicate(node: Predicate | undefined, table: SQLiteTable
   if (!target) return;
   const operands = Array.isArray(node.right) ? node.right : [node.right!];
   if (operands.some((item) => item instanceof Column)) return;
-  const values = operands.map((item) => (item as { value: unknown }).value).filter((item) => item != null).map((item) => technical ? item : contentIndex([item], `${name}.${column.name}`));
-  return node.operator === "in" ? inArray(target, values) : values.length ? eq(target, values[0]) : undefined;
+  const values = operands.map((item) => (item as { value: unknown }).value).filter((item) => item != null).flatMap((item) => technical ? [item] : storedContentIndexes([item], `${name}.${column.name}`));
+  return node.operator === "in" || values.length > 1 ? inArray(target, values) : values.length ? eq(target, values[0]) : undefined;
 }
 export function compareRows(order: SQL[], left: Record<string, unknown>, right: Record<string, unknown>) {
   for (const expression of order) {

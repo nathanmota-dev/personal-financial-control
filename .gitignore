@@ -45,6 +45,8 @@ next-env.d.ts
 .local/
 /reports/
 /scripts/node_modules/
+# Built by db:bundle-rotation inside the Docker image
+/scripts/rotate-key.mjs
 /coverage/
 /playwright-report/
 /test-results/

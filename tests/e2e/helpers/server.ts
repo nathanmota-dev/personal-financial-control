@@ -46,7 +46,7 @@ export async function startFinanceServer(authenticated = false): Promise<Finance
       });
       if (migration.status !== 0) throw new Error(migration.stderr);
     }
-    const child = spawn(
+    const launch = (environment: Record<string, string> = {}) => spawn(
       process.execPath,
       ["--import", path.join(root, "tests/e2e/helpers/brapi.mjs"), ...(authenticated ? ["--import", path.join(root, "tests/e2e/helpers/firebase.mjs"), "--import", path.join(root, "tests/e2e/helpers/pluggy.mjs")] : []), "server.js"],
       {
@@ -74,22 +74,26 @@ export async function startFinanceServer(authenticated = false): Promise<Finance
           DATA_ENCRYPTION_KEY: Buffer.alloc(32, 9).toString("base64"),
           BRAPI_API_TOKEN: "e2e-test-token",
           BRAPI_E2E_CONTROL: control,
+          DATA_ENCRYPTION_KEY_PREVIOUS: "",
           INVESTMENT_QUOTE_MIN_INTERVAL_MINUTES: "0",
+          ...environment,
         },
         stdio: ["ignore", "pipe", "pipe"],
       },
     );
-    child.stdout.on("data", (data) => {
-      output = (output + data.toString()).slice(-200000);
-    });
-    child.stderr.on("data", (data) => {
-      output = (output + data.toString()).slice(-200000);
-    });
+    let child: ReturnType<typeof launch>;
     let spawnError: Error | undefined;
-    child.on("error", (error) => {
-      spawnError = error;
-    });
-    const close = async () => {
+    const start = (environment?: Record<string, string>) => {
+      child = launch(environment);
+      for (const stream of [child.stdout, child.stderr]) stream.on("data", (data) => {
+        output = (output + data.toString()).slice(-200000);
+      });
+      child.on("error", (error) => {
+        spawnError = error;
+      });
+    };
+    start();
+    const stop = async () => {
       if (child.exitCode === null && child.signalCode === null) {
         const exited = once(child, "exit");
         child.kill("SIGTERM");
@@ -100,9 +104,12 @@ export async function startFinanceServer(authenticated = false): Promise<Finance
           clearTimeout(timer);
         }
       }
+    };
+    const close = async () => {
+      await stop();
       await rm(directory, { recursive: true, force: true });
     };
-    try {
+    const ready = async () => {
       const deadline = Date.now() + 45000;
       while (Date.now() < deadline) {
         if (spawnError || child.exitCode !== null)
@@ -112,21 +119,31 @@ export async function startFinanceServer(authenticated = false): Promise<Finance
             signal: AbortSignal.timeout(1500),
           });
           if (response.ok && (authenticated || (await response.json()).accounts.length === 7))
-            return {
-              url,
-              directory,
-              logs: () => output,
-              market: async (response) => {
-                await writeFile(control, JSON.stringify(response));
-              },
-              close,
-            };
+            return;
         } catch {
           /* Poll readiness of the actual database-backed route. */
         }
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
       throw new Error(`Finance server was not ready: ${output}`);
+    };
+    try {
+      await ready();
+      return {
+        url,
+        directory,
+        logs: () => output,
+        market: async (response) => {
+          await writeFile(control, JSON.stringify(response));
+        },
+        restart: async (environment, maintenance) => {
+          await stop();
+          maintenance?.(databaseUrl);
+          start(environment);
+          await ready();
+        },
+        close,
+      };
     } catch (error) {
       await close();
       throw error;

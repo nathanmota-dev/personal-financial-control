@@ -5,6 +5,11 @@ somente no login; as requisições seguintes verificam cookies HMAC e autorizaç
 no banco local. A sessão dura 14 dias. Cookies Firebase antigos exigem novo login.
 Execute a migração normal (`npm run db:migrate`) antes de iniciar esta versão.
 
+Os cookies são assinados com chaves derivadas da `DATA_ENCRYPTION_KEY`. Ao trocá-la, todas
+as sessões e desbloqueios terminam e é preciso entrar com o Google de novo; uma chave
+anterior nunca valida cookies. O PIN e o token do MCP não dependem dela e continuam os
+mesmos. Veja [Trocar a chave de criptografia](troca-de-chave.md).
+
 ## Configurações
 
 Em **Configurações → Segurança**, troque o PIN, ajuste a inatividade de 1 a 120
