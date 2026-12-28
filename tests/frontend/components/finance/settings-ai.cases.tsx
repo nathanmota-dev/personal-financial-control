@@ -1,6 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { AI_SETTINGS_CHANGED } from "@/lib/chat/client";
 import { SettingsAiPanel } from "@/components/finance/settings/settings-ai-panel";
 import type { AiSettingsView } from "@/lib/interfaces/ai-settings";
 import { chooseOption, renderUI } from "@/tests/frontend/helpers";
@@ -57,9 +58,12 @@ describe("components/finance/settings/settings-ai-panel", () => {
     expect(keyInput).toHaveAttribute("type", "text");
     await user.click(screen.getByRole("button", { name: "Ocultar chave" }));
     expect(keyInput).toHaveAttribute("type", "password");
+    const changed = vi.fn();
+    window.addEventListener(AI_SETTINGS_CHANGED, changed, { once: true });
     await user.click(save());
     expect(calls).toEqual([{ method: "PUT", body: { provider: "openai", model: "gpt-custom-1", connection: { kind: "apiKey", apiKey: "sk-secret-5678" } } }]);
     expect(await screen.findByText("Configuração da IA salva.")).toBeVisible();
+    expect(changed).toHaveBeenCalledOnce();
     expect(screen.getByText("OpenAI · gpt-custom-1")).toBeVisible();
     expect(screen.getByLabelText("API key")).toHaveValue("••••5678");
     expect(screen.getByLabelText("API key")).toHaveAttribute("readonly");

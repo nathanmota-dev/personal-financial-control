@@ -6,13 +6,14 @@ import { useChatPanel } from "@/components/finance/chat/chat-context";
 import { ChatComposer } from "@/components/finance/chat/chat-composer";
 import { ChatEmptyState } from "@/components/finance/chat/chat-empty-state";
 import { ChatMessageList } from "@/components/finance/chat/chat-message-list";
+import { ChatPrivacyNotice } from "@/components/finance/chat/chat-privacy-notice";
 import { ChatSetupNotice } from "@/components/finance/chat/chat-setup-notice";
 import { useFinancialPrivacy } from "@/components/finance/privacy/privacy-context";
 import { Button } from "@/components/ui/button";
 import type { ChatPanelProps } from "@/lib/interfaces/components/chat";
 
 export function ChatPanel({ onClose }: ChatPanelProps) {
-  const { availability, messages, busy, error, send, stop, reset } = useChatPanel();
+  const { availability, local, messages, busy, error, send, stop, reset } = useChatPanel();
   const { hidden } = useFinancialPrivacy();
   const ready = availability === "ready";
   const disabled = !ready || hidden;
@@ -31,7 +32,7 @@ export function ChatPanel({ onClose }: ChatPanelProps) {
       {error ? <p className="text-xs text-destructive" role="alert">{error}</p> : null}
       {ready ? <>
         <ChatComposer busy={busy} disabled={disabled} onSend={send} onStop={stop} />
-        <p className="text-[0.7rem] text-content-muted">As perguntas e os dados consultados são enviados ao provedor de IA configurado.</p>
+        <ChatPrivacyNotice local={local} />
       </> : null}
     </div>
   );

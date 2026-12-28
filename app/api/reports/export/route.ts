@@ -4,6 +4,7 @@ import { reportCsvFilename } from "@/lib/report-periods";
 import { readReportRequest } from "@/lib/server/report-request";
 import { getReport } from "@/lib/server/reports";
 import { privateRoute, rejectRouteMethod } from "@/lib/server/route-response";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 
 async function handleGET(request: Request) {
   const denied = await apiGuard(request);
@@ -20,7 +21,8 @@ async function handleGET(request: Request) {
       "Content-Disposition": `attachment; filename="${reportCsvFilename({ ...selection, kind })}"`,
       "X-Content-Type-Options": "nosniff",
     } });
-  } catch {
+  } catch (error) {
+    logUnexpectedError("reports-export", error);
     return Response.json({ error: "Não foi possível gerar a exportação. Tente novamente." }, { status: 500 });
   }
 }

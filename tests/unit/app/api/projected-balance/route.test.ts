@@ -26,16 +26,18 @@ it("calculates real daily balances and rejects invalid query parameters", async 
     ).status,
   ).toBe(400);
 });
-it.each([new Error("offline"), "unknown"])(
+it.each([new Error("offline at /srv/db"), "unknown"])(
   "reports unexpected calculation failures: %s",
   async (error) => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     vi.mocked(getFinanceDatabase).mockRejectedValueOnce(error);
     const response = await route.GET(request());
     expect(response.status).toBe(500);
     expect((await response.json()).error).toMatchObject({
       code: "PROJECTED_BALANCE_ERROR",
-      message:
-        error instanceof Error ? "offline" : "Unknown projected balance error.",
+      message: "Unknown projected balance error.",
     });
+    expect(log).toHaveBeenCalledTimes(1);
+    log.mockRestore();
   },
 );

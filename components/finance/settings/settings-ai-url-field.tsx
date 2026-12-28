@@ -21,7 +21,7 @@ export function SettingsAiUrlField({ value, onChange, onCommit }: SettingsAiUrlF
         onBlur={onCommit}
         onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); onCommit(); } }}
       />
-      <p className="text-xs text-content-muted">Onde o Ollama está rodando. Os dados não saem da sua rede.</p>
+      <p className="text-xs text-content-muted">Onde o Ollama está rodando. Os dados só ficam nesta máquina se a URL for dela e o modelo não for da nuvem.</p>
     </div>
   );
 }

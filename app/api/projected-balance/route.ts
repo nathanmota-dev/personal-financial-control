@@ -10,6 +10,7 @@ import {
 getProjectedBalance,
 parseProjectedBalanceSearchParams,
 } from "@/lib/server/projected-balance";
+import { logUnexpectedError } from "@/lib/server/unexpected-error";
 
 async function handleGET(request: Request) {
   const denied = await apiGuard(request);
@@ -45,12 +46,13 @@ async function handleGET(request: Request) {
       );
     }
 
+    logUnexpectedError("projected-balance", error);
     return NextResponse.json(
       {
         ok: false,
         error: {
           code: "PROJECTED_BALANCE_ERROR",
-          message: error instanceof Error ? error.message : "Unknown projected balance error.",
+          message: "Unknown projected balance error.",
         },
       },
       { status: 500 }

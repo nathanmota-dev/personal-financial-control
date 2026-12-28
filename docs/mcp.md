@@ -6,7 +6,7 @@ despesas e compras de cartão sem acessar diretamente as tabelas do banco.
 
 ## Configuração rápida
 
-Faça login com Google, destrave com seu PIN e abra **Configurações → Segurança → Token MCP**.
+Faça login com Google, destrave com seu PIN e abra **Configurações → MCP**.
 Gere um token e copie-o enquanto estiver visível: o servidor armazena apenas seu hash.
 Configure o cliente HTTP MCP com:
 
@@ -22,7 +22,7 @@ da URL. Cookies do navegador não autenticam o MCP.
 
 O token é secreto e dá acesso às ferramentas financeiras mesmo com o app travado
 ou após sair. Não o inclua em arquivos versionados. Para interromper o acesso,
-revogue o token em Segurança; regenerar também invalida imediatamente o anterior.
+revogue o token nessa mesma aba; regenerar também invalida imediatamente o anterior.
 A autenticação bearer volta a ser utilizada para separar a integração do bloqueio por PIN.
 
 ## Convenções dos comandos

@@ -37,6 +37,10 @@
     "fieldsLabel": "Identification"
   },
   "ui": {
+    "aiSettings": {
+      "description": "Suggests categories for pending Open Finance entries. Only the descriptions and your categories are sent, never amounts, dates or accounts. Names of people in transfers are hidden, except with Ollama on this machine.",
+      "serverUrlHint": "Where Ollama is running. Data stays on this machine only if the URL points to it and the model is not a cloud one."
+    },
     "common": {
       "loading": "Loading",
       "loadingFinance": "Loading Finance access.",
@@ -2538,7 +2542,7 @@
         "Choose the model",
         "Choose the provider",
         "Export summary",
-        "Unknown failure.",
+        "Could not update the quote.",
         "Overtime",
         "Liquidity preserved",
         "Show key",
@@ -2786,6 +2790,7 @@
     "hidden": "Values are hidden. Show them again to chat.",
     "error": "Could not get a response. Try again.",
     "privacy": "Questions and the data looked up are sent to the configured AI provider.",
+    "privacyLocal": "The model runs on this machine: questions and the data looked up never leave it.",
     "setupBody": "Enter your provider's API key in {link}.",
     "tool_loading": "Looking up {what}…",
     "tool_done": "Looked up {what}",

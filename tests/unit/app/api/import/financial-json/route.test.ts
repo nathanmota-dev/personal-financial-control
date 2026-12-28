@@ -60,15 +60,18 @@ it.each([
   expect((await route.POST(request("POST", input))).status).toBe(400);
 });
 it("reports database failures without returning a success summary", async () => {
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
   vi.mocked(getFinanceDatabase).mockRejectedValueOnce(
     new Error("Banco indisponível"),
   );
   const response = await route.POST(request("POST", {}));
-  expect(response.status).toBe(400);
-  expect(await response.json()).toMatchObject({
+  expect(response.status).toBe(500);
+  expect(await response.json()).toEqual({
     ok: false,
-    error: "Banco indisponível",
+    error: "Unknown import error",
   });
+  expect(log).toHaveBeenCalledWith(expect.stringContaining("Banco indisponível"));
+  log.mockRestore();
 });
 it.each([
   { accountName: "Cartão" },

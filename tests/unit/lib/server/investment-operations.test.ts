@@ -1,3 +1,4 @@
+import { DomainError } from "@/lib/server/errors";
 import { expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { routeDatabase } from "../../helpers/route";
@@ -306,6 +307,7 @@ it("reports updated quotes, cooldowns and stale data after provider failures", a
       cooldownMinutes: 0,
     }),
   ).toMatchObject({ updated: 1 });
+  const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
   provider.getQuote.mockRejectedValueOnce(new Error("Provider offline"));
   expect(
     await operations.refreshInvestmentQuotes({
@@ -315,7 +317,13 @@ it("reports updated quotes, cooldowns and stale data after provider failures", a
     }),
   ).toMatchObject({
     failed: 1,
-    items: [expect.objectContaining({ message: "Provider offline" })],
+    items: [expect.objectContaining({ message: "Não foi possível atualizar a cotação." })],
+  });
+  expect(log).toHaveBeenCalledWith(expect.stringContaining("Provider offline"));
+  provider.getQuote.mockRejectedValueOnce(new DomainError("INVALID_MARKET_DATA", "A brapi retornou uma cotação inválida."));
+  expect(await operations.refreshInvestmentQuotes({ provider, now, cooldownMinutes: 0 })).toMatchObject({
+    failed: 1,
+    items: [expect.objectContaining({ message: "A brapi retornou uma cotação inválida." })],
   });
   expect(
     (await operations.getInvestmentAssetDetails(row.id))?.quotes[0].isStale,
@@ -329,8 +337,9 @@ it("reports updated quotes, cooldowns and stale data after provider failures", a
     }),
   ).toMatchObject({
     failed: 1,
-    items: [expect.objectContaining({ message: "Falha desconhecida." })],
+    items: [expect.objectContaining({ message: "Não foi possível atualizar a cotação." })],
   });
+  log.mockRestore();
 });
 it("rejects missing provider configuration and reports a legacy asset without a ticker", async () => {
   vi.stubEnv("BRAPI_API_TOKEN", undefined);
