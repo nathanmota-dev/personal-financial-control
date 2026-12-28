@@ -1,16 +1,12 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { securityHeaders } from "./lib/security/headers";
+
 const nextConfig: NextConfig = {
   output: "standalone",
-  async redirects() {
-    return [
-      {
-        source: "/investments/emergency-reserve",
-        destination: "/reserve",
-        permanent: true,
-      },
-    ];
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
 };
 

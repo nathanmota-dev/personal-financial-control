@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { getLocale, getMessages } from "next-intl/server";
 
 import { Providers } from "@/components/providers";
 import type { Locale } from "@/lib/i18n/locale";
+import { NONCE_HEADER } from "@/lib/security/content-security-policy";
 import { themeInitializationScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -30,7 +32,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
+  const [locale, messages, requestHeaders] = await Promise.all([getLocale(), getMessages(), headers()]);
 
   return (
     <html
@@ -44,7 +46,7 @@ export default async function RootLayout({
         suppressHydrationWarning
         className="min-h-full font-sans text-content-strong notranslate"
       >
-        <Script id="theme-initialization" strategy="beforeInteractive">
+        <Script id="theme-initialization" strategy="beforeInteractive" nonce={requestHeaders.get(NONCE_HEADER) ?? undefined}>
           {themeInitializationScript}
         </Script>
         <Providers initialLocale={locale as Locale} initialMessages={messages}>
