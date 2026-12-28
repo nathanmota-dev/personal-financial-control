@@ -298,16 +298,15 @@ descrições pendentes. Com um provedor externo, o app oculta antes do envio:
 O nome só é mantido quando indica claramente uma empresa: começa com um tipo de
 negócio ("Padaria", "Mercado") ou tem `LTDA`, `EIRELI` ou `EPP` antes dos dados do
 banco. Na dúvida, é ocultado. Regras suas com nome de pessoa não são enviadas como
-exemplo. Um nome incomum, sem CPF e
-sem nenhuma palavra de transferência, não é detectado. Com o Ollama na
-própria máquina, as descrições vão completas. A sugestão sempre volta para o
-lançamento original.
+exemplo. Um nome incomum, sem CPF e sem nenhuma palavra de transferência, não é
+detectado. Com o Ollama na própria máquina, as descrições vão completas. A sugestão
+sempre volta para o lançamento original.
 
 ### MCP local
 
 O endpoint `POST /api/mcp` disponibiliza um servidor MCP compatível com clientes
 como o Codex. Ele aceita somente conexões de loopback e exige o token gerado em
-Configurações → Segurança → Token MCP, enviado como `Authorization: Bearer`. O app
+Configurações → MCP, enviado como `Authorization: Bearer`. O app
 guarda apenas o hash do token. Sem um token gerado, o endpoint recusa os pedidos.
 
 As ferramentas disponíveis são:

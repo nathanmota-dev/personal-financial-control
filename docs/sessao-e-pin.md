@@ -23,5 +23,5 @@ Cinco PINs errados invalidam todas as sessões e exigem login Google novamente.
 O PIN protege contra acesso casual; não substitui o bloqueio do sistema operacional
 nem cifra os dados com uma chave derivada do PIN. O modo demo continua sem PIN.
 
-O MCP usa um token próprio gerado em Segurança, independente do bloqueio e logout.
+O MCP usa um token próprio gerado em **Configurações → MCP**, independente do bloqueio e logout.
 Veja [a configuração do MCP](mcp.md).
