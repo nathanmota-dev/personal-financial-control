@@ -30,9 +30,10 @@ test("dashboard shows the forecast and updates confirmed income", async ({
 test("a bill paid early leaves the bills and the current balance, keeping the forecast, and can be undone", async ({ page }) => {
   await page.goto("/dashboard?month=2026-07");
   const forecast = page.getByRole("region", { name: "Saldo previsto" });
+  await forecast.getByText("Ver detalhes").click();
   const part = (label: string) => forecast.locator("dl > div").filter({ has: page.getByText(label, { exact: true }) }).locator("dd");
   await expect(part("Contas fixas")).toContainText(/R\$\s*\d/);
-  const before = { bills: await part("Contas fixas").innerText(), current: await part("Saldo hoje").innerText(), final: await forecast.locator("p, span").filter({ hasText: "R$" }).first().innerText() };
+  const before = { bills: await part("Contas fixas").innerText(), current: await part("Saldo hoje").innerText(), final: await forecast.locator("summary .tracking-tight").filter({ hasText: "R$" }).first().innerText() };
   const pay = page.getByRole("checkbox", { name: /^Marcar .+ como paga$/ }).first();
   const name = (await pay.getAttribute("aria-label"))!;
   await pay.click();
@@ -40,7 +41,7 @@ test("a bill paid early leaves the bills and the current balance, keeping the fo
   await expect(page.getByRole("checkbox", { name, exact: true })).toHaveCount(0);
   await expect(part("Contas fixas")).not.toHaveText(before.bills);
   await expect(part("Saldo hoje")).not.toHaveText(before.current);
-  await expect(forecast.locator("p, span").filter({ hasText: "R$" }).first()).toHaveText(before.final);
+  await expect(forecast.locator("summary .tracking-tight").filter({ hasText: "R$" }).first()).toHaveText(before.final);
   await page.getByRole("button", { name: "Desfazer" }).click();
   await expect(page.getByRole("checkbox", { name, exact: true })).toBeVisible();
   await expect(part("Contas fixas")).toHaveText(before.bills);

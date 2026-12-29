@@ -71,6 +71,8 @@ test("keeps the app usable before, during and after a key rotation", async ({ pa
   expect((await post("/api/accounts", { name: "Conta antiga", type: "checking", initialBalanceCents: 0 })).ok()).toBe(false);
   // One expense from before the rotation and one from the middle of it, added up by the dashboard.
   await page.goto(`${finance.url}/dashboard?month=2026-07`);
-  await expect(page.getByRole("region", { name: "Saldo previsto" })).toContainText("91,80");
+  const result = page.getByRole("region", { name: "Resultado do mês" });
+  const expenses = result.locator("dl > div").filter({ hasText: "Gastos variáveis" });
+  await expect(expenses.getByRole("definition")).toHaveText(/−\s*R\$\s*91,80/);
   expect(finance.logs()).not.toContain("Encrypted content");
 });

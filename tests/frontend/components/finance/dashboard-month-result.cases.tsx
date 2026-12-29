@@ -12,14 +12,19 @@ const totals: DashboardTotals = {
 describe("dashboard month result", () => {
   it("shows what is left, its share of the income and the legend", () => {
     renderUI(<DashboardMonthResult totals={totals} />);
-    expect(screen.getByRole("region", { name: "Resultado do mês" })).toHaveTextContent("40% da receita do mês");
+    expect(screen.getByRole("region", { name: "Resultado do mês" })).toHaveTextContent("40%");
     expect(screen.getByText("Receitas")).toBeVisible();
-    for (const label of ["Gastos fixos", "Gastos variáveis", "Investimentos", "= Sobra do mês"]) expect(screen.getByText(label)).toBeVisible();
+    for (const label of ["Gastos fixos", "Gastos variáveis", "Aportes líquidos", "= Saldo livre"]) expect(screen.getByText(label)).toBeVisible();
     expect(screen.getByTestId("month-result-bar").children).toHaveLength(4);
+  });
+
+  it("shows a net withdrawal as money released", () => {
+    renderUI(<DashboardMonthResult totals={{ ...totals, investmentWithdrawalCents: 120000, netInvestmentFlowCents: -20000, netResultCents: 520000 }} />);
+    expect(screen.getByText("Aportes líquidos").nextElementSibling).toHaveTextContent("+ R$ 200,00");
   });
 
   it("marks a negative balance and hides the share without income", () => {
     renderUI(<DashboardMonthResult totals={{ ...totals, incomeCents: 0, netResultCents: -50000 }} />);
-    expect(screen.queryByText(/da receita do mês/)).toBeNull();
+    expect(screen.getByText("= Saldo livre").nextElementSibling).toHaveTextContent("-R$ 500,00");
   });
 });

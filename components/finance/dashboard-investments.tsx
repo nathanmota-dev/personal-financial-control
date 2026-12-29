@@ -31,9 +31,9 @@ export function DashboardInvestments({ overview, href }: DashboardInvestmentsPro
       <div className="mt-4 flex items-center justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs text-content">Total investido</p>
-          <DashboardCardsMoney cents={data.totalCents} className="mt-1 block text-[40px] leading-[44px] font-bold text-content-strong" />
+          <DashboardCardsMoney cents={data.totalCents} className="mt-1 block text-[clamp(26px,12cqi,40px)] leading-[44px] font-bold text-content-strong" />
         </div>
-        <div aria-hidden className="relative -my-5 mr-8 size-[72px] shrink-0 -translate-y-1.5">
+        <div aria-hidden className="relative -my-5 size-14 @min-[19rem]:size-[72px] @min-[23rem]:mr-8 shrink-0 -translate-y-1.5">
           <div className="absolute inset-x-2 -bottom-1 h-4 rounded-[50%] bg-black/50 blur-[7px]" />
           <Image src="/images/investments-chart.webp" width={230} height={288} alt="" unoptimized className="relative size-full object-contain" />
         </div>
