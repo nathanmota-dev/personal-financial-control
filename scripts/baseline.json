@@ -18,25 +18,25 @@
     "app": {
       "coverage": {
         "lines": {
-          "covered": 13345,
-          "total": 14551
+          "covered": 13453,
+          "total": 14646
         },
         "statements": {
-          "covered": 15523,
-          "total": 17029
+          "covered": 15656,
+          "total": 17146
         },
         "functions": {
-          "covered": 5051,
-          "total": 5632
+          "covered": 5111,
+          "total": 5688
         },
         "branches": {
-          "covered": 10106,
-          "total": 11975
+          "covered": 10151,
+          "total": 12011
         }
       },
-      "coverageFileCount": 1453,
+      "coverageFileCount": 1456,
       "duplication": {
-        "totalLines": 63688,
+        "totalLines": 63925,
         "duplicatedLines": 359,
         "fragments": 40
       },
@@ -539,7 +539,7 @@
         "components/finance/projected-balance-view.tsx": 49,
         "components/finance/recurring-actions.tsx": 158,
         "components/finance/recurring-agenda.tsx": 57,
-        "components/finance/recurring-auto-generator.tsx": 75,
+        "components/finance/recurring-auto-generator.tsx": 70,
         "components/finance/recurring-calendar-event.tsx": 80,
         "components/finance/recurring-calendar-nav.tsx": 53,
         "components/finance/recurring-calendar.tsx": 62,
@@ -806,10 +806,11 @@
         "lib/category-spending.ts": 34,
         "lib/chat/capture-mcp-tools.ts": 26,
         "lib/chat/client.ts": 4,
-        "lib/chat/tool-labels.ts": 22,
+        "lib/chat/tool-labels.ts": 46,
         "lib/chat/tools.ts": 21,
         "lib/compound-interest.ts": 62,
         "lib/credit-card-brands.ts": 98,
+        "lib/credit-card-installments.ts": 10,
         "lib/credit-card-limit.ts": 44,
         "lib/credit-card-timeline.ts": 51,
         "lib/credit-card-view.ts": 98,
@@ -836,7 +837,7 @@
         "lib/db/encrypted-content.ts": 24,
         "lib/db/encrypted-money.ts": 2,
         "lib/db/encryption-checks.ts": 30,
-        "lib/db/index.ts": 136,
+        "lib/db/index.ts": 145,
         "lib/db/keep-alive-fetch.ts": 22,
         "lib/db/key-rotation/cli.ts": 58,
         "lib/db/key-rotation/database.ts": 66,
@@ -868,14 +869,15 @@
         "lib/db/schema/types.ts": 41,
         "lib/db/schema.ts": 18,
         "lib/db/user-schema.ts": 21,
+        "lib/demo/calendar.ts": 10,
         "lib/demo/constants.ts": 2,
-        "lib/demo/contracts.ts": 37,
+        "lib/demo/contracts.ts": 39,
         "lib/demo/fixture-data/accounts.ts": 53,
-        "lib/demo/fixture-data/benchmarks.ts": 17,
+        "lib/demo/fixture-data/benchmarks.ts": 25,
         "lib/demo/fixture-data/categories.ts": 17,
-        "lib/demo/fixture-data/credit-card-charges.ts": 57,
-        "lib/demo/fixture-data/credit-card-installments.ts": 42,
-        "lib/demo/fixture-data/credit-card-limits.ts": 11,
+        "lib/demo/fixture-data/credit-card-charges.ts": 87,
+        "lib/demo/fixture-data/credit-card-installments.ts": 16,
+        "lib/demo/fixture-data/credit-card-limits.ts": 28,
         "lib/demo/fixture-data/financial-goal-allocations.ts": 45,
         "lib/demo/fixture-data/financial-goals.ts": 53,
         "lib/demo/fixture-data/investment-holdings.ts": 38,
@@ -886,9 +888,9 @@
         "lib/demo/fixture-data/monthly-budgets.ts": 30,
         "lib/demo/fixture-data/recurring-templates.ts": 123,
         "lib/demo/fixture-data/support.ts": 251,
-        "lib/demo/fixture-data/transactions.ts": 13,
+        "lib/demo/fixture-data/transactions.ts": 35,
         "lib/demo/fixture-data/transfers.ts": 23,
-        "lib/demo/fixture.ts": 37,
+        "lib/demo/fixture.ts": 54,
         "lib/demo/mode.ts": 6,
         "lib/dialog-illustrations.ts": 24,
         "lib/env.ts": 106,
@@ -1142,7 +1144,8 @@
         "lib/mcp/category-creation.ts": 29,
         "lib/mcp/http.ts": 48,
         "lib/mcp/record-filters.ts": 21,
-        "lib/mcp/register-tools.ts": 17,
+        "lib/mcp/register-tools.ts": 19,
+        "lib/mcp/screen-reads.ts": 140,
         "lib/mcp/server.ts": 18,
         "lib/mcp/tool-support.ts": 101,
         "lib/money-input.ts": 17,
@@ -1183,7 +1186,7 @@
         "lib/server/ai/category-prompt.ts": 110,
         "lib/server/ai/category-suggester.ts": 84,
         "lib/server/ai/chat-inputs.ts": 10,
-        "lib/server/ai/chat-prompt.ts": 29,
+        "lib/server/ai/chat-prompt.ts": 31,
         "lib/server/ai/chat.ts": 44,
         "lib/server/ai/check-connection.ts": 42,
         "lib/server/ai/config.ts": 24,
@@ -1210,7 +1213,7 @@
         "lib/server/balances/readings.ts": 46,
         "lib/server/balances/settings.ts": 26,
         "lib/server/bank-data-status.ts": 29,
-        "lib/server/benchmarks.ts": 86,
+        "lib/server/benchmarks.ts": 87,
         "lib/server/brapi.ts": 83,
         "lib/server/budgets.ts": 79,
         "lib/server/categories.ts": 128,
@@ -1223,7 +1226,7 @@
         "lib/server/credit-card/queries.ts": 104,
         "lib/server/credit-card/showcase.ts": 31,
         "lib/server/credit-card/update-scope.ts": 30,
-        "lib/server/credit-card/validation.ts": 151,
+        "lib/server/credit-card/validation.ts": 142,
         "lib/server/credit-card-bills.ts": 315,
         "lib/server/credit-card.ts": 7,
         "lib/server/daily-expenses.ts": 44,
@@ -1370,7 +1373,7 @@
         "lib/server/report-request.ts": 7,
         "lib/server/reports.ts": 51,
         "lib/server/route-response.ts": 21,
-        "lib/server/runtime.ts": 13,
+        "lib/server/runtime.ts": 7,
         "lib/server/shutdown.ts": 43,
         "lib/server/spending-capacity.ts": 61,
         "lib/server/spending-summary.ts": 122,
@@ -1542,9 +1545,9 @@
         {
           "file": "app/(finance)/credit-card/page.tsx",
           "name": "CreditCardPage",
-          "startLine": 8,
+          "startLine": 9,
           "endLine": 55,
-          "lines": 48
+          "lines": 47
         },
         {
           "file": "app/(finance)/credit-card/page.tsx",
@@ -12091,36 +12094,36 @@
         {
           "file": "components/finance/recurring-auto-generator.tsx",
           "name": "RecurringAutoGenerator",
-          "startLine": 23,
-          "endLine": 75,
-          "lines": 53
+          "startLine": 22,
+          "endLine": 70,
+          "lines": 49
         },
         {
           "file": "components/finance/recurring-auto-generator.tsx",
           "name": "anonymous",
-          "startLine": 35,
-          "endLine": 72,
+          "startLine": 30,
+          "endLine": 67,
           "lines": 38
         },
         {
           "file": "components/finance/recurring-auto-generator.tsx",
           "name": "anonymous",
-          "startLine": 48,
-          "endLine": 65,
+          "startLine": 43,
+          "endLine": 60,
           "lines": 18
         },
         {
           "file": "components/finance/recurring-auto-generator.tsx",
           "name": "anonymous",
-          "startLine": 66,
-          "endLine": 68,
+          "startLine": 61,
+          "endLine": 63,
           "lines": 3
         },
         {
           "file": "components/finance/recurring-auto-generator.tsx",
           "name": "anonymous",
-          "startLine": 69,
-          "endLine": 71,
+          "startLine": 64,
+          "endLine": 66,
           "lines": 3
         },
         {
@@ -20484,8 +20487,8 @@
         {
           "file": "lib/chat/tool-labels.ts",
           "name": "chatToolLabel",
-          "startLine": 14,
-          "endLine": 16,
+          "startLine": 38,
+          "endLine": 40,
           "lines": 3
         },
         {
@@ -20536,6 +20539,20 @@
           "startLine": 93,
           "endLine": 96,
           "lines": 4
+        },
+        {
+          "file": "lib/credit-card-installments.ts",
+          "name": "splitInstallmentAmounts",
+          "startLine": 2,
+          "endLine": 10,
+          "lines": 9
+        },
+        {
+          "file": "lib/credit-card-installments.ts",
+          "name": "anonymous",
+          "startLine": 7,
+          "endLine": 8,
+          "lines": 2
         },
         {
           "file": "lib/credit-card-limit.ts",
@@ -22094,50 +22111,50 @@
         {
           "file": "lib/db/index.ts",
           "name": "createDatabase",
-          "startLine": 36,
-          "endLine": 44,
+          "startLine": 37,
+          "endLine": 45,
           "lines": 9
         },
         {
           "file": "lib/db/index.ts",
           "name": "wrapDatabase",
-          "startLine": 46,
-          "endLine": 49,
+          "startLine": 47,
+          "endLine": 50,
           "lines": 4
         },
         {
           "file": "lib/db/index.ts",
           "name": "getDatabase",
-          "startLine": 58,
-          "endLine": 74,
+          "startLine": 59,
+          "endLine": 75,
           "lines": 17
         },
         {
           "file": "lib/db/index.ts",
           "name": "getFinanceDatabase",
-          "startLine": 76,
-          "endLine": 87,
-          "lines": 12
+          "startLine": 77,
+          "endLine": 95,
+          "lines": 19
         },
         {
           "file": "lib/db/index.ts",
           "name": "initializeDemoDatabase",
-          "startLine": 89,
-          "endLine": 136,
-          "lines": 48
+          "startLine": 97,
+          "endLine": 145,
+          "lines": 49
         },
         {
           "file": "lib/db/index.ts",
           "name": "anonymous",
-          "startLine": 97,
-          "endLine": 123,
+          "startLine": 106,
+          "endLine": 132,
           "lines": 27
         },
         {
           "file": "lib/db/index.ts",
           "name": "anonymous",
-          "startLine": 125,
-          "endLine": 127,
+          "startLine": 134,
+          "endLine": 136,
           "lines": 3
         },
         {
@@ -24066,39 +24083,116 @@
           "lines": 1
         },
         {
-          "file": "lib/demo/fixture-data/credit-card-installments.ts",
+          "file": "lib/demo/calendar.ts",
+          "name": "createDemoCalendar",
+          "startLine": 5,
+          "endLine": 10,
+          "lines": 6
+        },
+        {
+          "file": "lib/demo/calendar.ts",
+          "name": "month",
+          "startLine": 7,
+          "endLine": 7,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/calendar.ts",
+          "name": "date",
+          "startLine": 8,
+          "endLine": 8,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/benchmarks.ts",
+          "name": "getDemoBenchmarkRates",
+          "startLine": 20,
+          "endLine": 25,
+          "lines": 6
+        },
+        {
+          "file": "lib/demo/fixture-data/benchmarks.ts",
+          "name": "shift",
+          "startLine": 22,
+          "endLine": 23,
+          "lines": 2
+        },
+        {
+          "file": "lib/demo/fixture-data/benchmarks.ts",
           "name": "anonymous",
+          "startLine": 23,
+          "endLine": 23,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/credit-card-charges.ts",
+          "name": "anonymous",
+          "startLine": 77,
+          "endLine": 86,
+          "lines": 10
+        },
+        {
+          "file": "lib/demo/fixture-data/credit-card-installments.ts",
+          "name": "buildDemoInstallments",
           "startLine": 6,
-          "endLine": 12,
-          "lines": 7
+          "endLine": 16,
+          "lines": 11
         },
         {
           "file": "lib/demo/fixture-data/credit-card-installments.ts",
           "name": "anonymous",
-          "startLine": 14,
-          "endLine": 20,
-          "lines": 7
+          "startLine": 7,
+          "endLine": 14,
+          "lines": 8
         },
         {
           "file": "lib/demo/fixture-data/credit-card-installments.ts",
           "name": "anonymous",
-          "startLine": 21,
+          "startLine": 8,
+          "endLine": 14,
+          "lines": 7
+        },
+        {
+          "file": "lib/demo/fixture-data/credit-card-limits.ts",
+          "name": "buildDemoCardLimits",
+          "startLine": 12,
+          "endLine": 28,
+          "lines": 17
+        },
+        {
+          "file": "lib/demo/fixture-data/credit-card-limits.ts",
+          "name": "anonymous",
+          "startLine": 18,
           "endLine": 27,
-          "lines": 7
+          "lines": 10
         },
         {
-          "file": "lib/demo/fixture-data/credit-card-installments.ts",
+          "file": "lib/demo/fixture-data/credit-card-limits.ts",
           "name": "anonymous",
-          "startLine": 28,
-          "endLine": 34,
-          "lines": 7
+          "startLine": 22,
+          "endLine": 22,
+          "lines": 1
         },
         {
-          "file": "lib/demo/fixture-data/credit-card-installments.ts",
+          "file": "lib/demo/fixture-data/credit-card-limits.ts",
           "name": "anonymous",
-          "startLine": 35,
-          "endLine": 41,
-          "lines": 7
+          "startLine": 22,
+          "endLine": 22,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/credit-card-limits.ts",
+          "name": "anonymous",
+          "startLine": 24,
+          "endLine": 24,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/credit-card-limits.ts",
+          "name": "anonymous",
+          "startLine": 25,
+          "endLine": 25,
+          "lines": 1
         },
         {
           "file": "lib/demo/fixture-data/investment-position-snapshots.ts",
@@ -24253,6 +24347,118 @@
           "startLine": 194,
           "endLine": 204,
           "lines": 11
+        },
+        {
+          "file": "lib/demo/fixture-data/transactions.ts",
+          "name": "anonymous",
+          "startLine": 7,
+          "endLine": 23,
+          "lines": 17
+        },
+        {
+          "file": "lib/demo/fixture-data/transactions.ts",
+          "name": "anonymous",
+          "startLine": 9,
+          "endLine": 9,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/transactions.ts",
+          "name": "anonymous",
+          "startLine": 9,
+          "endLine": 9,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture-data/transactions.ts",
+          "name": "anonymous",
+          "startLine": 10,
+          "endLine": 22,
+          "lines": 13
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "createDemoFixture",
+          "startLine": 21,
+          "endLine": 54,
+          "lines": 34
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 23,
+          "endLine": 25,
+          "lines": 3
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 31,
+          "endLine": 35,
+          "lines": 5
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 36,
+          "endLine": 38,
+          "lines": 3
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 39,
+          "endLine": 41,
+          "lines": 3
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 45,
+          "endLine": 45,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 46,
+          "endLine": 46,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 47,
+          "endLine": 47,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 49,
+          "endLine": 49,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 50,
+          "endLine": 50,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 51,
+          "endLine": 51,
+          "lines": 1
+        },
+        {
+          "file": "lib/demo/fixture.ts",
+          "name": "anonymous",
+          "startLine": 52,
+          "endLine": 52,
+          "lines": 1
         },
         {
           "file": "lib/demo/mode.ts",
@@ -25153,9 +25359,219 @@
         {
           "file": "lib/mcp/register-tools.ts",
           "name": "registerAllMcpTools",
-          "startLine": 11,
-          "endLine": 17,
+          "startLine": 12,
+          "endLine": 19,
+          "lines": 8
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "projectionRequest",
+          "startLine": 50,
+          "endLine": 56,
           "lines": 7
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "financialSettings",
+          "startLine": 58,
+          "endLine": 70,
+          "lines": 13
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 65,
+          "endLine": 67,
+          "lines": 3
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 68,
+          "endLine": 68,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "registerScreenReads",
+          "startLine": 72,
+          "endLine": 140,
+          "lines": 69
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "read",
+          "startLine": 73,
+          "endLine": 78,
+          "lines": 6
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 80,
+          "endLine": 80,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 81,
+          "endLine": 86,
+          "lines": 6
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 87,
+          "endLine": 87,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 88,
+          "endLine": 88,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 89,
+          "endLine": 89,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 90,
+          "endLine": 90,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 91,
+          "endLine": 91,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 92,
+          "endLine": 92,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 93,
+          "endLine": 93,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 94,
+          "endLine": 94,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 96,
+          "endLine": 96,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 98,
+          "endLine": 98,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 100,
+          "endLine": 100,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 102,
+          "endLine": 102,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 103,
+          "endLine": 106,
+          "lines": 4
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 108,
+          "endLine": 108,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 109,
+          "endLine": 109,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 111,
+          "endLine": 111,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 113,
+          "endLine": 113,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 115,
+          "endLine": 115,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 116,
+          "endLine": 120,
+          "lines": 5
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 125,
+          "endLine": 125,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 130,
+          "endLine": 130,
+          "lines": 1
+        },
+        {
+          "file": "lib/mcp/screen-reads.ts",
+          "name": "anonymous",
+          "startLine": 135,
+          "endLine": 139,
+          "lines": 5
         },
         {
           "file": "lib/mcp/server.ts",
@@ -27219,8 +27635,8 @@
           "file": "lib/server/ai/chat-prompt.ts",
           "name": "buildChatSystemPrompt",
           "startLine": 7,
-          "endLine": 29,
-          "lines": 23
+          "endLine": 31,
+          "lines": 25
         },
         {
           "file": "lib/server/ai/chat.ts",
@@ -27862,71 +28278,71 @@
         {
           "file": "lib/server/benchmarks.ts",
           "name": "toBcbDate",
-          "startLine": 23,
-          "endLine": 26,
+          "startLine": 24,
+          "endLine": 27,
           "lines": 4
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "lastDay",
-          "startLine": 28,
-          "endLine": 31,
+          "startLine": 29,
+          "endLine": 32,
           "lines": 4
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "fetchSgsMonthlyRates",
-          "startLine": 33,
-          "endLine": 46,
+          "startLine": 34,
+          "endLine": 47,
           "lines": 14
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "closesToMonthlyRates",
-          "startLine": 49,
-          "endLine": 57,
+          "startLine": 50,
+          "endLine": 58,
           "lines": 9
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "anonymous",
-          "startLine": 52,
-          "endLine": 55,
+          "startLine": 53,
+          "endLine": 56,
           "lines": 4
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "brapiRangeFor",
-          "startLine": 59,
-          "endLine": 61,
+          "startLine": 60,
+          "endLine": 62,
           "lines": 3
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "anonymous",
-          "startLine": 60,
-          "endLine": 60,
+          "startLine": 61,
+          "endLine": 61,
           "lines": 1
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "fetchIbovespaRates",
-          "startLine": 63,
-          "endLine": 69,
+          "startLine": 64,
+          "endLine": 70,
           "lines": 7
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "settled",
-          "startLine": 71,
-          "endLine": 73,
+          "startLine": 72,
+          "endLine": 74,
           "lines": 3
         },
         {
           "file": "lib/server/benchmarks.ts",
           "name": "getBenchmarkRates",
-          "startLine": 76,
-          "endLine": 86,
+          "startLine": 77,
+          "endLine": 87,
           "lines": 11
         },
         {
@@ -28561,30 +28977,16 @@
         },
         {
           "file": "lib/server/credit-card/validation.ts",
-          "name": "splitInstallmentAmounts",
-          "startLine": 92,
-          "endLine": 100,
-          "lines": 9
-        },
-        {
-          "file": "lib/server/credit-card/validation.ts",
-          "name": "anonymous",
-          "startLine": 97,
-          "endLine": 98,
-          "lines": 2
-        },
-        {
-          "file": "lib/server/credit-card/validation.ts",
           "name": "validateCreditCardChargeDependencies",
-          "startLine": 102,
-          "endLine": 135,
+          "startLine": 93,
+          "endLine": 126,
           "lines": 34
         },
         {
           "file": "lib/server/credit-card/validation.ts",
           "name": "serializeCreditCardCharge",
-          "startLine": 137,
-          "endLine": 151,
+          "startLine": 128,
+          "endLine": 142,
           "lines": 15
         },
         {
@@ -38389,16 +38791,9 @@
         },
         {
           "file": "lib/server/runtime.ts",
-          "name": "getFinanceToday",
-          "startLine": 5,
-          "endLine": 9,
-          "lines": 5
-        },
-        {
-          "file": "lib/server/runtime.ts",
           "name": "getFinanceDefaultMonth",
-          "startLine": 11,
-          "endLine": 13,
+          "startLine": 5,
+          "endLine": 7,
           "lines": 3
         },
         {
@@ -40947,33 +41342,33 @@
   },
   "coverage": {
     "lines": {
-      "covered": 13345,
-      "total": 14551
+      "covered": 13453,
+      "total": 14646
     },
     "statements": {
-      "covered": 15523,
-      "total": 17029
+      "covered": 15656,
+      "total": 17146
     },
     "functions": {
-      "covered": 5051,
-      "total": 5632
+      "covered": 5111,
+      "total": 5688
     },
     "branches": {
-      "covered": 10106,
-      "total": 11975
+      "covered": 10151,
+      "total": 12011
     }
   },
   "duplication": {
-    "totalLines": 63688,
+    "totalLines": 63925,
     "duplicatedLines": 359,
     "fragments": 40
   },
-  "headSha": "d99e6f3769cba00805a21398e4390f5c11fe2d6f",
-  "runId": "52561907892",
+  "headSha": "2873c12050223d287c313e59575dd697df0e83bc",
+  "runId": "52616338858",
   "runAttempt": "1",
   "source": {
-    "commit": "d99e6f3769cba00805a21398e4390f5c11fe2d6f",
-    "runId": "52561907892",
+    "commit": "2873c12050223d287c313e59575dd697df0e83bc",
+    "runId": "52616338858",
     "runAttempt": "1",
     "promotion": "improvements without regressions"
   }
