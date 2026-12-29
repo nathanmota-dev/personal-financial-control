@@ -3,11 +3,16 @@ import { GET } from "@/app/api/reports/export/route";
 import { getReportInitial, getReportView } from "@/lib/server/reports";
 import { csvCents, parseReportCsv } from "@/tests/helpers/report-csv";
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
+});
 
 it("exports only demo fixtures even when the real database configuration is unusable", async () => {
   vi.stubEnv("DEMO_MODE", "true");
   vi.stubEnv("DATABASE_URL", "file:/unavailable-private-database/finance.db");
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-07-16T12:00:00Z"));
   const selection = { mode: "monthly", period: "2026-07" } as const;
   const initial = await getReportInitial(selection);
   const categories = await getReportView(selection, "categories");

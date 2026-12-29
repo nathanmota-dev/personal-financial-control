@@ -1,11 +1,12 @@
 import { z } from "zod";
 
-import { demoBenchmarkRates } from "@/lib/demo/fixture-data/benchmarks";
+import { getDemoBenchmarkRates } from "@/lib/demo/fixture-data/benchmarks";
 import { isDemoMode } from "@/lib/demo/mode";
 import { getServerEnv } from "@/lib/env";
 import type { InvestmentBenchmarkRates } from "@/lib/interfaces/investment-history";
 import { BrapiMarketDataProvider } from "@/lib/server/brapi";
 import { DomainError } from "@/lib/server/errors";
+import { getFinanceDefaultMonth } from "@/lib/server/runtime";
 import { listHistoryMonths } from "@/lib/investment-history";
 
 /** Monthly CDI and IPCA, in % per month, from the Central Bank's SGS. */
@@ -74,7 +75,7 @@ function settled<T>(result: PromiseSettledResult<T>) {
 
 /** Each index fails on its own: an unreachable source leaves only that line out of the chart. */
 export async function getBenchmarkRates(startMonth: string, endMonth: string, options: BenchmarkOptions = {}): Promise<InvestmentBenchmarkRates> {
-  if (isDemoMode()) return demoBenchmarkRates;
+  if (isDemoMode()) return getDemoBenchmarkRates(getFinanceDefaultMonth());
   const fetcher = options.fetcher ?? fetch;
   const token = options.token === undefined ? getServerEnv().BRAPI_API_TOKEN : options.token;
   const [cdi, ipca, ibov] = await Promise.allSettled([

@@ -2,9 +2,11 @@ import { saveBudget, getBudgetOverview, copyPreviousBudgets, removeBudget } from
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { getFinanceDatabase } from "@/lib/db";
+import { DEMO_REFERENCE_DATE } from "@/lib/demo/constants";
 import { accountIds, categoryIds } from "@/lib/demo/fixture";
 import { getCategorySpendingReport, getMonthlyDashboard } from "@/lib/server/dashboard";
 import { getCreditCardOverview } from "@/lib/server/credit-card";
+import { getCreditCardShowcase } from "@/lib/server/credit-card/showcase";
 import { getGoalsDashboard } from "@/lib/server/goals";
 import {
   getInvestmentContributionHistory,
@@ -18,15 +20,20 @@ import { createTransaction, listTransactions } from "@/lib/server/transactions";
 import { listAccounts } from "@/lib/server/accounts";
 import { listCategories } from "@/lib/server/categories";
 import { listTransfers } from "@/lib/server/transfers";
+import { getFinanceDefaultMonth } from "@/lib/server/runtime";
+import { addMonthsToMonth } from "@/lib/utils/finance-month";
 
 const originalDemoMode = process.env.DEMO_MODE;
 
 describe("demo mode", () => {
   beforeAll(() => {
     process.env.DEMO_MODE = "on";
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(`${DEMO_REFERENCE_DATE}T12:00:00Z`));
   });
 
   afterAll(() => {
+    vi.useRealTimers();
     if (originalDemoMode === undefined) {
       delete process.env.DEMO_MODE;
     } else {
@@ -130,5 +137,37 @@ describe("demo mode", () => {
     const transactions = await import("@/lib/server/transactions");
     expect(await transactions.listTransactions({ competenceMonth: "2026-07" }))
       .toEqual(before);
+  });
+
+  it("rolls the demo into the new Brazilian month with nearby transactions and varied card invoices", async () => {
+    const previousDatabase = await getFinanceDatabase();
+    vi.setSystemTime(new Date("2027-01-01T02:59:59Z"));
+    expect(getFinanceDefaultMonth()).toBe("2026-12");
+    const decemberDatabase = await getFinanceDatabase();
+    expect(decemberDatabase).not.toBe(previousDatabase);
+
+    vi.setSystemTime(new Date("2027-01-01T03:00:00Z"));
+    const month = getFinanceDefaultMonth();
+    expect(month).toBe("2027-01");
+    expect(await getFinanceDatabase()).not.toBe(decemberDatabase);
+
+    for (const offset of [-3, -2, -1, 0, 1, 2, 3]) {
+      const competenceMonth = addMonthsToMonth(month, offset);
+      const entries = await listTransactions({ competenceMonth });
+      expect(entries.some((row) => row.type === "income")).toBe(true);
+      expect(entries.some((row) => row.type === "expense")).toBe(true);
+      if (offset > 0) expect(entries.every((row) => row.status === "pending")).toBe(true);
+    }
+
+    for (const firstMonth of [month, addMonthsToMonth(month, 1)]) {
+      const cards = await getCreditCardShowcase(firstMonth);
+      expect(cards).toHaveLength(3);
+      for (const card of cards) {
+        expect(card.invoices.map((invoice) => invoice.month)).toEqual([0, 1, 2].map((offset) => addMonthsToMonth(firstMonth, offset)));
+        const totals = card.invoices.map((invoice) => invoice.totalCents);
+        expect(totals.every((total) => total > 0)).toBe(true);
+        expect(new Set(totals).size).toBe(3);
+      }
+    }
   });
 });

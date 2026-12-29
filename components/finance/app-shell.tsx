@@ -27,7 +27,7 @@ export function AppShell({ children, demoMode, user }: AppShellProps) {
         open={commandPaletteOpen}
         onOpenChange={setCommandPaletteOpen}
       />
-      <RecurringAutoGenerator demoMode={demoMode} />
+      <RecurringAutoGenerator />
       <PluggyDailySync demoMode={demoMode} />
       <div className="flex min-h-screen">
         <FinanceSidebar

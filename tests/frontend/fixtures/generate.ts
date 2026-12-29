@@ -1,3 +1,4 @@
+import "../../e2e/helpers/demo-clock.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { listAccounts } from "@/lib/server/accounts";
 import { listCategories } from "@/lib/server/categories";

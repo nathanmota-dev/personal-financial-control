@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { DEMO_REFERENCE_DATE } from "@/lib/demo/constants";
 import type { ProjectedBalancePeriod } from "@/lib/interfaces/projected-balance";
 import { parseProjectedBalanceSearchParams } from "@/lib/server/projected-balance";
 
@@ -47,9 +46,9 @@ describe.each([
     expect(parse({ period: "end_of_month" })).toEqual({ startDate: "2026-12-01", endDate: "2026-12-31" });
   });
 
-  it("defaults to the reference date in demo mode", () => {
+  it("defaults to the current date in demo mode", () => {
     vi.stubEnv("DEMO_MODE", "true");
-    expect(parse({}).startDate).toBe(DEMO_REFERENCE_DATE);
+    expect(parse({}).startDate).toBe("2026-12-01");
   });
 
   it("keeps explicit dates unchanged", () => {

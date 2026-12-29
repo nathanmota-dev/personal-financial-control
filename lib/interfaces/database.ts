@@ -1,7 +1,7 @@
 import type { AppDb } from "@/lib/db";
 
 export type FinanceDatabaseRuntime = typeof globalThis & {
-  __pfcDemoDatabaseUrl?: Promise<string>;
+  __pfcDemoDatabase?: { month: string; url: Promise<string> };
 };
 
 export type FinanceTransaction = Parameters<Parameters<AppDb["transaction"]>[0]>[0];

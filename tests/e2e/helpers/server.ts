@@ -48,7 +48,7 @@ export async function startFinanceServer(authenticated = false): Promise<Finance
     }
     const launch = (environment: Record<string, string> = {}) => spawn(
       process.execPath,
-      ["--import", path.join(root, "tests/e2e/helpers/brapi.mjs"), ...(authenticated ? ["--import", path.join(root, "tests/e2e/helpers/firebase.mjs"), "--import", path.join(root, "tests/e2e/helpers/pluggy.mjs")] : []), "server.js"],
+      ["--import", path.join(root, "tests/e2e/helpers/brapi.mjs"), ...(authenticated ? ["--import", path.join(root, "tests/e2e/helpers/firebase.mjs"), "--import", path.join(root, "tests/e2e/helpers/pluggy.mjs")] : ["--import", path.join(root, "tests/e2e/helpers/demo-clock.mjs")]), "server.js"],
       {
         cwd: directory,
         env: {

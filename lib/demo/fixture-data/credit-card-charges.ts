@@ -1,5 +1,25 @@
 import type { DemoFixture } from "@/lib/demo/contracts";
-import { accountIds,categoryIds,id } from "./support";
+import { addMonthsToMonth } from "@/lib/utils/finance-month";
+import { DEMO_REFERENCE_MONTH } from "../constants";
+import { accountIds, categoryIds, dateFor, id } from "./support";
+
+const additionalPurchases = [
+  ["credit", "groceries", "Supermercado", -3, 23840, 1],
+  ["credit", "restaurants", "Padaria e café", -2, 6780, 1],
+  ["credit", "food", "Compras para casa", 0, 16435, 1],
+  ["credit", "other", "Cadeira de escritório", -1, 53790, 3],
+  ["credit", "education", "Curso de fotografia", -1, 45600, 4],
+  ["santanderCredit", "transport", "Posto de combustível", -3, 22173, 1],
+  ["santanderCredit", "groceries", "Feira do bairro", -2, 9635, 1],
+  ["santanderCredit", "restaurants", "Almoço de domingo", 0, 18670, 1],
+  ["santanderCredit", "other", "Manutenção do carro", -1, 74850, 3],
+  ["santanderCredit", "leisure", "Ingressos para o teatro", -1, 39870, 4],
+  ["itauCredit", "health", "Farmácia", -3, 7860, 1],
+  ["itauCredit", "transport", "Aplicativo de transporte", -2, 4290, 1],
+  ["itauCredit", "groceries", "Hortifrúti", 0, 11382, 1],
+  ["itauCredit", "health", "Óculos de grau", -1, 58470, 3],
+  ["itauCredit", "leisure", "Equipamento de corrida", -1, 39890, 4],
+] as const;
 
 export const creditCardCharges: DemoFixture["creditCardCharges"] = [
     {
@@ -54,4 +74,14 @@ export const creditCardCharges: DemoFixture["creditCardCharges"] = [
       installmentCount: 5,
       firstInvoiceMonth: "2026-06",
     },
+    ...additionalPurchases.map(([account, category, description, monthOffset, totalAmountCents, installmentCount], index) => ({
+      id: id("e0000000-0000-4000-8000", index + 6),
+      accountId: accountIds[account],
+      categoryId: categoryIds[category],
+      description,
+      purchaseDate: dateFor(addMonthsToMonth(DEMO_REFERENCE_MONTH, monthOffset - 1), 22 + index % 6),
+      totalAmountCents,
+      installmentCount,
+      firstInvoiceMonth: addMonthsToMonth(DEMO_REFERENCE_MONTH, monthOffset),
+    })),
   ];

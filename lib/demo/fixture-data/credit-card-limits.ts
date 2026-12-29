@@ -1,11 +1,28 @@
+import { resolveOpenInvoiceMonth } from "@/lib/dashboard-cards";
 import type { DemoFixture } from "@/lib/demo/contracts";
+import { accounts } from "./accounts";
 import { accountIds } from "./support";
 
-const collectedAt = new Date("2026-07-15T09:00:00.000Z");
+const limits: Readonly<Record<string, number>> = {
+  [accountIds.credit]: 1000000,
+  [accountIds.santanderCredit]: 500000,
+  [accountIds.itauCredit]: 300000,
+};
 
-/** What the bank would report: used equals the demo invoices still to be paid on the reference date. */
-export const creditCardLimits: DemoFixture["creditCardLimits"] = [
-  { accountId: accountIds.credit, limitCents: 1000000, availableCents: 400000, collectedAt },
-  { accountId: accountIds.santanderCredit, limitCents: 500000, availableCents: 200000, collectedAt },
-  { accountId: accountIds.itauCredit, limitCents: 300000, availableCents: 108000, collectedAt },
-];
+export function buildDemoCardLimits(
+  today: string,
+  charges: DemoFixture["creditCardCharges"],
+  installments: DemoFixture["creditCardInstallments"],
+): DemoFixture["creditCardLimits"] {
+  const collectedAt = new Date(`${today}T09:00:00.000Z`);
+  return accounts.flatMap((account) => {
+    const limitCents = limits[account.id];
+    if (!limitCents || !account.creditDueDay) return [];
+    const openMonth = resolveOpenInvoiceMonth(today, account.creditDueDay);
+    const chargeIds = new Set(charges.filter((charge) => charge.accountId === account.id).map((charge) => charge.id));
+    const usedCents = installments
+      .filter((row) => row.invoiceMonth >= openMonth && chargeIds.has(row.chargeId))
+      .reduce((total, row) => total + row.amountCents, 0);
+    return [{ accountId: account.id, limitCents, availableCents: limitCents - usedCents, collectedAt }];
+  });
+}

@@ -16,8 +16,9 @@ https://github.com/user-attachments/assets/7231669f-d421-4bcf-8d39-4849515ff015
 
 ## Experimentar sem configurar nada
 
-O modo demo não precisa de banco nem de Firebase. Os dados são simulados e as
-alterações são temporárias.
+O modo demo não precisa de banco nem de Firebase. Ele abre no mês atual no
+horário de São Paulo, com dados simulados para pelo menos três meses anteriores
+e três posteriores. As alterações são temporárias e a base é recriada na virada do mês.
 
 ```bash
 cp .example.env .env   # depois defina DEMO_MODE="true" no .env

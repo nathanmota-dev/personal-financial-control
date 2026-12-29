@@ -29,9 +29,10 @@ recurringTemplates,
 transactions,
 transfers,
 } from "@/lib/db/schema";
-import { demoFixture } from "@/lib/demo/fixture";
+import { createDemoFixture } from "@/lib/demo/fixture";
 import { getServerEnv } from "@/lib/env";
 import type { FinanceDatabaseRuntime } from "@/lib/interfaces/database";
+import { todayDate } from "@/lib/utils/finance-date";
 
 export function createDatabase(url: string, authToken?: string) {
   const client = createClient({
@@ -51,7 +52,7 @@ function wrapDatabase(client: Client) {
 export type AppDb = ReturnType<typeof createDatabase>;
 
 let cachedDatabase: AppDb | undefined;
-let demoDatabasePromise: Promise<AppDb> | undefined;
+let demoDatabase: { url: Promise<string>; database: Promise<AppDb> } | undefined;
 // Next.js loads separate module instances for pages, actions and route handlers.
 const databaseRuntime = globalThis as FinanceDatabaseRuntime;
 
@@ -80,19 +81,27 @@ export async function getFinanceDatabase() {
     return getDatabase();
   }
 
-  databaseRuntime.__pfcDemoDatabaseUrl ??= initializeDemoDatabase();
+  const today = todayDate();
+  const month = today.slice(0, 7);
+  if (databaseRuntime.__pfcDemoDatabase?.month !== month) {
+    databaseRuntime.__pfcDemoDatabase = { month, url: initializeDemoDatabase(today) };
+  }
+  const { url } = databaseRuntime.__pfcDemoDatabase;
   // Share the storage, keeping each bundle's Drizzle objects in its own runtime.
-  demoDatabasePromise ??= databaseRuntime.__pfcDemoDatabaseUrl.then(createDatabase);
-  return demoDatabasePromise;
+  if (demoDatabase?.url !== url) {
+    demoDatabase = { url, database: url.then(createDatabase) };
+  }
+  return demoDatabase.database;
 }
 
-async function initializeDemoDatabase() {
+async function initializeDemoDatabase(today: string) {
   const demoDirectory = mkdtempSync(join(tmpdir(), "pfc-demo-"));
   const url = `file:${join(demoDirectory, "demo.db")}`;
   const database = createDatabase(url);
 
   try {
     await migrateDatabase(database.$client);
+    const demoFixture = createDemoFixture(today);
 
     await database.transaction(async (transaction) => {
       await transaction
