@@ -4,11 +4,15 @@ Personal Financial app using Next.js, Tailwind Css, Drizzle, SQLite, Turso, Zod,
 
 ---
 
+For every task that changes the front end, make Agent Browser (`agent-browser`) the first validation step after implementation. Run the affected user flow end to end in the app, then actively look for failure cases. Exercise the relevant edge cases, such as empty data, invalid input, error recovery, repeated actions, and different viewport sizes. Fix issues found in the affected flows and retest the fixes and the main flow in Agent Browser. Complete this browser validation before starting the automated suite and quality gates. Report which flows and edge cases you exercised and any browser validation that was blocked.
+
 After every task that changes code, tests, dependencies, or build/runtime/validation configuration, use [quality-gate-safe-delivery](.agents/skills/quality-gate-safe-delivery/SKILL.md). Run `npm run build`, `npm run lint`, `npm run test` (the full suite), `npm run quality:check` and `npm run quality:performance` sequentially. The gate covers type checking, coverage, audits, duplication, code size, helper tests, Playwright E2E and benchmarks; inspect the quality and performance reports before reporting results. Preserve the configured `no-regression` policy and baselines.
 
 If the task makes no changes to code, tests, dependencies, or build/runtime/validation configuration, do not run quality gates, performance checks, build, lint, typecheck, tests, dependency installation, or other npm validation commands. This exemption includes read-only investigations, direct database/API data updates, and documentation-only edits (including this `AGENTS.md`). Verify only the affected data or documentation and report that code validation was not required. If any code-related change is made during the task, the full validation sequence above is required.
 
 When naming branches, committing, pushing or opening/updating pull requests, follow [git-pr-conventions](.agents/skills/git-pr-conventions/SKILL.md).
+
+Before each `git commit`, review the staged diff and verify the exact message against that skill. Use a single-line `type: imperative subject` in lowercase English, with at most six words including the type prefix. Add a scope only if the user explicitly asks for one. Describe the affected area in the subject when it helps. Check the recorded message after committing.
 
 ---
 
