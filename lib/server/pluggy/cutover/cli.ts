@@ -1,7 +1,8 @@
-import { basename, join } from "node:path";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 
 import type { AppDb } from "@/lib/db";
+import { databaseTargetName } from "@/lib/db/database-target";
 import type { PluggyApi } from "@/lib/interfaces/pluggy";
 import type { CutoverCliIo, CutoverCommand, CutoverPlan, CutoverReport, CutoverTableCounts } from "@/lib/interfaces/pluggy-cutover";
 import { updateAccount } from "@/lib/server/accounts";
@@ -14,11 +15,6 @@ import { buildCutoverReport } from "./report";
 type CutoverCliDeps = { db: AppDb; client: PluggyApi | null; databaseUrl: string; io: CutoverCliIo; rootDirectory: string };
 
 const usage = () => new DomainError("CUTOVER_INVALID_ARGUMENTS", "Usage: pluggy:cutover [clean] [--dry-run | --apply --confirm-target=<name>] | report --label=<name> | compare --before=<name> --after=<name> | adjust --account-id=<id> --initial-balance-cents=<n> [--apply --confirm-target=<name>]");
-
-/** The name to pass back in `--confirm-target`. It never includes credentials. */
-export function databaseTargetName(url: string) {
-  return url.startsWith("file:") ? basename(url.slice("file:".length)) : new URL(url).hostname;
-}
 
 function readFlags(argv: string[]) {
   try {

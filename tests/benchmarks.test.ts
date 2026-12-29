@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { demoBenchmarkRates } from "@/lib/demo/fixture-data/benchmarks";
 import { brapiRangeFor, closesToMonthlyRates, fetchSgsMonthlyRates, getBenchmarkRates } from "@/lib/server/benchmarks";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
@@ -61,7 +60,16 @@ describe("benchmark rates", () => {
     const fetcher = routedFetcher({ sgs4391: json([]), sgs433: json([]) });
     expect(await getBenchmarkRates("2026-01", "2026-02", { fetcher, token: null })).toEqual({ cdi: {}, ipca: {}, ibov: null });
     vi.stubEnv("DEMO_MODE", "true");
-    expect(await getBenchmarkRates("2026-01", "2026-02", { fetcher })).toBe(demoBenchmarkRates);
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-08T12:00:00Z"));
+      const rates = await getBenchmarkRates("2026-12", "2027-01", { fetcher });
+      expect(rates.cdi?.["2026-12"]).toBe(0.0109);
+      expect(rates.ipca?.["2026-12"]).toBe(0.0031);
+      expect(rates.ibov?.["2027-01"]).toBe(0.0158);
+    } finally {
+      vi.useRealTimers();
+    }
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 });

@@ -44,10 +44,10 @@ describe.each(["UTC", "America/Sao_Paulo", "Pacific/Kiritimati", "America/Los_An
     expect([calendarDate.getFullYear(), calendarDate.getMonth() + 1, calendarDate.getDate()]).toEqual(day.split("-").map(Number));
   });
 
-  it("keeps the fixed date in demo mode", () => {
+  it("uses the Brazilian date in demo mode", () => {
     vi.stubEnv("DEMO_MODE", "true");
     vi.setSystemTime(new Date("2026-12-31T22:30:00-03:00"));
-    expect([getFinanceToday(), getFinanceDefaultMonth()]).toEqual(["2026-07-16", "2026-07"]);
+    expect([getFinanceToday(), getFinanceDefaultMonth()]).toEqual(["2026-12-31", "2026-12"]);
   });
 
   it("dates a reserve without a stored date by the Brazilian day of its last update", () => {

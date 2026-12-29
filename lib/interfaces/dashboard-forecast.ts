@@ -1,3 +1,4 @@
+import type { DashboardForecastSummary } from "@/lib/interfaces/dashboard";
 import type { BalanceForecast, OpenBalanceForecast } from "@/lib/interfaces/balance-forecast";
 import type { BankDataStatus } from "@/lib/interfaces/bank-data-status";
 import type { OverdueBillsData } from "@/lib/interfaces/overdue-bills";
@@ -19,7 +20,7 @@ export type VariableSpendingEstimate = {
   remainingCents: number;
 };
 
-export type DashboardForecastProps = { month: string; forecast: BalanceForecast; variable: VariableSpendingEstimate };
+export type DashboardForecastProps = DashboardForecastSummary & { variable: VariableSpendingEstimate };
 export type DashboardForecastPartsProps = { forecast: OpenBalanceForecast };
 export type DashboardForecastNotesProps = { month: string; forecast: OpenBalanceForecast; variable: VariableSpendingEstimate };
 export type DashboardForecastPart = { key: string; label: string; amountCents: number; sign: "" | "+" | "−" | "="; colorClassName: string | null };

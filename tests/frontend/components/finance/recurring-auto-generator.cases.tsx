@@ -15,19 +15,19 @@ function prepareGenerator() {
 
 it("generates each month once per session across navigations", async () => {
   prepareGenerator();
-  const first = renderUI(<RecurringAutoGenerator demoMode={false} />);
+  const first = renderUI(<RecurringAutoGenerator />);
   await waitFor(() => expect(generateRecurringTransactionsAction).toHaveBeenCalledTimes(1));
   expect(generateRecurringTransactionsAction).toHaveBeenCalledWith("2026-05");
   first.unmount();
 
   navigation.pathname = "/transactions";
-  const second = renderUI(<RecurringAutoGenerator demoMode={false} />);
+  const second = renderUI(<RecurringAutoGenerator />);
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(generateRecurringTransactionsAction).toHaveBeenCalledTimes(1);
   second.unmount();
 
   resetRecurringGeneration();
-  renderUI(<RecurringAutoGenerator demoMode={false} />);
+  renderUI(<RecurringAutoGenerator />);
   await waitFor(() => expect(generateRecurringTransactionsAction).toHaveBeenCalledTimes(2));
 });
 
@@ -38,11 +38,11 @@ it("retries a month whose generation failed", async () => {
     error: { message: "Falha temporária." },
   } as never);
 
-  const first = renderUI(<RecurringAutoGenerator demoMode={false} />);
+  const first = renderUI(<RecurringAutoGenerator />);
   await waitFor(() => expect(generateRecurringTransactionsAction).toHaveBeenCalledTimes(1));
   await new Promise((resolve) => setTimeout(resolve, 0));
   first.unmount();
 
-  renderUI(<RecurringAutoGenerator demoMode={false} />);
+  renderUI(<RecurringAutoGenerator />);
   await waitFor(() => expect(generateRecurringTransactionsAction).toHaveBeenCalledTimes(2));
 });

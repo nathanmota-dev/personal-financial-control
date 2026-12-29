@@ -8,8 +8,8 @@ import type { DashboardTotals } from "@/lib/interfaces/dashboard";
 const SEGMENTS: { key: DashboardMonthResultKey; label: string; colorClassName: string }[] = [
   { key: "fixed", label: "Gastos fixos", colorClassName: "bg-chart-5" },
   { key: "variable", label: "Gastos variáveis", colorClassName: "bg-chart-1" },
-  { key: "investments", label: "Investimentos", colorClassName: "bg-chart-3" },
-  { key: "free", label: "Sobra do mês", colorClassName: "bg-success" },
+  { key: "investments", label: "Aportes líquidos", colorClassName: "bg-chart-3" },
+  { key: "free", label: "Saldo livre", colorClassName: "bg-success" },
 ];
 
 function percentOf(cents: number, baseCents: number) {

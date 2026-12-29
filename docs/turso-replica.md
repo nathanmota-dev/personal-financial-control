@@ -44,13 +44,15 @@ Os endpoints `GET /api/database/sync` (estado) e `POST /api/database/sync` (sinc
 
 Guarde a chave fora do computador. O arquivo da réplica é reconstruível; a chave não é recuperada pelo Turso. Sincronização também propaga exclusões e não substitui um backup histórico.
 
+Se a chave vazou, siga [Trocar a chave de criptografia](troca-de-chave.md). A troca grava no banco remoto, mesmo com `TURSO_REPLICA_PATH` configurado, e exige um caminho de réplica novo em cada computador, porque a réplica anterior pertence à chave antiga. Apague os arquivos dela ao final.
+
 Para reconstruir uma réplica, pare o processo e escolha um novo caminho. Não abra o arquivo com outro cliente SQLite durante o uso. A identidade local impede reutilizar a réplica para outro banco ou outra chave.
 
 ## Travas e reversão
 
 Um arquivo `.lock` reserva a réplica para um processo. Desenvolvimento e produção devem usar caminhos distintos se rodarem juntos. O encerramento normal libera a trava. Depois de uma interrupção abrupta, confirme que o PID registrado na trava não está mais em execução antes de remover **somente** o `.lock`. O app não remove automaticamente uma trava potencialmente ativa.
 
-Para voltar ao acesso remoto direto, remova `TURSO_REPLICA_PATH` e reinicie. Não é necessário alterar nem restaurar o Turso. Migrações, seed e importação por CLI usam a conexão de origem, sem abrir a réplica ativa.
+Para voltar ao acesso remoto direto, remova `TURSO_REPLICA_PATH` e reinicie. Não é necessário alterar nem restaurar o Turso. Migrações, seed, importação e troca de chave por CLI usam a conexão de origem, sem abrir a réplica ativa.
 
 ## Validação reproduzível
 

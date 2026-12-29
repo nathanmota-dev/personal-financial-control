@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- Adapter preserves Drizzle's public generic API; runtime dispatch uses its table metadata. */
 import { withContentIndexes } from "@/lib/db/content-indexes";
+import { adoptPreviousIndexes } from "@/lib/db/previous-indexes";
 import { indexedPredicate,matches,parsePredicate } from "@/lib/db/content-query";
 import { captureChanges,isTrackedTable,readDeletedLinks } from "@/lib/db/change-capture";
 import { replicaError } from "@/lib/db/replica-errors";
@@ -51,6 +52,7 @@ export function protectContentPersistence<T extends object>(database: T, insideT
       const run = async (db: any) => {
         if (operation === "insert") {
           const inputs = (Array.isArray(values) ? values : [values]).map((row) => withContentIndexes(table, row, true));
+          await adoptPreviousIndexes(db, table, conflict?.set ? [...inputs, withContentIndexes(table, { ...inputs[0], ...conflict.set })] : inputs);
           let statement = db.insert(table).values(inputs);
           if (conflict) {
             const target = conflict.target ? (Array.isArray(conflict.target) ? conflict.target.map(targetColumn) : targetColumn(conflict.target)) : undefined;
@@ -78,7 +80,9 @@ export function protectContentPersistence<T extends object>(database: T, insideT
         const links = tracked && operation === "delete" ? await readDeletedLinks(db, table, rows) : undefined;
         // Started together: the remote client sends them in a single request, in this order.
         const changes = await Promise.all(rows.map(async (row: any) => {
-          let statement = operation === "delete" ? db.delete(table) : db.update(table).set(withContentIndexes(table, { ...row, ...values }));
+          const next = operation === "update" ? withContentIndexes(table, { ...row, ...values }) : undefined;
+          if (next) await adoptPreviousIndexes(db, table, [next]);
+          let statement = next ? db.update(table).set(next) : db.delete(table);
           const primaryKey = Object.entries(columns).find(([, column]) => column.primary);
           if (!primaryKey) throw new Error("Content mutations require a primary key.");
           statement = statement.where(eq(primaryKey[1], row[primaryKey[0]]));

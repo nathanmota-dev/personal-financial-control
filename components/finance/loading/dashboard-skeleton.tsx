@@ -20,8 +20,8 @@ export function DashboardSkeleton() {
           <LoadingPanel>
             <LoadingBar className="h-4 w-28" />
             <LoadingBar className="h-[52px] w-64" />
-            <LoadingRows count={1} columns={4} />
-            <div className="space-y-2 border-t border-border pt-4"><LoadingBar className="h-3 w-4/5" /><LoadingBar className="h-3 w-3/5" /><LoadingBar className="h-3 w-full" /></div>
+            <LoadingBar className="h-2.5 w-full" />
+            <LoadingRows count={1} columns={5} />
           </LoadingPanel>
           <div className="grid gap-6 xl:grid-cols-[calc(329/704*100%)_minmax(0,1fr)]">
             <LoadingPanel><LoadingBar className="h-10 w-40" /><LoadingBar className="h-[172px] w-full rounded-[14px]" /></LoadingPanel>
@@ -33,8 +33,6 @@ export function DashboardSkeleton() {
           <LoadingPanel><LoadingBar className="h-10 w-40" /><LoadingRows count={3} columns={2} /></LoadingPanel>
         </div>
       </div>
-
-      <LoadingPanel><LoadingBar className="h-4 w-36" /><LoadingBar className="h-10 w-56" /><LoadingBar className="h-2.5 w-full" /><LoadingRows count={1} columns={5} /></LoadingPanel>
 
       <div className="grid gap-6 min-[100.0625rem]:gap-5 xl:grid-cols-[minmax(0,658fr)_minmax(0,436fr)]">
         <Card className="min-w-0 rounded-[20px] border-border bg-card xl:h-[704px] min-[100.0625rem]:h-[600px] min-[100.0625rem]:py-5">

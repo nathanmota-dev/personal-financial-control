@@ -17,13 +17,15 @@ transactions,
 transfers,
 } from "@/lib/db/schema";
 
+type Identified<T> = T & { id: string };
+
 export type DemoFixture = {
-  accounts: Array<typeof accounts.$inferInsert>;
+  accounts: Array<Identified<typeof accounts.$inferInsert>>;
   categories: Array<typeof categories.$inferInsert>;
-  recurringTemplates: Array<typeof recurringTemplates.$inferInsert>;
+  recurringTemplates: Array<Identified<typeof recurringTemplates.$inferInsert>>;
   transactions: Array<typeof transactions.$inferInsert>;
   transfers: Array<typeof transfers.$inferInsert>;
-  creditCardCharges: Array<typeof creditCardCharges.$inferInsert>;
+  creditCardCharges: Array<Identified<typeof creditCardCharges.$inferInsert>>;
   creditCardInstallments: Array<typeof creditCardInstallments.$inferInsert>;
   creditCardLimits: Array<typeof creditCardLimits.$inferInsert>;
   investmentPortfolio: Array<typeof investmentPortfolio.$inferInsert>;

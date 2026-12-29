@@ -1,17 +1,17 @@
+import { getEncryptionKey } from "@/lib/crypto/keys";
 import {
 createCipheriv,
 createDecipheriv,
 randomBytes,
 } from "node:crypto";
 
+export { parseEncryptionKey } from "@/lib/crypto/keys";
+
 const ALGORITHM = "aes-256-gcm";
 const VERSION = "pfc:v1";
 const IV_LENGTH = 12;
 const AUTH_TAG_LENGTH = 16;
-const KEY_LENGTH = 32;
 const INTEGER_PATTERN = /^-?(?:0|[1-9]\d*)$/;
-const BASE64_PATTERN = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
-let ephemeralDemoKey: Buffer | undefined;
 
 function encode(value: Buffer) {
   return value.toString("base64url");
@@ -25,41 +25,6 @@ function decode(value: string) {
   }
 
   return decoded;
-}
-
-export function parseEncryptionKey(encodedKey: string) {
-  const normalized = encodedKey.trim();
-
-  if (!BASE64_PATTERN.test(normalized)) {
-    throw new Error("DATA_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
-  }
-
-  const key = Buffer.from(normalized, "base64");
-
-  if (key.length !== KEY_LENGTH) {
-    throw new Error("DATA_ENCRYPTION_KEY must be a base64-encoded 32-byte key.");
-  }
-
-  return key;
-}
-
-export function getEncryptionKey() {
-  const encodedKey = process.env.DATA_ENCRYPTION_KEY;
-
-  if (!encodedKey) {
-    const demoMode = ["true", "1", "yes", "on"].includes(
-      process.env.DEMO_MODE?.trim().toLowerCase() ?? ""
-    );
-
-    if (demoMode) {
-      ephemeralDemoKey ??= randomBytes(KEY_LENGTH);
-      return ephemeralDemoKey;
-    }
-
-    throw new Error("DATA_ENCRYPTION_KEY is required to access monetary data.");
-  }
-
-  return parseEncryptionKey(encodedKey);
 }
 
 function assertMoneyValue(value: number) {

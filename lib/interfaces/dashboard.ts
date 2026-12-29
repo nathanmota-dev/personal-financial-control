@@ -102,7 +102,8 @@ export type CategorySpendingChartsProps = {
   size?: "default" | "expanded";
 };
 export type DashboardActionsProps = { month: string };
-export type DashboardDetailsProps = Pick<DashboardData, "cards" | "bills" | "housing" | "investmentOverview" | "variableEstimate"> & Pick<DashboardForecastData, "forecast"> & { month: string };
+export type DashboardForecastSummary = Pick<DashboardForecastData, "forecast" | "bankStatus"> & { month: string; totals: DashboardTotals };
+export type DashboardDetailsProps = Pick<DashboardData, "cards" | "bills" | "housing" | "investmentOverview" | "variableEstimate"> & DashboardForecastSummary;
 export type DashboardBalancesProps = { accounts: DashboardAccountBalance[] };
 export type DashboardPortfolioProps = Pick<DashboardData, "investmentOverview">;
 export type DashboardCategoryDistribution = ReturnType<typeof import("@/lib/dashboard-categories").buildDashboardCategoryDistribution>;

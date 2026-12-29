@@ -91,7 +91,7 @@ export async function openReplica(env: ServerEnv): Promise<ReplicaRuntime> {
 
 export function getReplicaRuntime(env = getServerEnv()) {
   const configuration = createHash("sha256").update(JSON.stringify([
-    env.DATABASE_URL, env.TOKEN, env.DATA_ENCRYPTION_KEY, env.TURSO_REPLICA_PATH, env.TURSO_SYNC_INTERVAL,
+    env.DATABASE_URL, env.TOKEN, env.DATA_ENCRYPTION_KEY, env.DATA_ENCRYPTION_KEY_PREVIOUS, env.TURSO_REPLICA_PATH, env.TURSO_SYNC_INTERVAL,
   ])).digest("hex");
   if (shared.__pfcReplica && shared.__pfcReplica.configuration !== configuration) {
     throw new Error("Replica configuration changed. Restart the server before using another database.");

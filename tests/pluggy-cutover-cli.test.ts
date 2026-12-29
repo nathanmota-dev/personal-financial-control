@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { databaseTargetName } from "@/lib/db/database-target";
 import { pluggySettings } from "@/lib/db/schema";
 import type { PluggyApi, PluggyRemoteBill, PluggyRemoteTransaction } from "@/lib/interfaces/pluggy";
 import type { CutoverReport } from "@/lib/interfaces/pluggy-cutover";
@@ -8,7 +9,7 @@ import { createCreditCardCharge } from "@/lib/server/credit-card/mutations";
 import { getAccountById } from "@/lib/server/accounts";
 import { createCategory } from "@/lib/server/categories";
 import { compareCutoverReports, renderCutoverComparison } from "@/lib/server/pluggy/cutover/compare";
-import { assertTargetConfirmed, databaseTargetName, parseCutoverArgs, runCutoverCli } from "@/lib/server/pluggy/cutover/cli";
+import { assertTargetConfirmed, parseCutoverArgs, runCutoverCli } from "@/lib/server/pluggy/cutover/cli";
 import { buildCutoverReport } from "@/lib/server/pluggy/cutover/report";
 import { pluggyRuntime } from "@/lib/server/pluggy/config";
 import { runPluggySync } from "@/lib/server/pluggy/sync";

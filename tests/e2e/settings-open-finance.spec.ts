@@ -38,6 +38,7 @@ test("compares the app with the bank balance without changing anything, and date
   await expect(row.getByRole("button", { name: /Ajustar/ })).toHaveCount(0);
   await page.goto(`${finance.url}/dashboard`);
   await expect(page.getByRole("region", { name: "Saldo previsto" })).toContainText("Parte do saldo do banco de");
+  await page.getByRole("region", { name: "Saldo previsto" }).getByText("Ver detalhes").click();
   await expect(page.getByText(/^Dados do banco atualizados em/)).toBeVisible();
 });
 

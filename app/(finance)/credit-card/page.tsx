@@ -1,5 +1,6 @@
 import { CreditCardView } from "@/components/finance/credit-card-view";
 import { requirePageSession } from "@/lib/auth/server";
+import { isDemoMode } from "@/lib/demo/mode";
 import { isValidMonth } from "@/lib/finance-ui";
 import { listCategories } from "@/lib/server/categories";
 import { getCreditCardDefaultMonth, getCreditCardLimits, getCreditCardOverview, getCreditCardShowcase } from "@/lib/server/credit-card";
@@ -27,9 +28,8 @@ export default async function CreditCardPage({
     | undefined;
 
   try {
-    // Without a requested month, open the invoice still to be paid: past its due date it is the next one.
     const today = getFinanceToday();
-    if (!isValidMonth(monthParam)) month = await getCreditCardDefaultMonth(today, cardParam);
+    if (!isValidMonth(monthParam) && !isDemoMode()) month = await getCreditCardDefaultMonth(today, cardParam);
     const cards = await getCreditCardShowcase(month);
     // An unknown or missing card falls back to the first one.
     const selectedCardId = cards.find((card) => card.id === cardParam)?.id ?? cards[0]?.id;

@@ -1,9 +1,7 @@
 import { requirePageSession } from "@/lib/auth/server";
 
-import { BankDataStatusNotice } from "@/components/finance/bank-data-status-notice";
 import { DashboardActions } from "@/components/finance/dashboard-actions";
 import { DashboardCharts } from "@/components/finance/dashboard-charts";
-import { DashboardMonthResult } from "@/components/finance/dashboard-month-result";
 import { OverdueBillsNotice } from "@/components/finance/overdue-bills-notice";
 import { isValidMonth } from "@/lib/finance-ui";
 import type { DashboardPageProps } from "@/lib/interfaces/dashboard";
@@ -32,7 +30,7 @@ export default async function DashboardPage({
             Visão mensal
           </h1>
           <p className="mt-2 text-xs text-content">
-            Acompanhe o saldo previsto, as contas a pagar e o resultado do mês.
+            Acompanhe receitas, despesas, investimentos e o saldo disponível do período.
           </p>
         </div>
         <div className="pt-[5px]">
@@ -40,11 +38,12 @@ export default async function DashboardPage({
         </div>
       </header>
 
-      {ahead.bankStatus ? <BankDataStatusNotice status={ahead.bankStatus} /> : null}
       <OverdueBillsNotice data={ahead.overdue} />
 
       <DashboardDetails
         forecast={ahead.forecast}
+        bankStatus={ahead.bankStatus}
+        totals={resolved.dashboard.totals}
         variableEstimate={resolved.variableEstimate}
         cards={resolved.cards}
         bills={resolved.bills}
@@ -52,8 +51,6 @@ export default async function DashboardPage({
         month={month}
         investmentOverview={resolved.investmentOverview}
       />
-
-      <DashboardMonthResult totals={resolved.dashboard.totals} />
 
       <DashboardCharts
         evolution={resolved.evolution.map((item) => ({

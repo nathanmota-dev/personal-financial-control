@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { useDatabaseSync } from "@/lib/database-sync-context";
 
 import { generateRecurringTransactionsAction } from "@/app/actions/finance";
-import { DEMO_REFERENCE_MONTH } from "@/lib/demo/constants";
 import {
 extractErrorMessage,
 formatMonthLabel,
@@ -20,17 +19,13 @@ finishRecurringGeneration,
 
 const autoGeneratePaths = new Set(["/dashboard", "/transactions", "/recurring"]);
 
-export function RecurringAutoGenerator({ demoMode }: { demoMode: boolean }) {
+export function RecurringAutoGenerator() {
   const { canWrite, status } = useDatabaseSync();
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
   const monthParam = searchParams.get("month");
-  const month = isValidMonth(monthParam)
-    ? monthParam
-    : demoMode
-      ? DEMO_REFERENCE_MONTH
-      : getDefaultMonth();
+  const month = isValidMonth(monthParam) ? monthParam : getDefaultMonth();
 
   useEffect(() => {
     if (!canWrite || !autoGeneratePaths.has(pathname)) {

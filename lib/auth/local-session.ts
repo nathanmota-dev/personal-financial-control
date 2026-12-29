@@ -1,33 +1,27 @@
-import { createHmac, hkdfSync, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { performance } from "node:perf_hooks";
 import { z } from "zod";
+import { derivedKey, getEncryptionKey } from "@/lib/crypto/keys";
 import { SESSION_SECONDS } from "./config";
 import { maxLockTimeoutMinutes } from "./lock-timeout";
 import type { LocalSession, LockSettings, UnlockSession } from "@/lib/interfaces/local-auth";
 
 // Stable across Next bundles in the same server process, new after a restart.
 export const bootId = `${process.pid}:${performance.timeOrigin}`;
-const keys = new Map<string, Buffer>();
-function key(purpose: string) {
-  let result = keys.get(purpose);
-  if (!result) {
-    const secret = Buffer.from(process.env.DATA_ENCRYPTION_KEY ?? "", "base64");
-    if (secret.length !== 32) throw new Error("Invalid DATA_ENCRYPTION_KEY");
-    result = Buffer.from(hkdfSync("sha256", secret, "pfc:v2", purpose, 32));
-    keys.set(purpose, result);
-  }
-  return result;
+/** Cookies are signed and checked with the current key only: whoever has a replaced key must not be able to forge a session. */
+function signature(value: string, purpose: "session" | "unlock") {
+  return createHmac("sha256", derivedKey(purpose, getEncryptionKey())).update(value);
 }
 export function signCookie(payload: LocalSession | UnlockSession, purpose: "session" | "unlock") {
   const value = Buffer.from(JSON.stringify(payload)).toString("base64url");
-  return `${value}.${createHmac("sha256", key(purpose)).update(value).digest("base64url")}`;
+  return `${value}.${signature(value, purpose).digest("base64url")}`;
 }
 function readCookie(value: string | undefined, purpose: "session" | "unlock"): unknown {
   if (!value || value.length > 8000) return null;
-  const [payload, signature, extra] = value.split(".");
-  if (!payload || !signature || extra !== undefined || !/^[\w-]+$/.test(signature)) return null;
-  const expected = createHmac("sha256", key(purpose)).update(payload).digest();
-  const supplied = Buffer.from(signature, "base64url");
+  const [payload, encoded, extra] = value.split(".");
+  if (!payload || !encoded || extra !== undefined || !/^[\w-]+$/.test(encoded)) return null;
+  const expected = signature(payload, purpose).digest();
+  const supplied = Buffer.from(encoded, "base64url");
   if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) return null;
   try { return JSON.parse(Buffer.from(payload, "base64url").toString()); } catch { return null; }
 }

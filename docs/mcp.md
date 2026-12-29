@@ -1,7 +1,7 @@
 # Servidor MCP do Personal Financial Control
 
 O app disponibiliza um servidor MCP local em `POST /api/mcp`. Ele permite que um
-cliente compatível, como o Codex, consulte referências e administre receitas,
+cliente compatível, como o Codex, consulte as telas financeiras e administre receitas,
 despesas e compras de cartão sem acessar diretamente as tabelas do banco.
 
 ## Configuração rápida
@@ -425,8 +425,53 @@ e retorna `CATEGORY_RESERVED`.
 
 ## Consultas
 
-As consultas são somente leitura e contam os valores como a tela de relatórios:
-lançamentos cancelados e pagamentos de fatura ficam de fora, e compras de cartão
+### Consultas e simulações por tela
+
+Para "quanto tenho em reserva?", consulte `get_emergency_reserve` e leia
+`projection.currentBalanceCents`. Para "quanto tenho investido?", consulte
+`get_investment_overview` e informe a carteira
+(`portfolioCents`), a reserva (`reserve.amountCents`) e o total combinado
+(`totalCents`). A reserva já está no total. A projeção nula em
+`get_emergency_reserve` indica falta de configuração.
+
+| Ferramenta | Consulta |
+| --- | --- |
+| `get_financial_settings` | contas, cartões e categorias, inclusive arquivados, e vínculo bancário |
+| `get_emergency_reserve` | reserva de emergência |
+| `get_reserve_history` | histórico de aportes e resgates |
+| `get_investment_overview` | total investido e distribuição |
+| `get_investment_history` | histórico de investimentos e índices |
+| `list_investment_positions` | posições da carteira |
+| `get_investment_asset` | detalhes do ativo |
+| `get_net_worth` | evolução do patrimônio |
+| `get_goals` | metas |
+| `get_goal` | detalhes da meta |
+| `get_dashboard` | painel mensal |
+| `get_account_balances` | saldos por conta |
+| `get_dashboard_forecast` | previsão e contas vencidas |
+| `get_housing` | moradia |
+| `get_recurring` | recorrências e pagamentos |
+| `list_transfers` | transferências |
+| `get_credit_card_limits` | limites dos cartões |
+| `get_credit_card_overview` | detalhes da fatura |
+| `get_predictability` | previsibilidade |
+| `get_projected_balance` | saldo projetado |
+| `get_report` | relatório mensal ou anual |
+| `calculate_net_salary` | salário líquido |
+| `calculate_pj_income` | renda PJ |
+| `calculate_compound_interest` | juros compostos |
+
+Use `competenceMonth` (YYYY-MM) no painel, saldos, previsão, moradia,
+recorrências e transferências. O padrão é o mês atual. Previsibilidade usa
+`month` e a fatura detalhada exige `invoiceMonth`. Relatórios usam `period`
+(YYYY ou YYYY-MM). Para projetar um intervalo, use `period=custom`,
+`startDate` e `endDate` (até 366 dias). Consulte `list_investment_positions`
+para obter `assetId` e `get_goals` para `goalId`. O histórico de investimentos
+pode consultar índices externos. As simulações não salvam dados.
+
+### Gastos por competência
+
+O resumo de gastos segue a tela de relatórios. Os lançamentos cancelados e pagamentos de fatura ficam de fora, e compras de cartão
 entram no mês da fatura de cada parcela, não no mês da compra.
 
 ### `get_spending_summary`
@@ -572,7 +617,7 @@ nas telas. Os gastos variáveis esperados também não entram.
 O MCP não cria nem altera contas, transferências, investimentos, recorrências,
 faturas ou pagamentos. Categorias podem ser criadas, mas não renomeadas, arquivadas
 ou excluídas, e as regras de categorização aprendidas não podem ser listadas nem
-removidas pelo MCP. As consultas não informam saldos de contas. Também não faz upload, leitura ou classificação
+removidas pelo MCP. Também não faz upload, leitura ou classificação
 de PDFs. Essas operações continuam fora do servidor MCP.
 
 ## Teste HTTP básico
