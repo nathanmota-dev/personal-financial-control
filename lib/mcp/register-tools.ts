@@ -1,3 +1,4 @@
+import { registerScreenReads } from "@/lib/mcp/screen-reads";
 import type { AppDb } from "@/lib/db";
 import type { McpToolRegistrar } from "@/lib/interfaces/mcp-tool-registrar";
 import { handler, requireCommonTransaction, requireNonCreditAccount } from "@/lib/mcp/tool-support";
@@ -14,4 +15,5 @@ export function registerAllMcpTools(server: McpToolRegistrar, database?: AppDb) 
   registerMcpCreditCardTools({ server, handler, database });
   registerMcpCategoryTools({ server, handler, database });
   registerMcpInsightTools({ server, handler, database });
+  registerScreenReads({ server, handler, database });
 }

@@ -1,3 +1,7 @@
+import { investmentHoldings } from "@/lib/db/schema";
+import { createGoal } from "@/lib/server/goals";
+import { createInvestmentHolding } from "@/lib/server/investment-portfolio";
+import { configureInvestmentPortfolio, setBankReserveAmount } from "@/lib/server/investments";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createAccount } from "@/lib/server/accounts";
@@ -75,7 +79,8 @@ describe("MCP HTTP security and protocol", () => {
 
     const listed = await handleMcpRequest(request(rpc("tools/list"), { token }));
     const listPayload = await listed.json();
-    expect(listPayload.result.tools).toHaveLength(18);
+    expect(listPayload.result.tools).toHaveLength(42);
+    expect(listPayload.result.tools.slice(18)).toEqual(Array(24).fill(expect.objectContaining({ annotations: expect.objectContaining({ readOnlyHint: true }) })));
     expect(listPayload.result.tools.find((tool: { name: string }) => tool.name === "list_transactions").annotations.readOnlyHint).toBe(true);
     expect(listPayload.result.tools.find((tool: { name: string }) => tool.name === "delete_transaction").annotations.destructiveHint).toBe(true);
     expect(listPayload.result.tools.find((tool: { name: string }) => tool.name === "create_transaction").inputSchema.required).toContain("idempotencyKey");
@@ -291,4 +296,67 @@ describe("MCP insight tools", () => {
       await cleanup();
     }
   });
+});
+
+it("reads financial screens through MCP without writing or double-counting the reserve", async () => {
+  const { db, cleanup } = await createTestDatabase();
+  try {
+    await createAccount({ name: "Money", type: "checking", initialBalanceCents: 1000 }, db);
+    await configureInvestmentPortfolio({ checkpointBalanceCents: 5000, checkpointDate: "2026-01-01", expectedMonthlyRateBps: 0 }, db);
+    const asset = await createInvestmentHolding({ name: "ETF", assetClass: "equities", instrumentType: "etf", currentValueCents: 2000 }, db);
+    const { goal } = await createGoal({ name: "Laptop", category: "electronics", targetAmountCents: 10000 }, db);
+    const changes = async () => (await db.$client.execute("SELECT total_changes()")).rows[0][0];
+    const before = await changes();
+    const read = async (name: string, args = {}) => {
+      const result = await callTool(db, name, args);
+      expect(result.structuredContent, name).toMatchObject({ ok: true });
+      return result.structuredContent.data;
+    };
+    expect((await read("get_emergency_reserve")).projection.currentBalanceCents).toBe(5000);
+    expect(await read("get_investment_overview")).toMatchObject({ portfolioCents: 2000, totalCents: 7000, reserve: { amountCents: 5000 } });
+    expect((await read("get_investment_asset", { assetId: asset.id })).name).toBe("ETF");
+    expect((await read("get_goal", { goalId: goal.id })).goal.name).toBe("Laptop");
+    for (const name of [
+      "get_reserve_history", "get_investment_history", "list_investment_positions", "get_net_worth", "get_goals",
+      "get_dashboard", "get_account_balances", "get_dashboard_forecast", "get_housing", "get_recurring",
+      "list_transfers", "get_credit_card_limits", "get_predictability",
+    ]) await read(name);
+    await read("get_credit_card_overview", { invoiceMonth: "2026-01" });
+    await read("get_projected_balance", { period: "custom", startDate: "2026-01-01", endDate: "2026-01-10", includeSavings: true });
+    await read("get_report", { period: "2026" });
+    await read("get_report", { period: "2026-01" });
+    await read("calculate_net_salary", { grossCents: 500000, dependents: 0, discountsCents: 0, benefitsCents: 0 });
+    await read("calculate_pj_income", { revenueCents: 500000, regime: "mei", activity: "commerce", annex: 1, dependents: 0 });
+    await read("calculate_compound_interest", { initialAmountCents: 100, monthlyContributionCents: 0, interestRate: 1, interestRatePeriod: "monthly", investmentPeriod: 1, investmentPeriodUnit: "years" });
+    expect((await callTool(db, "get_report", { period: "2026-13" })).isError).toBe(true);
+    expect((await callTool(db, "get_projected_balance", { period: "custom" })).isError).toBe(true);
+    expect(await changes()).toBe(before);
+  } finally {
+    await cleanup();
+  }
+});
+
+it("splits bank positions and restricts financial settings to public fields", async () => {
+  const { db, cleanup } = await createTestDatabase();
+  try {
+    const category = await createCategory({ name: "Legacy", group: "income" }, db);
+    await archiveCategory(category.id, db);
+    await createAccount({ name: "Checking", type: "checking", initialBalanceCents: 0 }, db);
+    const settings = (await callTool(db, "get_financial_settings", {})).structuredContent.data;
+    expect(settings.categories).toContainEqual(expect.objectContaining({ id: category.id, isArchived: true }));
+    expect(settings.accounts[0]).not.toHaveProperty("nameHash");
+    await db.insert(investmentHoldings).values({
+      name: "CDB", assetClass: "fixed_income", instrumentType: "cdb", currentValueCents: 9000,
+      externalAssetId: "bank-asset", valueAsOf: "2026-01-01",
+    });
+    await setBankReserveAmount({ reserveAmountCents: 3000 }, db);
+    expect((await callTool(db, "get_emergency_reserve", {})).structuredContent.data).toMatchObject({
+      projection: { source: "bank", currentBalanceCents: 3000 }, destinations: [],
+    });
+    expect((await callTool(db, "get_investment_overview", {})).structuredContent.data).toMatchObject({
+      totalCents: 9000, portfolioCents: 6000, reserve: { amountCents: 3000 },
+    });
+  } finally {
+    await cleanup();
+  }
 });
