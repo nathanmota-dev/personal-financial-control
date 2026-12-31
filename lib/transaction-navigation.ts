@@ -15,7 +15,7 @@ export function transactionSaveDestination({
   if (
     afterCategorization &&
     transaction?.categoryId === null &&
-    payload.categoryId
+    (payload.categoryId || payload.refundCategoryId)
   ) {
     return afterCategorization;
   }

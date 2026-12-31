@@ -1,9 +1,10 @@
 import { encryptedBoolean, encryptedInteger, encryptedText, encryptedTimestamp } from "@/lib/db/encrypted-content";
 import { encryptionChecks } from "@/lib/db/encryption-checks";
+import { sql } from "drizzle-orm";
 import { index, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { accounts, categories, timestampColumns } from "./accounts";
 import { recordId, referenceColumn } from "./columns";
-import { pluggyAccountKinds, pluggyCategoryRuleDirections, pluggyLedgerOutcomes, pluggySyncRunStatuses } from "./enums";
+import { bankDirections, categoryRuleMatchTypes, pluggyAccountKinds, pluggyCategoryRuleDirections, pluggyLedgerOutcomes, pluggySyncRunStatuses } from "./enums";
 
 export const pluggyItems = sqliteTable("pluggy_items", {
   id: recordId(),
@@ -84,18 +85,21 @@ export const pluggySettings = sqliteTable("pluggy_settings", {
   ...timestampColumns("pluggy_settings"),
 }, (table) => [...encryptionChecks(table)]);
 
-/** One category per bank description and direction, learned from the user's own choices. */
+/** One category per bank description, match type and direction, always from the user's own choices. */
 export const pluggyCategoryRules = sqliteTable("pluggy_category_rules", {
   id: recordId(),
   normalizedDescription: encryptedText("normalized_description", "pluggy_category_rules.normalized_description").notNull(),
   normalizedDescriptionHash: text("normalized_description_hash"),
   direction: encryptedText("direction", "pluggy_category_rules.direction", { enum: pluggyCategoryRuleDirections }).notNull(),
   directionHash: text("direction_hash"),
+  /** Null compares the whole description, which is how every rule worked before this column existed. */
+  matchType: encryptedText("match_type", "pluggy_category_rules.match_type", { enum: categoryRuleMatchTypes }),
   categoryId: referenceColumn("category_id", () => categories.id, "restrict").notNull(),
   ...timestampColumns("pluggy_category_rules"),
 }, (table) => [
   ...encryptionChecks(table),
-  uniqueIndex("pluggy_category_rules_description_direction_unique").on(table.normalizedDescriptionHash, table.directionHash),
+  uniqueIndex("pluggy_category_rules_description_direction_unique").on(table.normalizedDescriptionHash, table.directionHash).where(sql`${table.matchType} IS NULL`),
+  uniqueIndex("pluggy_category_rules_contains_direction_unique").on(table.normalizedDescriptionHash, table.directionHash).where(sql`${table.matchType} IS NOT NULL`),
   index("pluggy_category_rules_category_idx").on(table.categoryId),
 ]);
 
@@ -117,4 +121,23 @@ export const pluggyCategorySuggestions = sqliteTable("pluggy_category_suggestion
   ...encryptionChecks(table),
   uniqueIndex("pluggy_category_suggestions_description_direction_unique").on(table.normalizedDescriptionHash, table.directionHash),
   index("pluggy_category_suggestions_category_idx").on(table.categoryId),
+]);
+
+/**
+ * A transfer recorded from one bank only, then edited or deleted by the user before the other bank reported its side.
+ * It keeps the bank's own values, so the late side is recognized instead of creating the transfer again.
+ */
+export const pluggyTransferHolds = sqliteTable("pluggy_transfer_holds", {
+  id: recordId(),
+  /** Kept after the transfer is deleted, so it is not a foreign key. */
+  transferId: text("transfer_id").notNull(),
+  knownAccountId: referenceColumn("known_account_id", () => accounts.id, "cascade").notNull(),
+  /** The side that is still missing. */
+  direction: encryptedText("direction", "pluggy_transfer_holds.direction", { enum: bankDirections }).notNull(),
+  amountCents: encryptedInteger("amount_cents", "pluggy_transfer_holds.amount_cents").notNull(),
+  transferDate: encryptedText("transfer_date", "pluggy_transfer_holds.transfer_date").notNull(),
+  ...timestampColumns("pluggy_transfer_holds"),
+}, (table) => [
+  ...encryptionChecks(table),
+  uniqueIndex("pluggy_transfer_holds_transfer_unique").on(table.transferId),
 ]);

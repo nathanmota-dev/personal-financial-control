@@ -15,6 +15,7 @@ export type ReportEntry = {
   id: string; month: string; description: string; amountCents: number;
   type: string; status: string; source: "transaction" | "installment";
   category: string; categoryId: string; account: string;
+  isRefund?: boolean;
 };
 export type ReportResult = ReportPeriod & {
   months: string[]; series: { month: string; metrics: ReportMetrics; hasMovements: boolean }[];

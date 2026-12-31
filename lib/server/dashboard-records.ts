@@ -8,23 +8,37 @@ import type { DashboardAccountBalance, DashboardExpense } from "@/lib/interfaces
 import type { DashboardCardsData } from "@/lib/interfaces/dashboard-cards";
 import { serializeTimestamps } from "@/lib/server/finance";
 
+/** Entries tied to a recurrence by a link. A dismissed link only records a pair that the user undid. */
+async function readRecurringLinks(db: AppDb) {
+  const links = await db.query.recurringOccurrenceLinks.findMany({ columns: { transactionId: true, creditCardChargeId: true, kind: true } });
+  return new Set(links.filter((link) => link.kind !== "dismissed").map((link) => link.transactionId ?? link.creditCardChargeId));
+}
+
+/** Money given back lowers the spending of its category in the month it came in, instead of being income. */
+function asSpending<TCategory, TRow extends { type: string; amountCents: number; refundCategoryId: string | null; category: TCategory; refundCategory: TCategory }>({ refundCategory, ...row }: TRow) {
+  if (!row.refundCategoryId || row.type !== "income") return { ...row, isRefund: false };
+  return { ...row, type: "expense" as const, amountCents: -row.amountCents, category: refundCategory, isRefund: true };
+}
+
 export async function readDashboardRecords(months: string[], db: AppDb) {
-  const [rows, installments, payments] = await Promise.all([
+  const [rows, installments, payments, recurring] = await Promise.all([
     db.query.transactions.findMany({
       where: inArray(transactions.competenceMonth, months),
-      with: { category: true, account: true },
+      with: { category: true, refundCategory: true, account: true },
     }),
     db.query.creditCardInstallments.findMany({
       where: inArray(creditCardInstallments.invoiceMonth, months),
       with: { charge: { with: { category: true, account: true } } },
     }),
     db.query.creditCardBillPayments.findMany({ columns: { transactionId: true } }),
+    readRecurringLinks(db),
   ]);
   const paymentIds = new Set(payments.map((payment) => payment.transactionId));
-  const activeTransactions = rows.filter((row) => row.status !== "cancelled" && !paymentIds.has(row.id));
+  const activeTransactions = rows.filter((row) => row.status !== "cancelled" && !paymentIds.has(row.id)).map(asSpending);
   const expenses: DashboardExpense[] = activeTransactions.filter((row) => row.type === "expense").map((row) => ({
     id: row.id, amountCents: row.amountCents, description: row.description,
     expenseDate: row.transactionDate, competenceMonth: row.competenceMonth,
+    isRecurring: !row.isRefund && Boolean(row.recurringTemplateId || recurring.has(row.id)), isRefund: row.isRefund,
     category: row.category ? serializeTimestamps(row.category) : null,
     account: row.account ? serializeTimestamps(row.account) : null,
   }));
@@ -32,6 +46,7 @@ export async function readDashboardRecords(months: string[], db: AppDb) {
     expenses.push({
       id: row.id, amountCents: row.amountCents, description: row.charge.description,
       expenseDate: row.charge.purchaseDate, competenceMonth: row.invoiceMonth,
+      isRecurring: recurring.has(row.chargeId),
       category: row.charge.category ? serializeTimestamps(row.charge.category) : null,
       account: row.charge.account ? serializeTimestamps(row.charge.account) : null,
     });

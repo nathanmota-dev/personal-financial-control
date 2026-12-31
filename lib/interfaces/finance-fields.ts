@@ -56,6 +56,7 @@ export type CreditCardPurchaseDialogProps = {
   trigger?: ReactNode;
   commandId?: string | null;
 };
+export type CreditCardCategoryFieldsProps = Pick<CreditCardPurchaseDialogProps, "charge" | "categories"> & { defaultCategoryId: string };
 export type StatusDotBadgeProps = {
   children: ReactNode;
   tone: string;

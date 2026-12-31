@@ -142,6 +142,6 @@ it("knows every table that references a category", async () => {
   // A new "RESTRICT" table here also needs a check in isCategoryInUse.
   expect(rows.map((row) => `${row.name}:${row.on_delete}`)).toEqual([
     "credit_card_charges:RESTRICT", "monthly_budgets:RESTRICT", "pluggy_category_rules:RESTRICT",
-    "pluggy_category_suggestions:CASCADE", "recurring_templates:RESTRICT", "transactions:RESTRICT",
+    "pluggy_category_suggestions:CASCADE", "recurring_templates:RESTRICT", "transactions:RESTRICT", "transactions:RESTRICT",
   ]);
 });

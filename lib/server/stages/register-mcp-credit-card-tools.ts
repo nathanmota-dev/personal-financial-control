@@ -1,6 +1,6 @@
 import type { RegisterMcpCreditCardToolsContext } from "@/lib/interfaces/stages/register-mcp-credit-card-tools";
 import { matchesRecordFilters,recordFilterFields } from "@/lib/mcp/record-filters";
-import { chargeFields,createAnnotations,destructiveAnnotations,readAnnotations } from "@/lib/mcp/tool-support";
+import { categoryScopeField,changesSomething,chargeFields,createAnnotations,destructiveAnnotations,nothingChanged,readAnnotations } from "@/lib/mcp/tool-support";
 import { getFinanceDatabase } from "@/lib/db";
 import { getAccountById } from "@/lib/server/accounts";
 import {
@@ -64,12 +64,11 @@ const chargeUpdateSchema = z.object({
     kind: chargeFields.kind.optional(),
     notes: chargeFields.notes,
     firstInvoiceMonth: chargeFields.firstInvoiceMonth,
-  }).refine((values) => Object.entries(values).some(([key, value]) => key !== "id" && value !== undefined), {
-    message: "At least one field must be changed.",
-  });
+    categoryScope: categoryScopeField,
+  }).refine(changesSomething, nothingChanged);
 
 server.registerTool("update_credit_card_charge", {
-    description: "Partially update a card charge and recalculate its installments.",
+    description: "Partially update a card charge and recalculate its installments. A new category applies only to this charge unless categoryScope=\"future\" is passed, which the human must ask for.",
     inputSchema: chargeUpdateSchema,
     annotations: destructiveAnnotations,
   }, handler(async (input) => updateCreditCardCharge(input, database)));

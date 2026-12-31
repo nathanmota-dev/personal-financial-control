@@ -2,6 +2,7 @@
 
 import { DialogContent } from "@/components/finance/privacy/privacy-dialog-content";
 
+import { chosenCategoryScope } from "@/lib/category-scope";
 import type { CreditCardPurchaseDialogProps } from "@/lib/interfaces/finance-fields";
 import { Pencil, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -65,7 +66,7 @@ export function CreditCardPurchaseDialog({
       };
 
       if (charge) {
-        await updateCreditCardChargeAction({ id: charge.id, ...payload });
+        await updateCreditCardChargeAction({ id: charge.id, ...payload, ...chosenCategoryScope(formData) });
         toast.success("Compra do cartão atualizada.");
       } else {
         await createCreditCardChargeAction(payload);

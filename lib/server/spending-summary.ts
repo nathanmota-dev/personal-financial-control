@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { getFinanceDatabase, type AppDb } from "@/lib/db";
+import { expenseGroupOf } from "@/lib/expense-groups";
 import { isValidMonth } from "@/lib/finance-ui";
 import type { SpendingCategoryTotal, SpendingEntry, SpendingSummary, SpendingTotals } from "@/lib/interfaces/spending-summary";
 import { isPendingCategory } from "@/lib/pending-category";
@@ -39,7 +40,7 @@ function monthRange(fromMonth: string, toMonth: string) {
   return months;
 }
 
-/** Same rule as the dashboard: an expense outside the fixed and variable groups, or in the placeholder, is uncategorized. */
+/** Whether it still needs a category: an expense outside the fixed and variable groups, or in the placeholder, is uncategorized. */
 function isUncategorized(type: string, category: CategoryRow) {
   if (!category || isPendingCategory(category)) return true;
   return type === "expense" && category.group !== "fixed_expense" && category.group !== "variable_expense";
@@ -54,15 +55,16 @@ function describe(category: CategoryRow, account: AccountRow, type: string) {
 }
 
 function spendingEntries(records: Records): SpendingEntry[] {
+  const groups = new Map(records.expenses.map((expense) => [expense.id, expenseGroupOf(expense)]));
   const fromTransactions = records.activeTransactions.map((row): SpendingEntry => ({
     id: row.id, source: "transaction", month: row.competenceMonth, date: row.transactionDate,
     description: row.description, amountCents: row.amountCents, type: row.type, status: row.status,
-    ...describe(row.category, row.account, row.type),
+    ...describe(row.category, row.account, row.type), expenseGroup: groups.get(row.id) ?? null, isRefund: row.isRefund,
   }));
   const fromInstallments = records.installments.map((row): SpendingEntry => ({
     id: row.id, source: "card_installment", month: row.invoiceMonth, date: row.charge.purchaseDate,
     description: row.charge.description, amountCents: row.amountCents, type: "expense", status: "installment",
-    ...describe(row.charge.category, row.charge.account, "expense"),
+    ...describe(row.charge.category, row.charge.account, "expense"), expenseGroup: groups.get(row.id) ?? null, isRefund: false,
   }));
   return [...fromTransactions, ...fromInstallments];
 }
@@ -82,8 +84,8 @@ function addToTotals(totals: SpendingTotals, entry: SpendingEntry) {
   if (entry.type === "investment_withdrawal") totals.investmentWithdrawalCents += entry.amountCents;
   if (entry.type !== "expense") return;
   totals.expenseCents += entry.amountCents;
-  if (entry.isUncategorized) totals.uncategorizedExpenseCents += entry.amountCents;
-  else if (entry.categoryGroup === "fixed_expense") totals.fixedExpenseCents += entry.amountCents;
+  if (entry.expenseGroup === "unclassified") totals.uncategorizedExpenseCents += entry.amountCents;
+  else if (entry.expenseGroup === "fixed") totals.fixedExpenseCents += entry.amountCents;
   else totals.variableExpenseCents += entry.amountCents;
 }
 
@@ -108,7 +110,7 @@ function summarize(entries: SpendingEntry[], months: string[]) {
 
 /**
  * Income, expenses and investment flows per category and month, counted like the reports page:
- * cancelled entries and card bill payments are left out, and card purchases count in their invoice month.
+ * a recurrence makes an expense fixed, a refund is a negative expense, cancelled entries and card bill payments are left out, and card purchases count in their invoice month.
  */
 export async function getSpendingSummary(input: SpendingSummaryInput, database?: AppDb): Promise<SpendingSummary> {
   const toMonth = input.toMonth ?? input.fromMonth;

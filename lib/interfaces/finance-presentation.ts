@@ -1,3 +1,4 @@
+import type { FinanceActionResult } from "@/lib/interfaces/finance-actions";
 import type { ReactNode } from "react";
 
 export type FinanceMetricProps = {
@@ -22,6 +23,20 @@ export type FinanceEmptyStateProps = {
   title: string;
   description: string;
   action?: ReactNode;
+};
+
+export type ConfirmActionDialogProps = {
+  eyebrow: string;
+  /** Also names the button that opens the dialog. */
+  title: string;
+  description: string;
+  successMessage: string;
+  onConfirm: () => Promise<FinanceActionResult<unknown>>;
+  trigger?: ReactNode;
+  confirmLabel?: string;
+  pendingLabel?: string;
+  illustration?: string;
+  variant?: "default" | "destructive";
 };
 
 export type ErrorPanelProps = {

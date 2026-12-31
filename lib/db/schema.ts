@@ -13,6 +13,7 @@ export { type AccountType,type AllocationType,type CategoryGroup,type CreditCard
 export { authorizedUsers, userOnboarding } from "./user-schema";
 
 export { monthlyBudgets } from "./schema/budgets";
-export { pluggyAccountKinds, pluggyCategoryRuleDirections, pluggyLedgerOutcomes, pluggySyncRunStatuses, recurringOccurrenceLinkKinds } from "./schema/enums";
-export { pluggyAccountLinks, pluggyCategoryRules, pluggyCategorySuggestions, pluggyImportLedger, pluggyItems, pluggySettings, pluggySyncRuns } from "./schema/pluggy";
+export { bankDirections, categoryRuleMatchTypes, changeHistoryActions, changeHistoryEntities, changeHistoryOrigins, pluggyAccountKinds, pluggyCategoryRuleDirections, pluggyLedgerOutcomes, pluggySyncRunStatuses, recurringOccurrenceLinkKinds } from "./schema/enums";
+export { pluggyAccountLinks, pluggyCategoryRules, pluggyCategorySuggestions, pluggyImportLedger, pluggyItems, pluggySettings, pluggySyncRuns, pluggyTransferHolds } from "./schema/pluggy";
+export { changeHistory } from "./schema/change-history";
 export { aiSettings } from "./schema/ai";

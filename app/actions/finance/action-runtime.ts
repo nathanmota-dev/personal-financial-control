@@ -1,3 +1,4 @@
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import type { FinanceActionResult } from "@/lib/interfaces/finance-actions";
 import { DomainError } from "@/lib/server/errors";
 import { revalidatePath } from "next/cache";
@@ -19,6 +20,8 @@ export function revalidateFinanceViews() {
     "/reserve",
     "/goals",
     "/credit-card",
+    "/settings/rules",
+    "/settings/history",
   ].forEach((path) => {
     revalidatePath(path);
   });
@@ -71,11 +74,16 @@ export function actionError(error: unknown) {
   };
 }
 
+/** For the actions that let the error reach the form. */
+export async function runScreenChange<T>(operation: () => Promise<T>): Promise<T> {
+  const data = await runWithChangeOrigin("screen", operation);
+  revalidateFinanceViews();
+  return data;
+}
+
 export async function runFinanceAction<T>(operation: () => Promise<T>): Promise<FinanceActionResult<T>> {
   try {
-    const data = await operation();
-    revalidateFinanceViews();
-    return { ok: true, data };
+    return { ok: true, data: await runScreenChange(operation) };
   } catch (error) {
     return { ok: false, error: actionError(error) };
   }

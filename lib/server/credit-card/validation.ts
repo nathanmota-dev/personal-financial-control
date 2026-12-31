@@ -1,4 +1,5 @@
 import type { AppDb } from "@/lib/db";
+import { scopedUpdateFields } from "@/lib/server/scoped-update-fields";
 import { getFinanceDatabase } from "@/lib/db";
 import {
 creditCardChargeKinds,
@@ -31,9 +32,7 @@ export const createCreditCardChargeSchema = z.object({
   installmentPlan: z.array(z.object({ amountCents: z.number().int(), invoiceMonth: z.string().transform(normalizeCompetenceMonth) })).optional(),
 });
 
-export const updateCreditCardChargeSchema = createCreditCardChargeSchema.omit({ installmentPlan: true }).partial().extend({
-  id: z.string().uuid(),
-});
+export const updateCreditCardChargeSchema = createCreditCardChargeSchema.omit({ installmentPlan: true }).partial().extend(scopedUpdateFields);
 
 export type CreateCreditCardChargeInput = z.input<typeof createCreditCardChargeSchema>;
 

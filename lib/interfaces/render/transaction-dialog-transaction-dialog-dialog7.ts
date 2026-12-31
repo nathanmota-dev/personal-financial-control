@@ -5,6 +5,7 @@ export interface TransactionDialogDialog7Props {
   trigger: import("react").ReactNode;
   transaction: import("@/lib/interfaces/transactions").TransactionRow | undefined;
   accounts: import("@/lib/interfaces/transactions").TransactionAccountOption[];
+  categories: import("@/lib/interfaces/transactions").TransactionCategoryOption[];
   startTransition: import("react").TransitionStartFunction;
   onSubmit: (formData: FormData) => Promise<void>;
   formId: string;

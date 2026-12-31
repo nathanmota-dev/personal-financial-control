@@ -76,9 +76,14 @@ vi.mock("@/lib/server/transactions", () => ({
   createTransaction: vi.fn(),
   deleteTransaction: vi.fn(),
   updateTransaction: vi.fn(),
+  updateTransactionsCategory: vi.fn(),
 }));
 import * as service9 from "@/lib/server/transfers";
-vi.mock("@/lib/server/transfers", () => ({ createTransfer: vi.fn() }));
+vi.mock("@/lib/server/transfers", () => ({ createTransfer: vi.fn(), deleteTransfer: vi.fn(), updateTransfer: vi.fn() }));
+import * as service10 from "@/lib/server/pluggy/category-rule-management";
+vi.mock("@/lib/server/pluggy/category-rule-management", () => ({ deleteCategoryRule: vi.fn(), updateCategoryRule: vi.fn() }));
+import * as service11 from "@/lib/server/change-history/undo";
+vi.mock("@/lib/server/change-history/undo", () => ({ undoChange: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireActionSession: vi.fn() }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 const payload = { id: "record-1", name: "Test", amountCents: 12345 };
@@ -180,6 +185,60 @@ const cases = [
     service: service9.createTransfer,
     args: [payload],
     forwarded: [payload],
+    wrapped: true,
+    output: "result",
+  },
+  {
+    name: "updateTransferAction",
+    action: actions.updateTransferAction,
+    service: service9.updateTransfer,
+    args: [payload],
+    forwarded: [payload],
+    wrapped: true,
+    output: "result",
+  },
+  {
+    name: "deleteTransferAction",
+    action: actions.deleteTransferAction,
+    service: service9.deleteTransfer,
+    args: ["record-1"],
+    forwarded: ["record-1"],
+    wrapped: true,
+    output: "null",
+  },
+  {
+    name: "updateTransactionsCategoryAction",
+    action: actions.updateTransactionsCategoryAction,
+    service: service8.updateTransactionsCategory,
+    args: [payload],
+    forwarded: [payload],
+    wrapped: true,
+    output: "result",
+  },
+  {
+    name: "updateCategoryRuleAction",
+    action: actions.updateCategoryRuleAction,
+    service: service10.updateCategoryRule,
+    args: [payload],
+    forwarded: [payload],
+    wrapped: true,
+    output: "result",
+  },
+  {
+    name: "deleteCategoryRuleAction",
+    action: actions.deleteCategoryRuleAction,
+    service: service10.deleteCategoryRule,
+    args: ["record-1"],
+    forwarded: ["record-1"],
+    wrapped: true,
+    output: "result",
+  },
+  {
+    name: "undoChangeAction",
+    action: actions.undoChangeAction,
+    service: service11.undoChange,
+    args: ["record-1"],
+    forwarded: ["record-1"],
     wrapped: true,
     output: "result",
   },
@@ -550,6 +609,8 @@ describe("finance action boundary", () => {
           "/reserve",
           "/goals",
           "/credit-card",
+          "/settings/rules",
+          "/settings/history",
         ]);
     });
     it(`${entry.name} stops unauthorized mutations before service calls`, async () => {

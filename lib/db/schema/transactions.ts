@@ -42,6 +42,8 @@ export const transactions = sqliteTable(
     id: recordId(),
     accountId: referenceColumn("account_id", () => accounts.id, "restrict").notNull(),
     categoryId: referenceColumn("category_id", () => categories.id, "restrict"),
+    /** Only on income: the expense category this money gives back. The entry then reduces that spending and is not income. */
+    refundCategoryId: referenceColumn("refund_category_id", () => categories.id, "restrict"),
     recurringTemplateId: referenceColumn("recurring_template_id", () => recurringTemplates.id, "set null"),
     type: encryptedText("type", "transactions.type", { enum: transactionTypes }).notNull(),
     status: encryptedText("status", "transactions.status", { enum: transactionStatuses }).notNull().$defaultFn(() => "posted"),
@@ -71,6 +73,7 @@ export const transactions = sqliteTable(
     ...encryptionChecks(table),
     index("transactions_account_idx").on(table.accountId),
     index("transactions_category_idx").on(table.categoryId),
+    index("transactions_refund_category_idx").on(table.refundCategoryId),
     index("transactions_competence_idx").on(table.competenceMonthHash),
     uniqueIndex("transactions_import_fingerprint_unique").on(table.importFingerprintHash),
     uniqueIndex("transactions_recurring_month_unique").on(

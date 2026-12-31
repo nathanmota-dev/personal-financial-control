@@ -16,6 +16,7 @@ export function reportEntries(records: ReportRecords): ReportEntry[] {
       id: row.id, month: row.competenceMonth, description: row.description, amountCents: row.amountCents,
       type: row.type, status: row.status, source: "transaction",
       categoryId: row.category?.id ?? "uncategorized", category: row.category?.name ?? "Sem categoria", account: row.account?.name ?? "Conta ausente",
+      isRefund: row.isRefund,
     })),
     ...records.installments.map((row): ReportEntry => ({
       id: row.id, month: row.invoiceMonth, description: row.charge.description, amountCents: row.amountCents,
@@ -67,7 +68,7 @@ export function buildReport(selection: ReportPeriod, today: string, records: Rep
     partial: period === today.slice(0, mode === "monthly" ? 7 : 4),
     future: period > today.slice(0, mode === "monthly" ? 7 : 4),
     averageDivisor: months.length, averageIncomeCents: months.length ? totals.incomeCents / months.length : null,
-    pending: { count: pending.length, amountCents: pending.reduce((sum, row) => sum + row.amountCents, 0) },
+    pending: { count: pending.length, amountCents: pending.reduce((sum, row) => sum + Math.abs(row.amountCents), 0) },
     categories: reportCategoryTotals(entries, previousEntries), entries,
   };
 }

@@ -71,21 +71,25 @@ async function applyTransactionUpdate(
   return updateSingleTransactionInTransaction(id, existing, values, transactionDb);
 }
 
+/** Lets another service, such as undoing a change, update an entry inside its own database transaction. */
+export async function updateTransactionInTransaction(
+  input: z.input<typeof updateTransactionSchema>,
+  transactionDb: TransactionDbTransaction
+) {
+  const { id, categoryScope, ...rawValues } = updateTransactionSchema.parse(input);
+  const existing = await getTransactionById(id, transactionDb);
+  const updated = await applyTransactionUpdate(id, rawValues, existing, transactionDb);
+  await followReserveShare(transactionDb, existing, updated);
+  await learnFromTransactionUpdate(transactionDb, existing, updated, { categoryId: rawValues.categoryId, categoryScope });
+  return serializeTimestamps(updated);
+}
+
 export async function updateTransaction(
   input: z.input<typeof updateTransactionSchema>,
   database?: AppDb
 ) {
   const db = await resolveDb(database);
-  const parsedInput = updateTransactionSchema.parse(input);
-  const { id, ...rawValues } = parsedInput;
-
-  return db.transaction(async (transactionDb) => {
-    const existing = await getTransactionById(id, transactionDb);
-    const updated = await applyTransactionUpdate(id, rawValues, existing, transactionDb);
-    await followReserveShare(transactionDb, existing, updated);
-    await learnFromTransactionUpdate(transactionDb, existing, updated);
-    return serializeTimestamps(updated);
-  });
+  return db.transaction((transactionDb) => updateTransactionInTransaction(input, transactionDb));
 }
 
 export function isEffectiveInvestmentWithdrawal(
@@ -126,8 +130,12 @@ export async function deleteTransactionInTransaction(
 
   if (relation?.isExpense) {
     invariant(link, "TRANSACTION_FUNDING_LINK_NOT_FOUND", "O vínculo da despesa não existe mais.", 500);
+    // First, so the change history still sees that this expense was paid with investments.
+    await database.delete(transactions).where(eq(transactions.id, id));
     await deleteFundingPairInTransaction(link, database);
-  } else if (isEffectiveInvestmentWithdrawal(existing)) {
+    return;
+  }
+  if (isEffectiveInvestmentWithdrawal(existing)) {
     await reverseInvestmentReductionForTransaction(id, database);
   }
 

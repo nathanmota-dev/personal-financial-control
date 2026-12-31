@@ -197,7 +197,7 @@ export async function updateCreditCardCharge(
         })
       : await replaceInstallments(tx, parsedInput.id, installmentAmounts, firstInvoiceMonth);
 
-    await learnFromChargeUpdate(tx, existing, updatedCharge);
+    await learnFromChargeUpdate(tx, existing, { categoryId: parsedInput.categoryId, categoryScope: parsedInput.categoryScope });
 
     return serializeCreditCardCharge(updatedCharge, account, category, installments);
   });

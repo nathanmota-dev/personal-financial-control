@@ -1,3 +1,5 @@
+import { expenseGroupOf } from "@/lib/expense-groups";
+import type { ExpenseGroupKey } from "@/lib/interfaces/expense-groups";
 import type { DashboardExpense, DashboardMonth, DashboardTransaction } from "@/lib/interfaces/dashboard";
 import type { CategorySpendingItem } from "@/lib/interfaces/recurring";
 import { isPendingCategory } from "@/lib/pending-category";
@@ -9,9 +11,10 @@ export function aggregateDashboardMonth(competenceMonth: string, transactions: D
   const incomeCents = sumType("income");
   const investmentContributionCents = sumType("investment_contribution");
   const investmentWithdrawalCents = sumType("investment_withdrawal");
-  const fixedExpenseCents = entries.filter((row) => row.category?.group === "fixed_expense").reduce((sum, row) => sum + row.amountCents, 0);
-  const variableExpenseCents = entries.filter((row) => row.category?.group === "variable_expense" && !isPendingCategory(row.category)).reduce((sum, row) => sum + row.amountCents, 0);
-  const uncategorizedExpenseCents = entries.filter((row) => !row.category || isPendingCategory(row.category) || !["fixed_expense", "variable_expense"].includes(row.category.group)).reduce((sum, row) => sum + row.amountCents, 0);
+  const sumGroup = (group: ExpenseGroupKey) => entries.filter((row) => expenseGroupOf(row) === group).reduce((sum, row) => sum + row.amountCents, 0);
+  const fixedExpenseCents = sumGroup("fixed");
+  const variableExpenseCents = sumGroup("variable");
+  const uncategorizedExpenseCents = sumGroup("unclassified");
   const netInvestmentFlowCents = investmentContributionCents - investmentWithdrawalCents;
   return { competenceMonth, hasMovements: rows.length > 0 || entries.length > 0, totals: {
     incomeCents, fixedExpenseCents, variableExpenseCents, uncategorizedExpenseCents,

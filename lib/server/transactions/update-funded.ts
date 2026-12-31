@@ -63,6 +63,7 @@ export async function updateInvestmentFundedExpenseInTransaction(
     .set({
       accountId: values.accountId,
       categoryId: values.categoryId ?? null,
+      refundCategoryId: null,
       type: "expense",
       status: values.status,
       amountCents: values.amountCents,

@@ -1,3 +1,4 @@
+import type { CategoryScope } from "@/lib/interfaces/category-scope";
 import type { AccountRow, CategoryRow } from "@/lib/interfaces/components/settings-view";
 import type { PluggyAccountRow, PluggyAttentionItem, PluggyIdentityDraft, PluggyIdentityView, PluggyInvoiceReconciliation, PluggyItemView, PluggyLinkDraft, PluggyOutdatedBanks, PluggySyncRunView } from "@/lib/interfaces/pluggy";
 import type { PluggyPendingCategoryGroup } from "@/lib/interfaces/pluggy-category-rules";
@@ -11,7 +12,7 @@ export type OpenFinanceCategoryReviewRowProps = {
   categories: CategoryRow[];
   applying: boolean;
   disabled: boolean;
-  onApply: (group: PluggyPendingCategoryGroup, categoryId: string) => void;
+  onApply: (group: PluggyPendingCategoryGroup, categoryId: string, categoryScope: CategoryScope) => void;
 };
 export type OpenFinanceCategorySuggestionProps = { categoryName: string; reason: string | null; disabled: boolean; onAccept: () => void };
 export type OpenFinanceItemFormProps ={ busy: boolean; onAdd: (externalItemId: string, label: string) => Promise<boolean> };

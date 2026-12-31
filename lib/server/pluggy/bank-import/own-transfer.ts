@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import { pluggyImportLedger, transfers } from "@/lib/db/schema";
-import type { BankImportOwnLeg, BankImportParkedTransfer, BankImportScope, PluggyBankRow } from "@/lib/interfaces/pluggy-bank-import";
+import { pluggyImportLedger, pluggyTransferHolds, transfers } from "@/lib/db/schema";
+import type { BankImportHeldTransfer, BankImportOwnLeg, BankImportParkedTransfer, BankImportScope, PluggyBankRow } from "@/lib/interfaces/pluggy-bank-import";
 import { createTransfer } from "@/lib/server/transfers";
 import { ownTransferLegs } from "./run-state";
 import { bump, closestByDate, dayDistance, flagAttention, ledgerValues } from "./scope";
@@ -38,6 +38,30 @@ function findParked(scope: BankImportScope, row: PluggyBankRow) {
       : transfer.fromAccountId === other && transfer.toAccountId !== link.accountId;
   });
   return closestByDate(candidates, row.transactionDate, (transfer) => transfer.transferDate);
+}
+
+/** Finds the side that a transfer was still missing when the user edited or deleted it. */
+function findHeld({ run, link }: BankImportScope, row: PluggyBankRow) {
+  const candidates = run.heldTransfers.filter((hold) => hold.direction === row.direction && hold.knownAccountId !== link.accountId && isPairable(row, hold.amountCents, hold.transferDate));
+  return closestByDate(candidates, row.transactionDate, (hold) => hold.transferDate);
+}
+
+/** Records the late side without creating a transfer. An edited one only learns the account that the user left as "other accounts". */
+async function settleHeld(scope: BankImportScope, row: PluggyBankRow, hold: BankImportHeldTransfer) {
+  const { context, link, run } = scope;
+  const entry = { fingerprint: row.fingerprint, outcome: "matched" as const, localTable: "transfers", localId: hold.transferId };
+  await context.write((db) => db.transaction(async (tx) => {
+    const transfer = await tx.query.transfers.findFirst({ where: eq(transfers.id, hold.transferId) });
+    const [missing, known] = hold.direction === "CREDIT" ? ["toAccountId", "fromAccountId"] as const : ["fromAccountId", "toAccountId"] as const;
+    if (transfer && transfer[missing] === run.otherOwnAccountId && transfer[known] !== link.accountId) {
+      await tx.update(transfers).set({ [missing]: link.accountId, updatedAt: context.now }).where(eq(transfers.id, transfer.id));
+    }
+    await tx.insert(pluggyImportLedger).values(ledgerValues(entry, context.now));
+    await tx.delete(pluggyTransferHolds).where(eq(pluggyTransferHolds.id, hold.id));
+  }));
+  run.ledger.set(row.fingerprint, entry);
+  run.heldTransfers.splice(run.heldTransfers.indexOf(hold), 1);
+  bump(scope, "bankUpdated");
 }
 
 async function writeTransfer(scope: BankImportScope, input: TransferInput, fingerprints: { fingerprint: string; outcome: "created" | "matched" }[]) {
@@ -88,6 +112,8 @@ export async function importOwnTransfer(scope: BankImportScope, row: PluggyBankR
     await pairWithPartner(scope, row, partner);
     return;
   }
+  const held = findHeld(scope, row);
+  if (held) return settleHeld(scope, row, held);
   const parked = findParked(scope, row);
   if (parked) return repointParked(scope, row, parked);
   const other = scope.run.otherOwnAccountId;

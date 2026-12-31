@@ -16,7 +16,8 @@ export const accountsRelations = relations(accounts, ({ many }) => ({
 }));
 
 export const categoriesRelations = relations(categories, ({ many }) => ({
-  transactions: many(transactions),
+  transactions: many(transactions, { relationName: "transaction_category" }),
+  refunds: many(transactions, { relationName: "transaction_refund_category" }),
   recurringTemplates: many(recurringTemplates),
   creditCardCharges: many(creditCardCharges),
 }));
@@ -27,7 +28,13 @@ export const transactionsRelations = relations(transactions, ({ one, many }) => 
     references: [accounts.id],
   }),
   category: one(categories, {
+    relationName: "transaction_category",
     fields: [transactions.categoryId],
+    references: [categories.id],
+  }),
+  refundCategory: one(categories, {
+    relationName: "transaction_refund_category",
+    fields: [transactions.refundCategoryId],
     references: [categories.id],
   }),
   recurringTemplate: one(recurringTemplates, {

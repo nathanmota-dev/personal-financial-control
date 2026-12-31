@@ -12,7 +12,7 @@ it("builds the selected expense groups from the same SSR read and bounds the ann
   vi.mocked(readDashboardRecords).mockResolvedValue(expenseGroupRecords());
   const monthly = await getReportInitial({ mode: "monthly", period: "2026-06" }, db, "2026-06-16");
   expect(monthly.expenseGroups.totals.totalCents).toBe(500000);
-  expect(monthly.expenseGroups.recurringInVariableCount).toBe(1);
+  expect(monthly.expenseGroups.recurringAsFixedCount).toBe(0);
   expect(monthly.expenseGroups.series.map((row) => row.month)).toEqual(["2026-06"]);
   expect(readDashboardRecords).toHaveBeenCalledTimes(1);
   const annual = await getReportInitial({ mode: "annual", period: "2026" }, db, "2026-06-16");

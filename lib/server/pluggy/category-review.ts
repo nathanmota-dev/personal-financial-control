@@ -3,7 +3,8 @@ import type { AiPendingGroup } from "@/lib/interfaces/ai-categorization";
 import type { PluggyPendingCategoryGroup, PluggyPendingRecord } from "@/lib/interfaces/pluggy-category-rules";
 import { invariant } from "@/lib/server/errors";
 import type { TransactionDb } from "@/lib/server/transactions/validation";
-import { applyRuleToPendingRecords, categoryFitsDirection, findPendingRecords, upsertCategoryRule, usableRuleCategory } from "./category-rules";
+import { ruleKey } from "./category-rule-matching";
+import { applyRuleToPendingRecords, categorizePendingRecords, categoryFitsDirection, findPendingRecords, upsertCategoryRule, usableRuleCategory } from "./category-rules";
 import { suggestionKey, suggestionViews } from "./category-suggestions";
 import type { PluggyCategoryRuleInput } from "./inputs";
 
@@ -43,11 +44,13 @@ export async function listPendingCategoryGroups(db: AppDb): Promise<PluggyPendin
   });
 }
 
+/** Without an explicit choice only the entries already waiting are categorized, and no rule is kept. */
 export async function applyPendingCategory(input: PluggyCategoryRuleInput, db: AppDb) {
   const applied = await db.transaction(async (tx) => {
     invariant(await usableRuleCategory(tx, input.categoryId, input.direction), "PLUGGY_CATEGORY_RULE_INVALID", "Escolha uma categoria ativa compatível com este lançamento.");
-    await upsertCategoryRule(tx, input);
-    return applyRuleToPendingRecords(tx, input);
+    if (input.categoryScope === "future") return applyRuleToPendingRecords(tx, await upsertCategoryRule(tx, input));
+    const group = (await findPendingRecords(tx)).filter((record) => ruleKey(record) === ruleKey(input));
+    return categorizePendingRecords(tx, group, input.categoryId);
   });
   return { applied, pending: await listPendingCategoryGroups(db) };
 }

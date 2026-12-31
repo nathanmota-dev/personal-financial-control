@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { categoryScopes } from "@/lib/category-scope";
 import { pluggyCategoryRuleDirections } from "@/lib/db/schema";
 
 const recordId = z.string().trim().min(1).max(100);
@@ -33,6 +34,7 @@ export const pluggyCategoryRuleInputSchema = z.object({
   normalizedDescription: z.string().trim().min(1).max(500),
   direction: z.enum(pluggyCategoryRuleDirections),
   categoryId: recordId,
+  categoryScope: z.enum(categoryScopes).default("single"),
 });
 
 /** A null `holdingId` creates a new holding from the remote position. */
@@ -49,5 +51,5 @@ export type PluggyItemInput = z.infer<typeof pluggyItemInputSchema>;
 export type PluggyLinkInput = z.infer<typeof pluggyLinkInputSchema>;
 export type PluggyLinkUpdate = z.infer<typeof pluggyLinkUpdateSchema>;
 export type PluggyIdentityInput = z.infer<typeof pluggyIdentityInputSchema>;
-export type PluggyCategoryRuleInput = z.infer<typeof pluggyCategoryRuleInputSchema>;
+export type PluggyCategoryRuleInput = z.input<typeof pluggyCategoryRuleInputSchema>;
 export type PluggyInvestmentLinkInput = z.infer<typeof pluggyInvestmentLinkInputSchema>;

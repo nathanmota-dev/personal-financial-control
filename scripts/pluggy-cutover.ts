@@ -2,6 +2,7 @@ import { chmod, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 import { createDatabase } from "@/lib/db";
+import { runWithChangeOrigin } from "@/lib/db/change-origin";
 import { getServerEnv } from "@/lib/env";
 import { PluggyClient } from "@/lib/server/pluggy/client";
 import { parseCutoverArgs, runCutoverCli } from "@/lib/server/pluggy/cutover/cli";
@@ -22,13 +23,13 @@ async function main() {
   const { PLUGGY_CLIENT_ID: clientId, PLUGGY_CLIENT_SECRET: clientSecret } = env;
   const client = clientId && clientSecret ? new PluggyClient({ clientId, clientSecret }) : null;
   try {
-    await runCutoverCli(command, {
+    await runWithChangeOrigin("pluggy", () => runCutoverCli(command, {
       db,
       client,
       databaseUrl: env.DATABASE_URL,
       rootDirectory: process.cwd(),
       io: { log: console.log, readFile: (path) => readFile(path, "utf8"), writeFile: writePrivateFile },
-    });
+    }));
   } finally {
     db.$client.close();
   }

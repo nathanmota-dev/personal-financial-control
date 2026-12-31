@@ -163,6 +163,7 @@ Cria uma receita ou despesa de forma idempotente.
 | `idempotencyKey` | sim | texto de 1 a 255 caracteres |
 | `accountId` | sim | UUID de uma conta não-cartão |
 | `categoryId` | não | UUID ou `null` |
+| `refundCategoryId` | não | UUID da categoria de despesa devolvida por uma receita, ou `null` |
 | `type` | sim | `income` ou `expense` |
 | `status` | não | `pending`, `posted` ou `cancelled`; padrão `posted` |
 | `amountCents` | sim | inteiro positivo |
@@ -195,6 +196,14 @@ conteúdo diferente retorna `IDEMPOTENCY_KEY_CONFLICT`.
 Atualiza parcialmente uma receita ou despesa. Informe `id` e pelo menos um campo
 alterável de `create_transaction`, exceto `idempotencyKey`. O tipo continua limitado
 a `income` ou `expense`.
+
+`refundCategoryId` marca uma receita como estorno: ela reduz o gasto dessa categoria e
+deixa de contar como receita. `null` tira a marca.
+
+Uma categoria nova vale só para este registro. Para que ela também valha para os
+próximos lançamentos do banco com a mesma descrição, envie `categoryScope: "future"`,
+e só quando a pessoa pedir. O padrão é `single`, que nunca cria regra. O mesmo campo
+existe em `update_credit_card_charge` e em `apply_pending_category`.
 
 ```json
 {
@@ -353,15 +362,16 @@ que ainda é válida.
 
 ### `apply_pending_category`
 
-Aplica uma categoria a todos os registros pendentes de um grupo e salva a escolha
-como regra: as próximas sincronizações com a mesma descrição já chegam
-categorizadas.
+Aplica uma categoria a todos os registros pendentes de um grupo. Com
+`categoryScope: "future"`, também salva a escolha como regra, e as próximas
+sincronizações com a mesma descrição já chegam categorizadas.
 
 | Campo | Obrigatório | Valores |
 | --- | --- | --- |
 | `normalizedDescription` | sim | descrição do grupo; uma descrição bruta do banco também é aceita e normalizada |
 | `direction` | sim | `income` ou `expense` |
 | `categoryId` | sim | UUID de categoria ativa compatível com a direção |
+| `categoryScope` | não | `single` (padrão) ou `future`, que cria a regra |
 
 ```json
 {
@@ -520,7 +530,9 @@ Exemplo de retorno:
 ```
 
 Despesas sem categoria, em "A classificar" ou em categoria fora dos grupos de despesa
-somam em `uncategorizedExpenseCents`, como no painel. Com `includeEntries`, cada
+somam em `uncategorizedExpenseCents`, como no painel, a menos que estejam ligadas a uma
+recorrência: essas contam em `fixedExpenseCents`, seja qual for a categoria. Um estorno
+reduz a categoria que ele devolve, então um total de despesa pode ser negativo. Com `includeEntries`, cada
 lançamento traz `source` (`transaction` ou `card_installment`), `month`, `date`,
 conta e categoria; `entriesTruncated` indica se havia mais de 200.
 

@@ -18,7 +18,13 @@ import { z } from "zod";
 import { applyReductionIfEffective } from "./creation";
 import { isEffectiveInvestmentWithdrawal } from "./mutations";
 import { getTransactionById } from "./queries";
-import { TransactionDbTransaction,TransactionLinkRow,TransactionValues,investmentCheckpointFlag,isImportedInvestmentMovement,updateTransactionSchema,validateTransactionDependencies } from "./validation";
+import { TransactionDbTransaction,TransactionLinkRow,TransactionValues,investmentCheckpointFlag,isImportedInvestmentMovement,transactionColumns,updateTransactionSchema,validateTransactionDependencies } from "./validation";
+
+/** Changing the type of a refund drops the mark. Sending a mark with a type that cannot hold it is refused later. */
+function resolvedRefundCategory(existing: typeof transactions.$inferSelect, rawValues: Omit<z.infer<typeof updateTransactionSchema>, "id">) {
+  if (rawValues.refundCategoryId !== undefined) return rawValues.refundCategoryId;
+  return (rawValues.type ?? existing.type) === "income" ? existing.refundCategoryId : null;
+}
 
 export function resolvedTransactionValues(
   existing: typeof transactions.$inferSelect,
@@ -29,6 +35,7 @@ export function resolvedTransactionValues(
     accountId: rawValues.accountId ?? existing.accountId,
     categoryId:
       rawValues.categoryId === undefined ? existing.categoryId : rawValues.categoryId,
+    refundCategoryId: resolvedRefundCategory(existing, rawValues),
     type: rawValues.type ?? existing.type,
     status: rawValues.status ?? existing.status,
     amountCents: rawValues.amountCents ?? existing.amountCents,
@@ -95,16 +102,7 @@ export async function updateSingleTransactionInTransaction(
   const [updated] = await database
     .update(transactions)
     .set({
-      accountId: values.accountId,
-      categoryId: values.categoryId ?? null,
-      type: values.type,
-      status: values.status,
-      amountCents: values.amountCents,
-      transactionDate: values.transactionDate,
-      competenceMonth: values.competenceMonth,
-      description: values.description,
-      notes: values.notes ?? null,
-      recurringTemplateId: values.recurringTemplateId ?? null,
+      ...transactionColumns(values),
       isIncludedInInvestmentCheckpoint,
       updatedAt: currentTimestamp(),
     })

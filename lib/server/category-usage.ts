@@ -14,6 +14,7 @@ export async function isCategoryInUse(db: TransactionDb, id: string) {
   const columns = { id: true } as const;
   const usages = await Promise.all([
     db.query.transactions.findFirst({ columns, where: eq(transactions.categoryId, id) }),
+    db.query.transactions.findFirst({ columns, where: eq(transactions.refundCategoryId, id) }),
     db.query.recurringTemplates.findFirst({ columns, where: eq(recurringTemplates.categoryId, id) }),
     db.query.creditCardCharges.findFirst({ columns, where: eq(creditCardCharges.categoryId, id) }),
     db.query.monthlyBudgets.findFirst({ columns, where: eq(monthlyBudgets.categoryId, id) }),

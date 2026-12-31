@@ -32,16 +32,20 @@ Cada lançamento novo recebe uma classificação, nesta ordem:
 - Quando só a outra parte parece ser o titular, o lançamento entra como comum e aparece em **Itens que precisam de atenção**.
 - Transferências entre duas contas vinculadas viram um único registro, pareadas por valor e por uma janela de 3 dias, porque um Pix feito no fim de semana ou feriado só é lançado por um dos bancos no dia útil seguinte. Sem o outro lado, usam **Outras contas próprias**. Se o outro lado chegar depois, a transferência é corrigida para a conta real. Sem essa conta configurada, a transferência aguarda em **Itens que precisam de atenção**.
 - Transferências e pagamentos de fatura pendentes aguardam a confirmação do banco.
+- Uma transferência editada na tela nunca é sobrescrita nem duplicada pela sincronização: só a conta do outro lado é corrigida quando ele chega e você não a mudou. Uma transferência excluída não volta, mesmo que o outro lado chegue depois.
 
 ## Categorias aprendidas
 
 A categoria é aprendida com as suas escolhas, sem usar o campo `category` da Pluggy, que é exclusivo do plano Pro.
 
-- Ao mudar a categoria de um lançamento ou compra importados, o app grava uma regra para a descrição normalizada e o sentido (receita ou despesa) e aplica a categoria aos registros iguais ainda sem categoria. A mudança e a regra são gravadas juntas.
+- Ao mudar a categoria de um lançamento ou compra importados, você escolhe entre **Só este** e **Este e os próximos**. Só a segunda opção grava uma regra para a descrição normalizada e o sentido (receita ou despesa) e aplica a categoria aos registros iguais ainda sem categoria. Pix e TED começam em **Só este**, então nunca viram regra sem uma escolha sua. A mudança e a regra são gravadas juntas.
 - A descrição normalizada fica em maiúsculas e sem acentos, parcelas (`PARC 03/05`, `3/5`), datas e números longos. Regras de receita e de despesa não colidem.
 - Uma nova sincronização usa a regra ao criar o registro. Uma categoria escolhida por você nunca é sobrescrita, e lançamentos criados manualmente não geram nem recebem regras.
 - Lançamentos bancários sem regra ficam sem categoria. Compras no cartão exigem categoria e usam **A classificar**, um grupo variável tratado como sem categoria no aviso do painel, no filtro de lançamentos e nos totais de fixos e variáveis.
-- Em **Configurações > Open Finance > Pendências de categoria**, cada descrição pendente aparece uma vez, com ocorrências e total. Escolher a categoria cria a regra e a aplica a todos os registros pendentes iguais, inclusive compras de faturas já pagas, porque somente a categoria muda.
+- Em **Configurações > Open Finance > Pendências de categoria**, cada descrição pendente aparece uma vez, com ocorrências e total. **Aplicar categoria** vale para todos os registros pendentes iguais, inclusive compras de faturas já pagas, porque somente a categoria muda. A regra só é criada com **Este e os próximos**.
+- Em **Configurações > Regras de categoria** você lista, edita e exclui as regras. Editar vale para os próximos registros e para os que ainda estão pendentes; excluir não muda o que já foi categorizado. O sentido de uma regra não muda.
+- Uma regra compara de dois jeitos: **Igual**, com a descrição normalizada inteira, ou **Contém**, com um trecho dela. As regras aprendidas são **Igual**. Um texto de **Contém** precisa ter pelo menos 3 letras ou números e não pode ter só palavras genéricas, como "pix" ou "compra".
+- Precedência: **Igual** vale antes de **Contém**. Entre as que contêm, vale a de texto mais longo; em caso de empate, a primeira em ordem alfabética.
 - Uma regra cuja categoria foi arquivada ou mudou de grupo é ignorada. Enquanto existir uma regra, a categoria não pode ser excluída.
 
 ## Nova sincronização
@@ -53,12 +57,12 @@ A categoria é aprendida com as suas escolhas, sem usar o campo `category` da Pl
 
 ### Correções do banco em lançamentos confirmados
 
-O app guarda, no histórico de importação, o valor, a data e a conta que o banco informou para cada lançamento. Se o banco mudar o valor ou a data depois, ou deixar de informar o lançamento, a diferença aparece em **Itens que precisam de atenção**. Nada é alterado nem apagado automaticamente, porque você pode ter editado o lançamento e não há como desfazer.
+O app guarda, no histórico de importação, o valor, a data e a conta que o banco informou para cada lançamento. Se o banco mudar o valor ou a data depois, ou deixar de informar o lançamento, a diferença aparece em **Itens que precisam de atenção**. Nada é alterado nem apagado automaticamente, porque você pode ter editado o lançamento.
 
 - A comparação é com o que o banco informou antes, então uma edição sua não aparece como correção do banco.
 - O aviso se repete a cada sincronização até o lançamento ficar com o valor e a data do banco, ser excluído ou cancelado, ou o banco voltar atrás.
 - Um lançamento só é dado como não informado quando a conta foi lida por inteiro, a conexão está com status `UPDATED` e a data que o banco informou não é anterior à data de corte. Uma correção que leva a data para antes do corte também aparece assim, porque o lançamento sai do período lido.
-- Uma transferência entre contas vinculadas gera um único aviso por diferença. A data comparada é a do débito, que é a gravada no app. Como o app não edita transferências, esse aviso continua até o banco voltar atrás.
+- Uma transferência entre contas vinculadas gera um único aviso por diferença. A data comparada é a do débito, que é a gravada no app. O aviso acaba quando você deixa a transferência com o valor e a data do banco, quando a exclui ou quando o banco volta atrás.
 - As correções ocupam só o espaço que os outros itens deixam na lista de 50. A contagem no resumo é sempre completa.
 - Lançamentos importados antes deste controle passam a ser acompanhados na primeira sincronização. Nela, uma diferença só é informada em lançamentos comuns que nunca foram editados; nos demais, não há como separar a correção do banco de uma edição sua.
 - Compras no cartão seguem as regras próprias, abaixo.

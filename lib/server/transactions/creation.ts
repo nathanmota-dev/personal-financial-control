@@ -10,21 +10,22 @@ import {
 applyInvestmentReductionInExistingTransaction
 } from "@/lib/server/investment-reconciliation";
 import { isEffectiveInvestmentWithdrawal } from "./mutations";
-import { TransactionDbTransaction,TransactionValues,automaticWithdrawalDescription,findInvestmentFundingCategory,investmentCheckpointFlag,sourceSelectionsFromInput,validateTransactionDependencies } from "./validation";
+import { TransactionDbTransaction,TransactionValues,automaticWithdrawalDescription,findInvestmentFundingCategory,investmentCheckpointFlag,sourceSelectionsFromInput,transactionColumns,validateTransactionDependencies } from "./validation";
 
 export async function insertTransactionRecord(
   database: TransactionDbTransaction,
   values: {
     accountId: string;
     categoryId: string | null;
+    refundCategoryId?: string | null;
     type: TransactionValues["type"];
     status: TransactionValues["status"];
     amountCents: number;
     transactionDate: string;
     competenceMonth: string;
     description: string;
-    notes?: string;
-    recurringTemplateId?: string;
+    notes?: string | null;
+    recurringTemplateId?: string | null;
     importFingerprint?: string;
     isIncludedInInvestmentCheckpoint: boolean;
   }
@@ -82,16 +83,7 @@ export async function createSingleTransactionInTransaction(
     values.transactionDate
   );
   const created = await insertTransactionRecord(database, {
-    accountId: values.accountId,
-    categoryId: values.categoryId ?? null,
-    type: values.type,
-    status: values.status,
-    amountCents: values.amountCents,
-    transactionDate: values.transactionDate,
-    competenceMonth: values.competenceMonth,
-    description: values.description,
-    notes: values.notes,
-    recurringTemplateId: values.recurringTemplateId,
+    ...transactionColumns(values),
     importFingerprint: values.importFingerprint,
     isIncludedInInvestmentCheckpoint,
   });

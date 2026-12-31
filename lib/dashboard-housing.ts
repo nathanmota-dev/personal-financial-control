@@ -61,7 +61,9 @@ export function buildHousingEntries(expenses: DashboardExpense[]): HousingEntry[
 
 /** Shape the category bars chart expects, so the housing items reuse it. */
 export function buildHousingDistribution(items: DashboardHousingItem[]) {
-  const positive = items.map((item) => ({ categoryId: item.id, categoryName: item.description, amountCents: item.amountCents }));
-  const totalCents = positive.reduce((sum, item) => sum + item.amountCents, 0);
-  return { positive, credits: [], positiveTotalCents: totalCents, netTotalCents: totalCents, chart: positive };
+  const rows = items.map((item) => ({ categoryId: item.id, categoryName: item.description, amountCents: item.amountCents }));
+  // A refund can leave an item negative, which a bar cannot show.
+  const positive = rows.filter((item) => item.amountCents > 0);
+  const sum = (list: typeof rows) => list.reduce((total, item) => total + item.amountCents, 0);
+  return { positive, credits: rows.filter((item) => item.amountCents < 0), positiveTotalCents: sum(positive), netTotalCents: sum(rows), chart: positive };
 }

@@ -6,7 +6,7 @@ export function expenseGroupRecords(): ReportRecords {
   const variable = { id: "food", name: "Alimentação", group: "variable_expense" };
   return {
     expenses: [
-      { ...expense, id: "rent", description: "Aluguel", amountCents: 320000, category: fixed },
+      { ...expense, id: "rent", description: "Aluguel", amountCents: 320000, category: fixed, isRecurring: true },
       { ...expense, id: "food", description: "Mercado", amountCents: 150000, category: variable },
       { ...expense, id: "refund", description: "Estorno", amountCents: -10000, category: variable },
       { ...expense, id: "card", description: "Compra parcelada", amountCents: 40000, category: variable, expenseDate: "2026-05-20", account: { name: "Cartão" } },
@@ -14,7 +14,7 @@ export function expenseGroupRecords(): ReportRecords {
     ],
     activeTransactions: [
       { id: "rent", recurringTemplateId: "rent-template" },
-      { id: "food", recurringTemplateId: "food-template" },
+      { id: "food", recurringTemplateId: null },
       { id: "refund", recurringTemplateId: null },
     ],
     installments: [{ id: "card" }],

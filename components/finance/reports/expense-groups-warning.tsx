@@ -3,5 +3,5 @@ import type { ExpenseGroupsWarningProps } from "@/lib/interfaces/expense-groups"
 
 export function ExpenseGroupsWarning({ count }: ExpenseGroupsWarningProps) {
   if (!count) return null;
-  return <InlineWarning message={`${count} ${count === 1 ? "gasto recorrente está em categoria variável" : "gastos recorrentes estão em categorias variáveis"}. Revise as categorias em Configurações se eles forem fixos.`} />;
+  return <InlineWarning message={`${count} ${count === 1 ? "gasto recorrente conta como fixo, mesmo sem estar em uma categoria fixa" : "gastos recorrentes contam como fixos, mesmo sem estar em uma categoria fixa"}.`} />;
 }

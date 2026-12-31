@@ -29,6 +29,7 @@ export function CreditCardTransactionRow({
         totalAmountCents: entry.totalAmountCents,
         installmentCount: entry.installmentCount ?? 1,
         kind: entry.kind,
+        isBankImported: entry.isBankImported,
       }
     : null;
 

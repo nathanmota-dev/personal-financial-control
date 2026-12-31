@@ -1,8 +1,7 @@
 "use client";
 
-import { CategoryOptionLabel } from "@/components/finance/category-markers/option-label";
+import { CreditCardCategoryFields } from "@/components/finance/credit-card-category-fields";
 import { FinanceField } from "@/components/finance/finance-field";
-import { FormSelect } from "@/components/finance/form-select";
 import { DialogAmountField } from "@/components/finance/dialog-amount-field";
 import { Button } from "@/components/ui/button";
 import { DatePickerField } from "@/components/ui/date-picker-field";
@@ -11,17 +10,15 @@ DialogFooter
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { SelectItem } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { submitInTransition } from "@/lib/submit-in-transition";
 import type { CreditCardPurchaseDialogForm1Props } from "@/lib/interfaces/render/credit-card-purchase-dialog-credit-card-purchase-dialog-form1";
 import { centsToInputValue } from "@/lib/utils/components/credit-card-purchase-dialog";
 
 export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defaultCategoryId, categories, purchaseDateFieldId, purchaseDate, setPurchaseDate, charge, isPending, isEditing }: CreditCardPurchaseDialogForm1Props) {
   return (
 <form
-            action={(formData) =>
-              startTransition(() => void onSubmit(formData))
-            }
+            onSubmit={submitInTransition(startTransition, onSubmit)}
             className="grid gap-4"
           >
             <div className="grid gap-4 md:grid-cols-2">
@@ -31,15 +28,7 @@ export function CreditCardPurchaseDialogForm1({ startTransition, onSubmit, defau
                 defaultValue={charge ? centsToInputValue(charge.totalAmountCents) : ""}
                 className="md:col-span-2"
               />
-              <FinanceField label="Categoria">
-                <FormSelect name="categoryId" defaultValue={defaultCategoryId}>
-                  {categories.map((category) => (
-                    <SelectItem key={category.id} value={category.id}>
-                      <CategoryOptionLabel category={category} />
-                    </SelectItem>
-                  ))}
-                </FormSelect>
-              </FinanceField>
+              <CreditCardCategoryFields charge={charge} categories={categories} defaultCategoryId={defaultCategoryId} />
               <div className="grid gap-2">
                 <Label
                   htmlFor={purchaseDateFieldId}

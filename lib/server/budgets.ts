@@ -15,6 +15,15 @@ const keySchema = z.object({ categoryId: z.string().uuid(), competenceMonth: mon
 const limitSchema = keySchema.extend({ amountCents: z.number().int().positive().max(Number.MAX_SAFE_INTEGER) });
 const expenseGroups = new Set(["fixed_expense", "variable_expense"]);
 
+type Records = Awaited<ReturnType<typeof readDashboardRecords>>;
+
+function budgetExpenseOrigin(expense: Records["expenses"][number], transaction: Records["activeTransactions"][number] | undefined) {
+  if (expense.isRefund) return "Estorno";
+  if (transaction?.recurringTemplateId) return "Recorrência gerada";
+  if (expense.isRecurring) return "Recorrência vinculada";
+  return transaction ? "Lançamento" : "Parcela / ajuste de cartão";
+}
+
 export async function saveBudget(input: BudgetInput, database?: AppDb) {
   const values = limitSchema.parse(input);
   const db = database ?? await getFinanceDatabase();
@@ -70,7 +79,7 @@ export async function getBudgetOverview(month: string, database?: AppDb): Promis
       categoryName: expense.category?.name ?? "Sem categoria", accountName: expense.account?.name ?? "Conta indisponível",
       amountCents: expense.amountCents, date: expense.expenseDate, description: expense.description,
       pending: transaction?.status === "pending",
-      origin: transaction ? transaction.recurringTemplateId ? "Recorrência gerada" : "Lançamento" : "Parcela / ajuste de cartão",
+      origin: budgetExpenseOrigin(expense, transaction),
     };
   });
   const rows = aggregateBudgets(categories, limits, expenses);

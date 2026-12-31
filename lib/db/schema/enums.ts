@@ -142,3 +142,11 @@ export const pluggySyncRunStatuses = ["running", "success", "partial", "failed"]
 export const pluggyLedgerOutcomes = ["created", "matched", "skipped", "review", "pending_card_payment", "pending_card_charge", "cancelled"] as const;
 
 export const pluggyCategoryRuleDirections = ["income", "expense"] as const;
+/** `exact` compares the whole bank description, `contains` only a part of it. */
+export const categoryRuleMatchTypes = ["exact", "contains"] as const;
+export const bankDirections = ["DEBIT", "CREDIT"] as const;
+
+export const changeHistoryEntities = ["transaction", "transfer", "credit_card_charge"] as const;
+export const changeHistoryActions = ["create", "update", "delete"] as const;
+/** Where a change came from. `system` is a script or job that declared no origin. */
+export const changeHistoryOrigins = ["screen", "mcp", "pluggy", "import", "recurring", "system"] as const;

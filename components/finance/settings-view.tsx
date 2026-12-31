@@ -11,6 +11,7 @@ import { SettingsAiPanel } from "@/components/finance/settings/settings-ai-panel
 import { SettingsCardsPanel } from "@/components/finance/settings/settings-cards-panel";
 import { SettingsCategoriesPanel } from "@/components/finance/settings/settings-categories-panel";
 import { SettingsReservePanel } from "@/components/finance/settings/settings-reserve-panel";
+import { SettingsShortcuts } from "@/components/finance/settings/settings-shortcuts";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { SettingsViewProps } from "@/lib/interfaces/components/settings-view";
 
@@ -33,6 +34,7 @@ export function SettingsView({
       <PageHeader
         title="Configurações"
         description="Gerencie suas contas, cartões, investimentos, categorias, IA, segurança e integrações do app."
+        actions={<SettingsShortcuts />}
       />
 
       <Tabs defaultValue={initialTab} className="gap-5">

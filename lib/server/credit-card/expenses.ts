@@ -1,3 +1,4 @@
+import { isBankImported } from "@/lib/category-scope";
 import type { AppDb } from "@/lib/db";
 import {
 creditCardInstallments
@@ -50,6 +51,7 @@ export async function listCreditCardExpenseEntries(
       account: row.charge.account ? serializeTimestamps(row.charge.account) : null,
       purchaseDate: row.charge.purchaseDate,
       notes: row.charge.notes,
+      isBankImported: isBankImported(row.charge.importFingerprint),
       installmentNumber: row.installmentNumber,
       installmentCount: row.charge.installmentCount,
     }));

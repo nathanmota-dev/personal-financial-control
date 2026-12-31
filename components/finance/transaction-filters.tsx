@@ -10,6 +10,7 @@ SelectItem,
 SelectTrigger,
 SelectValue,
 } from "@/components/ui/select";
+import { TRANSACTION_SEARCH_PARAM } from "@/lib/transaction-search";
 import type {
 FilterSelectProps,
 TransactionFiltersProps,
@@ -60,6 +61,7 @@ export function TransactionFilters({ accounts, categories, filters }: Transactio
       status: filters.status ?? "",
       type: filters.type ?? "",
       section: filters.section ?? "transactions",
+      [TRANSACTION_SEARCH_PARAM]: filters.search?.trim() ?? "",
       ...next,
     };
     const params = new URLSearchParams();
@@ -91,6 +93,7 @@ export function TransactionFilters({ accounts, categories, filters }: Transactio
             options={[
               { value: "income", label: "Receita" },
               { value: "expense", label: "Despesa" },
+              { value: "refund", label: "Estorno" },
               { value: "investment_contribution", label: "Aporte" },
               { value: "investment_withdrawal", label: "Resgate" },
             ]}

@@ -27,7 +27,8 @@ export type ExpenseGroupsReport = {
   totals: ExpenseGroupTotals;
   groups: Record<ExpenseGroupKey, ExpenseGroupItem[]>;
   series: ExpenseGroupMonth[];
-  recurringInVariableCount: number;
+  /** Recurring expenses that count as fixed although their category is not. */
+  recurringAsFixedCount: number;
 };
 export type ExpenseGroupCategory = { id: string | null; name: string; count: number; amountCents: number; share: number | null };
 export type ExpenseGroupsViewProps = { report: ExpenseGroupsReport; mode: ReportMode };

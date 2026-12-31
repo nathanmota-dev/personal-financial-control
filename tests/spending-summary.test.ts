@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
+import { transactions } from "@/lib/db/schema";
 import { createAccount } from "@/lib/server/accounts";
 import { createCategory } from "@/lib/server/categories";
 import { createCreditCardCharge } from "@/lib/server/credit-card";
@@ -92,7 +93,10 @@ describe("spending summary", () => {
   });
 
   it("caps the returned entries and rejects inverted or oversized periods", async () => {
-    for (let index = 0; index <= SPENDING_MAX_ENTRIES; index += 1) await entry(`Compra ${index}`, 100 + index, { categoryId: market });
+    await db().insert(transactions).values(Array.from({ length: SPENDING_MAX_ENTRIES + 1 }, (_, index) => ({
+      accountId: checking, categoryId: market, type: "expense" as const, status: "posted" as const, amountCents: 100 + index,
+      transactionDate: "2026-03-10", competenceMonth: "2026-03", description: `Compra ${index}`,
+    })));
     const summary = await getSpendingSummary({ fromMonth: "2026-03", includeEntries: true }, db());
     expect(summary.entries).toHaveLength(SPENDING_MAX_ENTRIES);
     expect(summary.entries?.[0].amountCents).toBe(100 + SPENDING_MAX_ENTRIES);
