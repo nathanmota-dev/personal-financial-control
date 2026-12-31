@@ -50,7 +50,23 @@ Para reconstruir uma réplica, pare o processo e escolha um novo caminho. Não a
 
 ## Travas e reversão
 
-Um arquivo `.lock` reserva a réplica para um processo. Desenvolvimento e produção devem usar caminhos distintos se rodarem juntos. O encerramento normal libera a trava. Depois de uma interrupção abrupta, confirme que o PID registrado na trava não está mais em execução antes de remover **somente** o `.lock`. O app não remove automaticamente uma trava potencialmente ativa.
+Um arquivo `.lock` reserva a réplica para um processo. Desenvolvimento e produção devem usar caminhos distintos se rodarem juntos. O encerramento normal libera a trava.
+
+Depois de uma interrupção abrupta, como queda de energia ou `kill -9`, a trava fica para trás. Na abertura seguinte o app a descarta sozinho, mas só quando comprova que o dono não existe mais. Para isso, a trava registra o PID, a máquina, a inicialização do computador, o início do processo e, no Docker, o container:
+
+| Situação da trava | O que o app faz |
+|---|---|
+| O computador reiniciou desde a gravação | Descarta |
+| O processo não existe, ou o PID agora é de outro processo | Descarta |
+| O mesmo container Docker reiniciou | Descarta |
+| Vazia ou ilegível há mais de 10 segundos | Descarta |
+| O processo dono está em execução | Mantém |
+| Criada em outra máquina ou em outro container, inclusive um container recriado | Mantém |
+| Criada por uma versão anterior do app, sem os dados da máquina | Mantém |
+
+O descarte usa uma segunda trava, `.lock.takeover`, para que dois processos não assumam a réplica ao mesmo tempo. Ela é removida em seguida e segue as mesmas regras se for interrompida. Fora do Linux, o app não detecta a reutilização de um PID e mantém a trava nesse caso.
+
+Quando a trava é mantida, as páginas falham e o log do servidor mostra `Replica is reserved by another process`. Confirme que o processo dono não está mais em execução, na máquina ou no container em que ele rodava, remova **somente** o `.lock` e recarregue o app.
 
 Para voltar ao acesso remoto direto, remova `TURSO_REPLICA_PATH` e reinicie. Não é necessário alterar nem restaurar o Turso. Migrações, seed, importação e troca de chave por CLI usam a conexão de origem, sem abrir a réplica ativa.
 
