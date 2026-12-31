@@ -46,6 +46,7 @@ compute_build_fingerprint() {
     .env.production
     .env.production.local
     proxy.ts
+    instrumentation-client.ts
     instrumentation.ts
     package.json
     package-lock.json
@@ -54,12 +55,14 @@ compute_build_fingerprint() {
     postcss.config.mjs
     eslint.config.mjs
     components.json
+    drizzle.config.ts
   )
   local dirs=(
     app
     components
     drizzle
     hooks
+    i18n
     lib
     public
     scripts
@@ -87,9 +90,22 @@ compute_build_fingerprint() {
     return
   fi
 
-  sha256sum "${hasher_input[@]}" | sha256sum | awk '{ print $1 }'
+  {
+    sha256sum "${hasher_input[@]}" && node -e '
+      const names = Object.keys(process.env)
+        .filter((name) => name === "DEMO_MODE" || name.startsWith("NEXT_PUBLIC_"))
+        .sort();
+      process.stdout.write(JSON.stringify(names.map((name) => [name, process.env[name]])));
+    '
+  } | sha256sum | awk '{ print $1 }'
 }
 
+build_cache_key() {
+  [[ -s .next/BUILD_ID && -s .next/required-server-files.json && -d .next/server && -d .next/static ]] || return 1
+  printf '%s %s\n' "$CURRENT_FINGERPRINT" "$(<.next/BUILD_ID)"
+}
+
+require_command node
 require_command npm
 require_command sha256sum
 require_command awk
@@ -122,10 +138,14 @@ if [[ -f "$BUILD_FINGERPRINT_FILE" ]]; then
   SAVED_FINGERPRINT="$(<"$BUILD_FINGERPRINT_FILE")"
 fi
 
-if [[ ! -f .next/BUILD_ID || "$CURRENT_FINGERPRINT" != "$SAVED_FINGERPRINT" ]]; then
-  log "Alteracoes detectadas ou build ausente. Rodando npm run build."
+if ! CACHE_KEY="$(build_cache_key)" || [[ "$CACHE_KEY" != "$SAVED_FINGERPRINT" ]]; then
+  log "Alteracoes detectadas ou build desatualizado. Rodando npm run build."
   npm run build
-  printf '%s\n' "$CURRENT_FINGERPRINT" > "$BUILD_FINGERPRINT_FILE"
+  if ! CACHE_KEY="$(build_cache_key)"; then
+    printf 'Erro: build incompleto. Confira os arquivos de producao em .next.\n' >&2
+    exit 1
+  fi
+  printf '%s\n' "$CACHE_KEY" > "$BUILD_FINGERPRINT_FILE"
 else
   log "Build reaproveitado. Nenhuma mudanca relevante detectada."
 fi
