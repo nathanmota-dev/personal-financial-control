@@ -84,6 +84,17 @@ describe("local session and PIN routes", () => {
     await expect(verifyLocalSession(state.cookies.session)).rejects.toMatchObject({ status: 401 });
     await login(); expect((await unlock(request("POST", { pin: "123456" }))).status).toBe(200);
   });
+  it("logs the original error when a page cannot verify the session", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      vi.mocked(getDatabase).mockRejectedValue(new Error("Replica is reserved by another process."));
+      await expect(requirePageSession()).rejects.toMatchObject({ status: 503 });
+      expect(log).toHaveBeenCalledWith(expect.stringContaining("[auth] Error: Replica is reserved by another process."));
+      log.mockClear(); state.cookies = {};
+      await expect(requirePageSession()).rejects.toThrow("NEXT_REDIRECT");
+      expect(log).not.toHaveBeenCalled();
+    } finally { log.mockRestore(); }
+  });
   it("requires a new Google login after requesting a PIN reset", async () => {
     expect((await DELETE(request("DELETE", {}, { "x-session-intent": "pin-reset" }))).status).toBe(200);
     expect((await setup(request("POST", { pin: "111111" }))).status).toBe(401);

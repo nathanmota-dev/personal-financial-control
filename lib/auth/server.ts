@@ -101,6 +101,7 @@ export const requirePageSession = cache(async (unlocked = true) => {
     const failure = firebaseError(error);
     if (failure.status === 401) redirect("/login");
     if (failure.status === 423) redirect("/lock");
+    if (failure.status === 503) logUnexpectedError("auth", error);
     throw failure;
   }
 });
